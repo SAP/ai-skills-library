@@ -4,15 +4,11 @@ Generate working Python boilerplate for SAP GenAI Hub using the `sap-ai-sdk-gen`
 
 ## What This Skill Covers
 
-- **Chat & streaming** via `gen_ai_hub.proxy.native.openai` (native OpenAI proxy, recommended entry point)
-- **Multi-provider streaming** via `gen_ai_hub.proxy.native.openai`, `gen_ai_hub.proxy.native.google_genai`, and `gen_ai_hub.proxy.native.amazon` (OpenAI GPT, Google Gemini, Amazon Bedrock)
+- **Orchestration service** via `gen_ai_hub.orchestration_v2` — spans base capabilities such as chat, streaming, and embeddings through to advanced features (content filtering, data masking, multimodal/image input, tool calling, reasoning, translation, conversation memory, prompt-registry-backed configs). Full list: `references/SDK_PYTHON.md` → "Advanced orchestration features"
+- **Chat, streaming, tool calling, multi-turn, async & embeddings** via the native proxies — `gen_ai_hub.proxy.native.openai` (equivalent native proxies are also available for other providers: `gen_ai_hub.proxy.native.google_genai` and `gen_ai_hub.proxy.native.amazon`)
 - **LangChain integration** via `gen_ai_hub.proxy.langchain`
-- **Tool calling** via `gen_ai_hub.proxy.native.openai` (function-calling loop)
 - **Native OpenAI Responses API** via `gen_ai_hub.proxy.native.openai.responses`
 - **Structured output** via `gen_ai_hub.proxy.native.openai` + Pydantic schemas
-- **Multi-turn stateful chat** via `gen_ai_hub.proxy.native.openai` with message history
-- **Async & concurrent calls** via `gen_ai_hub.proxy.native.openai.AsyncOpenAI`
-- **Text embeddings** via `gen_ai_hub.proxy.native.openai.embeddings`
 - **Batch LLM jobs** via `gen_ai_hub.batch_service.BatchService`
 - **Managed prompt templates** via `gen_ai_hub.prompt_registry.PromptTemplateClient`
 - **RAG / document grounding** via `gen_ai_hub.document_grounding`
