@@ -1,0 +1,144 @@
+name: Scan modified skills
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "skills/**"
+      - "plugins/*/skills/**"
+      - ".github/workflows/skillspector.yml"
+
+# Fork PRs use the same read-only scan and artifact reporting.
+permissions:
+  contents: read
+
+concurrency:
+  group: skillspector-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  skillspector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect modified skills
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          changed = subprocess.check_output([
+              "git", "diff", "--name-only", "--no-renames", "-z",
+              f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}",
+          ])
+          skills = set()
+          for filename in changed.split(b"\0"):
+              parts = os.fsdecode(filename).split("/")
+              if len(parts) >= 3 and parts[0] == "skills":
+                  skill = Path(*parts[:2])
+              elif len(parts) >= 5 and parts[0] == "plugins" and parts[2] == "skills":
+                  skill = Path(*parts[:4])
+              else:
+                  continue
+              # Fully deleted skills need no scan. Renames include both paths.
+              if skill.is_dir():
+                  skills.add(skill.as_posix())
+
+          selected = sorted(skills)
+          Path("changed_skills.json").write_text(json.dumps(selected), encoding="utf-8")
+          print("Changed skills:", json.dumps(selected))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"found={str(bool(selected)).lower()}\n")
+          if not selected:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write("No existing skill directories changed; no scan needed.\n")
+          PY
+
+      - name: Set up Python
+        if: steps.changed.outputs.found == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        if: steps.changed.outputs.found == 'true'
+        run: python -m pip install uv==0.8.4
+
+      - name: Run SkillSpector (advisory)
+        if: steps.changed.outputs.found == 'true'
+        continue-on-error: true
+        env:
+          # v2.13.8: pin the commit so moving the release tag cannot change CI.
+          SKILLSPECTOR_REVISION: d695bf06922eabf07ba2c4bc0c91d4af932c512a
+          REPORT_DIR: ${{ runner.temp }}/skillspector-reports
+        run: |
+          python - <<'PY'
+          import html
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          report_dir = Path(os.environ["REPORT_DIR"])
+          report_dir.mkdir(parents=True, exist_ok=True)
+          skills = json.loads(Path("changed_skills.json").read_text(encoding="utf-8"))
+          summary = [
+              "## SkillSpector scan results (advisory)",
+              "",
+              "Scan failures are informational and do not block merging.",
+              "Download the `skillspector-reports` artifact for reports and logs.",
+              "",
+          ]
+          failed = False
+          for index, skill in enumerate(skills, start=1):
+              # Numeric filenames avoid collisions and unusual path characters.
+              report = report_dir / f"skill-{index}.md"
+              log = report_dir / f"skill-{index}.log"
+              command = [
+                  "uvx", "--from",
+                  f"git+https://github.com/NVIDIA/skillspector.git@{os.environ['SKILLSPECTOR_REVISION']}",
+                  "skillspector", "scan", skill, "--no-llm",
+                  "--format", "markdown", "--output", str(report),
+              ]
+              with log.open("w", encoding="utf-8") as output:
+                  result = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT)
+              if result.returncode != 0:
+                  failed = True
+              status = "Completed" if result.returncode == 0 else f"Needs review (exit {result.returncode})"
+              if not report.exists():
+                  failed = True
+                  status = "Needs review (no report generated)"
+                  report.write_text(
+                      "SkillSpector did not generate a report. See the corresponding log.\n",
+                      encoding="utf-8",
+                  )
+              summary.append(f"- <code>{html.escape(skill)}</code>: {status}; `{report.name}`, `{log.name}`")
+
+          summary_text = "\n".join(summary) + "\n"
+          (report_dir / "summary.md").write_text(summary_text, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write(summary_text)
+          raise SystemExit(1 if failed else 0)
+          PY
+
+      - name: Upload scan reports
+        if: always() && steps.changed.outputs.found == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillspector-reports
+          path: ${{ runner.temp }}/skillspector-reports/
+          if-no-files-found: warn
+          retention-days: 14
