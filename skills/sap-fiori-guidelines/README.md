@@ -65,3 +65,5 @@ Example prompts that will trigger the skill:
 ## Version
 
 Built from SAP Fiori Design Guidelines **v1.145** (May 2026).
+
+Temporary SkillSpector workflow validation.
