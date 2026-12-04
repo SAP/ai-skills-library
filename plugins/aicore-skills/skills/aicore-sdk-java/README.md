@@ -21,5 +21,3 @@ Generate working Java boilerplate for SAP GenAI Hub using the `com.sap.ai.sdk` f
 - Java 17+
 - Maven or Gradle
 - SAP AI Core service key (`AICORE_SERVICE_KEY` environment variable)
-
-Temporary SkillSpector workflow validation.
