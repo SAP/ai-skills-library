@@ -171,6 +171,7 @@ Verifies how custom code uses SAP standard objects — classes, interfaces, func
 | "No API" object (with successor listed) | Error with successor hint (Level D direction) |
 | Reading DDIC database table or view | Warning |
 | Writing DDIC database table or view | Error |
+| Deleted SAP object or sub-artifact in target release (changelog active — SAP Note 3758771) | Warning (Level C) |
 
 ### Classic APIs
 
@@ -197,6 +198,7 @@ The check takes the JSON file as input. If the ABAP system has no internet acces
 | 3578329 | SAP recommendations for classic ABAP development technologies and reuse services |
 | 3630552 | Classic API support for SAP partners |
 | 3679781 | Adds "Only Business Modifications" parameter to the Search for Customer Modifications check |
+| 3758771 | Changelog support in "Usage of APIs" — reports deletions of released/classic/internal APIs as warnings |
 
 ### Key difference vs. ABAP Cloud readiness checks
 
@@ -331,3 +333,4 @@ See `knowledge/04-kpi-extensibility.md` and `knowledge/02-l300-extensibility-dec
 | 3627152 | Updates/bug fixes for clean core checks + Note Analyzer files |
 | 3630552 | Classic API support for SAP partners |
 | 3679781 | "Only Business Modifications" parameter for Search for Customer Modifications check |
+| 3758771 | Changelog support in the "Usage of APIs" check (upload `changelog.zip` via SYCM_API_CLASSIFICATION_MANAGR) |

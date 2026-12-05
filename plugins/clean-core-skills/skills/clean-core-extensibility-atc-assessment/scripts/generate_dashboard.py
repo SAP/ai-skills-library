@@ -23,8 +23,11 @@ In-scope check classes (per KPI definition):
 """
 
 import argparse
+import csv
 import json
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
@@ -46,13 +49,33 @@ PRIO_LABEL  = {"1": "Error (P1)", "2": "Warning (P2)", "3": "Info (P3)"}
 LEVEL_LABEL = {"1": "Level D", "2": "Level C", "3": "Level B"}
 LEVEL_COLOR = {"1": "#bb0000", "2": "#e76500", "3": "#0070f2"}
 
+# Human-readable labels for ATC message codes shown in the Level D investigation panel.
+MSG_LABEL = {
+    "ENHINVALD":  "Enhancement not allowed",
+    "UPDATE":     "Direct table write (INSERT/UPDATE/DELETE)",
+    "SELECT":     "Direct table read (SELECT)",
+    "DB_TAB_CDS": "Direct table access via CDS",
+    "TC_CLA":     "Table cluster access",
+    "CLSSIC":     "Classic API — should not be used",
+    "INTRNL":     "Internal object — not released for customer use",
+    "SBMT_PROG":  "SUBMIT program",
+    "0010":       "Not allowed in ABAP for Cloud Development",
+}
+
 # Object types that can be set to ABAP Cloud Language Version (Level A capable).
 # These are repository object types that the ABAP development environment allows
 # to run under the restricted "ABAP for Cloud Development" language version.
 # All other types (PROG, SSFO, SFPF, VIEW, WAPA, ENHO, FUGS, FUGX, …) are capped
 # at Level B* — their technical debt score can reach 0 but they cannot be placed
 # under ABAP Cloud Language Version technically.
-LEVEL_A_CAPABLE_TYPES = {
+#
+# Two sets are defined per object-set mode (see --object-set):
+#   *_RISE  — the default, aligned with the RISE with SAP Methodology Dashboard
+#             (SAP Note 3761018). This drives every KPI and MUST stay RISE-aligned.
+#   *_BROAD — an opt-in alternative that additionally counts structural
+#             DDIC types (TABL, DTEL) and enhancement spot elements (ENHS, ENHX).
+#             NOT aligned with the RISE Dashboard — emitted with a warning + banner.
+LEVEL_A_CAPABLE_RISE = {
     "BDEF",  # behavior definition (RAP-native, designed for ABAP Cloud Development)
     "CLAS",  # ABAP class
     "INTF",  # ABAP interface
@@ -64,12 +87,22 @@ LEVEL_A_CAPABLE_TYPES = {
     # Note: DOMA is a non-focus type (excluded from KPIs) — not listed here
 }
 
+LEVEL_A_CAPABLE_BROAD = {
+    "CLAS",  # ABAP class
+    "INTF",  # ABAP interface
+    "FUNC",  # function module
+    "FUGR",  # function group
+    "DDLS",  # CDS view / data definition
+    "TABL",  # database table / structure
+    "DTEL",  # data element
+}
+
 # "Focus object types" — the curated set of logic-bearing object types used for all
 # KPI calculations (Technical Debt Score, Clean Core Level distribution, etc.).
 # Defined by SAP Note 3761018 (Version 3, released 02.09.2026) as the 10 official
 # focus object types for the RISE with SAP Methodology Dashboard.
 # Non-logic-bearing types (DTEL, DOMA, TABL, TTYP, …) are tracked but excluded from KPIs.
-FOCUS_OBJECT_TYPES = {
+FOCUS_OBJECT_TYPES_RISE = {
     "BDEF",  # behavior definition (added per SAP Note 3761018)
     "CLAS",  # ABAP class
     "INTF",  # ABAP interface
@@ -81,6 +114,29 @@ FOCUS_OBJECT_TYPES = {
     "ENHO",  # enhancement implementation
     "SXCI",  # business add-in implementation (added per SAP Note 3761018)
 }
+
+# Broad exploratory set — NOT RISE-aligned (not a strict superset). Adds DDIC types and
+# enhancement spot elements; drops BDEF/SXCI. Selected only with --object-set broad.
+FOCUS_OBJECT_TYPES_BROAD = {
+    "CLAS",  # ABAP class
+    "INTF",  # ABAP interface
+    "FUNC",  # function module
+    "FUGR",  # function group
+    "FUGX",  # function group extension
+    "PROG",  # program / include
+    "DDLS",  # CDS view / data definition
+    "TABL",  # database table / structure
+    "DTEL",  # data element
+    "ENHO",  # enhancement implementation
+    "ENHS",  # enhancement spot
+    "ENHX",  # enhancement spot extension element
+}
+
+# Active sets — default to RISE. main() reassigns these to the BROAD variants when
+# --object-set broad is passed, BEFORE aggregate() runs. All code references the
+# active names below, so the toggle needs no further plumbing.
+LEVEL_A_CAPABLE_TYPES = LEVEL_A_CAPABLE_RISE
+FOCUS_OBJECT_TYPES = FOCUS_OBJECT_TYPES_RISE
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -131,6 +187,205 @@ def load_cr_metadata() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Production Usage Data (AGSCCL_OBJECT) — optional enrichment (--usage)
+# ---------------------------------------------------------------------------
+# Enrichment only: usage data NEVER changes the Technical Debt Score or the
+# Clean Core level distribution. It adds execution-frequency context to objects.
+
+# Mapping from usage-file OBJ_TYPE to dashboard effective type.
+_USAGE_TYPE_MAP = {
+    "FUNC": "FUNC",    # LIMU function module -> promoted FUNC in dashboard
+    "PROG": "PROG",    # R3TR program
+    "CLAS": "CLAS",    # R3TR class
+    "FUGR": "FUGR",    # R3TR function group
+}
+
+# Types that CCLM tracks execution for (directly executable ABAP objects).
+_TRACKABLE_TYPES = {"FUNC", "PROG", "CLAS", "FUGR"}
+
+
+def parse_usage_data(usage_path: str) -> dict:
+    """
+    Parse an AGSCCL_OBJECT export (XLSX inside a ZIP, bare XLSX, or pre-converted CSV).
+
+    Returns a dict keyed by (obj_name, eff_type) -> {
+        "exec_freq": float,       # 0.0–1.0 ratio of days used
+        "last_used": str or "",   # ISO date string
+        "code_origin": str,       # CUST / PART / SAP
+    }
+    For CLAS objects, METH sub-object usage is aggregated into the parent class.
+    """
+    usage_file = Path(usage_path)
+
+    suffix = usage_file.suffix.lower()
+    if suffix == ".csv":
+        return _parse_usage_csv(usage_file)
+    if suffix not in {".zip", ".xlsx"}:
+        print(f"  Warning: unsupported usage file format: {usage_file.suffix}", file=sys.stderr)
+        return {}
+
+    # Usage exports may contain customer data. Keep extraction/conversion in one
+    # private temporary directory and remove it on success or failure.
+    with tempfile.TemporaryDirectory(prefix="usage_") as directory:
+        xlsx_path = usage_file
+        if suffix == ".zip":
+            with zipfile.ZipFile(usage_file) as zf:
+                xlsx_names = [n for n in zf.namelist() if n.lower().endswith(".xlsx")]
+                if not xlsx_names:
+                    print(f"  Warning: no XLSX found in {usage_file.name}", file=sys.stderr)
+                    return {}
+                xlsx_path = Path(directory) / Path(xlsx_names[0]).name
+                xlsx_path.write_bytes(zf.read(xlsx_names[0]))
+        csv_path = Path(directory) / "usage.csv"
+        try:
+            subprocess.run(
+                ["xlsx2csv", str(xlsx_path), str(csv_path)],
+                check=True, capture_output=True, timeout=600
+            )
+        except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+            csv_path = _xlsx_to_csv_openpyxl(xlsx_path, csv_path)
+            if csv_path is None:
+                return {}
+
+        return _parse_usage_csv(csv_path)
+
+
+def _xlsx_to_csv_openpyxl(xlsx_path: Path, csv_path: Path):
+    """Fallback XLSX->CSV conversion using openpyxl read-only mode."""
+    try:
+        from openpyxl import load_workbook
+    except ImportError:
+        print("  Warning: openpyxl not available for XLSX parsing", file=sys.stderr)
+        return None
+
+    wb = load_workbook(str(xlsx_path), read_only=True, data_only=True)
+    try:
+        ws = wb.active
+        with open(csv_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            for row in ws.iter_rows(values_only=True):
+                writer.writerow(row)
+    finally:
+        wb.close()
+    return csv_path
+
+
+def _parse_usage_csv(csv_path: Path) -> dict:
+    """Parse the converted CSV and build the usage lookup dict."""
+    lookup = {}
+    meth_by_class = defaultdict(list)
+
+    with open(csv_path, "r", encoding="utf-8-sig", errors="replace") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            return {}
+        required = {"OBJ_TYPE", "OBJ_NAME", "EXECFREQUENCY"}
+        if not required.issubset(set(reader.fieldnames)):
+            print(f"  Warning: usage CSV missing required columns: {required - set(reader.fieldnames)}",
+                  file=sys.stderr)
+            return {}
+
+        for row in reader:
+            obj_type = (row.get("OBJ_TYPE") or "").strip()
+            obj_name = (row.get("OBJ_NAME") or "").strip()
+            exec_freq_raw = row.get("EXECFREQUENCY", "")
+            last_used_raw = (row.get("LAST_USED") or "").strip()
+            code_origin = (row.get("CODE_ORIGIN") or "").strip()
+
+            if not obj_name:
+                continue
+            try:
+                exec_freq = float(exec_freq_raw) if exec_freq_raw else 0.0
+            except (ValueError, TypeError):
+                exec_freq = 0.0
+            last_used = _normalize_date(last_used_raw)
+
+            if obj_type == "METH":
+                parts = obj_name.split()
+                if parts:
+                    meth_by_class[parts[0]].append((exec_freq, last_used))
+                continue
+
+            eff_type = _USAGE_TYPE_MAP.get(obj_type)
+            if eff_type is None:
+                continue
+
+            key = (obj_name, eff_type)
+            existing = lookup.get(key)
+            if existing is None or exec_freq > existing["exec_freq"]:
+                lookup[key] = {
+                    "exec_freq": exec_freq,
+                    "last_used": last_used,
+                    "code_origin": code_origin,
+                }
+
+    for class_name, meth_data in meth_by_class.items():
+        key = (class_name, "CLAS")
+        max_freq = max((freq for freq, _ in meth_data), default=0.0)
+        latest_used = max((lu for _, lu in meth_data if lu), default="")
+        existing = lookup.get(key)
+        if existing is None:
+            lookup[key] = {"exec_freq": max_freq, "last_used": latest_used, "code_origin": ""}
+        else:
+            if max_freq > existing["exec_freq"]:
+                existing["exec_freq"] = max_freq
+            if latest_used > existing["last_used"]:
+                existing["last_used"] = latest_used
+
+    return lookup
+
+
+def _normalize_date(raw: str) -> str:
+    """Convert various date formats to YYYY-MM-DD or empty string."""
+    if not raw or raw.lower() in ("nat", "none", ""):
+        return ""
+    raw = raw.strip()
+    if len(raw) == 8 and raw[2] == "-" and raw[5] == "-":
+        try:
+            m, d, y = raw.split("-")
+            year = int(y)
+            if year < 100:
+                year += 2000
+            return f"{year:04d}-{m}-{d}"
+        except (ValueError, IndexError):
+            pass
+    if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
+        return raw
+    return raw
+
+
+def _usage_label(freq: float, last_used: str = "") -> str:
+    """Convert exec frequency ratio to a human-readable usage band label."""
+    if freq <= 0:
+        return "None" if last_used else "Unknown"
+    elif freq < 0.01:
+        return "Rare"
+    elif freq < 0.05:
+        return "Low"
+    elif freq < 0.20:
+        return "Medium"
+    elif freq < 0.60:
+        return "High"
+    else:
+        return "Daily"
+
+
+def _usage_color(band: str) -> str:
+    """Return a CSS color for the usage band label."""
+    return {
+        "Daily":   "#bb0000",
+        "High":    "#d04a02",
+        "Medium":  "#e76500",
+        "Low":     "#0070f2",
+        "Rare":    "#5b738b",
+        "None":    "#6a6d70",
+        "Unknown": "#6a6d70",
+        "N/A":     "#d9d9d9",
+        "N/T":     "#d9d9d9",
+    }.get(band, "#d9d9d9")
+
+
+# ---------------------------------------------------------------------------
 # Parsing
 # ---------------------------------------------------------------------------
 
@@ -140,10 +395,15 @@ def parse_zip(zip_path: str):
       settings  - dict of run metadata from atc_settings.xml
       findings  - list of dicts, one per in-scope finding
       excluded  - count of out-of-scope findings
+      incl_xref - dict of shared ABAP includes (2+ parents) for Fix-Once Leverage
     """
     settings = {}
     findings = []
     excluded = 0
+    # Track includes across ALL findings (incl. out-of-scope) for Fix-Once Leverage.
+    _incl_to_parents  = defaultdict(set)   # sub_name -> set of (obj_type, obj_name)
+    _incl_to_packages = defaultdict(set)   # sub_name -> set of package names
+    _incl_findings    = defaultdict(list)  # sub_name -> list of in-scope finding dicts
 
     with zipfile.ZipFile(zip_path) as zf:
         names = zf.namelist()
@@ -158,28 +418,87 @@ def parse_zip(zip_path: str):
 
         # findings files
         finding_files = sorted(n for n in names if n.startswith("atc_findings_") and n.endswith(".xml"))
+        if not finding_files:
+            raise ValueError(
+                "No atc_findings_*.xml files found in the ZIP — this does not look like an "
+                f"ATC findings export. ZIP contains: {names[:10]}"
+            )
         for fname in finding_files:
             root = ET.fromstring(zf.read(fname).decode("utf-8"))
             for f in root.findall(".//finding"):
                 check = (f.findtext("check_class") or "").upper()
+                sub_type_raw = f.findtext("sub_type") or ""
+                sub_name_raw = f.findtext("sub_name") or ""
+                obj_type_raw = f.findtext("obj_type") or ""
+                obj_name_raw = f.findtext("obj_name") or ""
+                pkg_raw      = f.findtext("package_name") or ""
+
+                # Track include cross-references for ALL findings (regardless of scope),
+                # so Fix-Once Leverage sees every parent an include is reported under.
+                if sub_type_raw == "INCL" and sub_name_raw:
+                    _incl_to_parents[sub_name_raw].add((obj_type_raw, obj_name_raw))
+                    _incl_to_packages[sub_name_raw].add(pkg_raw)
+
                 if check not in IN_SCOPE_CHECKS:
                     excluded += 1
                     continue
-                findings.append({
+                finding_dict = {
                     "priority":    f.findtext("priority") or "",
-                    "obj_type":    f.findtext("obj_type") or "",
-                    "obj_name":    f.findtext("obj_name") or "",
-                    "sub_type":    f.findtext("sub_type") or "",
-                    "sub_name":    f.findtext("sub_name") or "",
-                    "package":     f.findtext("package_name") or "",
+                    "obj_type":    obj_type_raw,
+                    "obj_name":    obj_name_raw,
+                    "sub_type":    sub_type_raw,
+                    "sub_name":    sub_name_raw,
+                    "package":     pkg_raw,
                     "ref_type":    f.findtext("ref_obj_type") or "",
                     "ref_name":    f.findtext("ref_obj_name") or "",
                     "check_class": check,
                     "msg_code":    f.findtext("message_code") or "",
                     "has_successor": (f.findtext("message_code") or "").endswith("_SUC"),
-                })
+                }
+                findings.append(finding_dict)
 
-    return settings, findings, excluded
+                # Track in-scope findings per include for the Fix-Once score math.
+                if sub_type_raw == "INCL" and sub_name_raw:
+                    _incl_findings[sub_name_raw].append(finding_dict)
+
+    # Build include cross-reference: only shared includes (reported under 2+ parents).
+    incl_xref = {}
+    for incl_name, parents in _incl_to_parents.items():
+        if len(parents) >= 2:
+            # Deduplicate findings by (check_class, msg_code, ref_name, priority) so the
+            # "unique" score reflects the include's real debt, not the per-parent copies.
+            unique_issues = set()
+            prio_counts = {"1": 0, "2": 0, "3": 0}
+            for fd in _incl_findings.get(incl_name, []):
+                issue_key = (fd["check_class"], fd["msg_code"], fd["ref_name"], fd["priority"])
+                if issue_key not in unique_issues:
+                    unique_issues.add(issue_key)
+                    if fd["priority"] in prio_counts:
+                        prio_counts[fd["priority"]] += 1
+
+            n_parents = len(parents)
+            unique_score = weighted_score(prio_counts["1"], prio_counts["2"], prio_counts["3"])
+            inflated_score = unique_score * n_parents
+            savings = inflated_score - unique_score
+
+            incl_xref[incl_name] = {
+                "name": incl_name,
+                "parents": sorted(parents),
+                "packages": sorted(_incl_to_packages.get(incl_name, set())),
+                "n_parents": n_parents,
+                "n_packages": len(_incl_to_packages.get(incl_name, set())),
+                "total_findings": len(_incl_findings.get(incl_name, [])),
+                "unique_findings": len(unique_issues),
+                "p1": prio_counts["1"],
+                "p2": prio_counts["2"],
+                "p3": prio_counts["3"],
+                "unique_score": unique_score,
+                "inflated_score": inflated_score,
+                "savings": savings,
+                "savings_pct": round(savings / inflated_score * 100, 1) if inflated_score else 0.0,
+            }
+
+    return settings, findings, excluded, incl_xref
 
 
 # ---------------------------------------------------------------------------
@@ -209,11 +528,12 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
     obj_pot_score = defaultdict(int)  # accumulates residual score after successor migration
 
     # non-focus objects: tracked for the run bar, excluded from all KPIs
-    non_focus_objs  = {}   # (obj_name, eff_type) -> {"package": ..., "score": ..., "level": ...}
+    non_focus_objs  = {}   # (obj_name, eff_type) -> {"package": ..., "type": ...}
     non_focus_prio  = defaultdict(lambda: {"1": 0, "2": 0, "3": 0})
 
     # per-object successor detail: list of (ref_type, ref_name, access_mode, prio, cr_entry)
     obj_suc_detail = defaultdict(list)
+    obj_p1_nonsuc_detail = defaultdict(list)   # P1 findings without successors, per (obj_name, eff_type)
 
     # per-package counters
     pkg_prio   = defaultdict(lambda: {"1": 0, "2": 0, "3": 0})
@@ -232,7 +552,19 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
 
     # per-package: ref_name -> score within package
     pkg_ref_impact = defaultdict(lambda: defaultdict(int))
+    # per-package × per-ref detail so the client package filter can EXACTLY reduce
+    # the referenced-SAP-object tables (re-sum + re-rank over matched packages, not a
+    # row-hide). objs are sets for distinct-object counts; suc mirrors the "with
+    # successor" table (impact, finding count, distinct objects).
+    pkg_ref_objs       = defaultdict(lambda: defaultdict(set))
+    pkg_ref_suc_impact = defaultdict(lambda: defaultdict(int))
+    pkg_ref_suc_objs   = defaultdict(lambda: defaultdict(set))
+    pkg_ref_suc_find   = defaultdict(lambda: defaultdict(int))
     pkg_pot_score  = defaultdict(int)  # accumulates residual score per package
+    # headline-basis potential reduction per package (Σ = potential_reduction).
+    # Distinct from (score - pkg_pot_score): DPRCTD_SUC findings feed pkg_pot_score
+    # but not pkg_prio, so this reduction reproduces the headline potential exactly.
+    pkg_pot_reduction = defaultdict(int)
 
     # successor potential score
     suc_potential_released = 0  # score reduction if successor is released (-> 0 pts)
@@ -308,6 +640,7 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
             ref_impact[display_ref] += pts
             ref_custom[display_ref].add(obj)
             pkg_ref_impact[pkg][display_ref] += pts
+            pkg_ref_objs[pkg][display_ref].add(obj)
             if display_ref not in ref_type_map:
                 ref_type_map[display_ref] = rtype
             if f["has_successor"]:
@@ -315,6 +648,9 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
                 ref_suc_custom[display_ref].add(obj)
                 ref_suc_packages[display_ref].add(pkg)
                 ref_suc_count[display_ref] += 1
+                pkg_ref_suc_impact[pkg][display_ref] += pts
+                pkg_ref_suc_objs[pkg][display_ref].add(obj)
+                pkg_ref_suc_find[pkg][display_ref] += 1
 
         if f["has_successor"]:
             obj_suc[obj][prio] += 1
@@ -330,6 +666,9 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
             else:
                 suc_potential_classic += max(0, pts - 1)
                 residual = 1
+
+            # headline-basis reduction for this finding (Σ over pkg = potential_reduction)
+            pkg_pot_reduction[pkg] += (pts - residual)
 
             # TABL write with CDS successor → flag as insufficient for write operations
             is_tabl_write = (rtype == "TABL" and access_mode == "Write")
@@ -364,6 +703,14 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
         else:
             obj_pot_score[obj] += pts
             pkg_pot_score[pkg] += pts
+            if prio == "1":
+                obj_p1_nonsuc_detail[obj].append({
+                    "ref_name":    ref,
+                    "ref_type":    rtype,
+                    "access_mode": access_mode,
+                    "display_ref": display_ref,
+                    "msg":         msg,
+                })
 
     # totals
     total_p1 = sum(c["1"] for c in obj_prio.values())
@@ -415,6 +762,7 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
             "score":     sc,
             "pot_score": pot,
             "reduction": sc - pot,
+            "pot_reduction": int(pkg_pot_reduction[pkg]),  # headline-basis (Σ = potential_reduction)
             "red_pct":   round((sc - pot) / sc * 100, 1) if sc else 0.0,
             "level":     worst,
             "obj_count": sum(1 for o in objects if o["package"] == pkg),
@@ -438,6 +786,17 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
                     seen[key]["prio"] = d["prio"]
                     seen[key]["msg"]  = d["msg"]
         return sorted(seen.values(), key=lambda x: int(x["prio"]))
+
+    def _dedup_p1_nonsuc(dets: list) -> list:
+        """Collapse multiple P1 non-successor findings for the same (ref_name, access_mode)."""
+        seen = {}
+        for d in dets:
+            key = (d["ref_name"], d["access_mode"])
+            if key not in seen:
+                seen[key] = {**d, "count": 1}
+            else:
+                seen[key]["count"] += 1
+        return sorted(seen.values(), key=lambda x: (x["ref_name"] or x["msg"] or ""))
 
     # level-upgrade objects: objects that can improve their clean core level
     # by migrating successor-available findings
@@ -490,6 +849,25 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
         -x["score"]
     ), reverse=True)
 
+    # ── Per-package breakdown for the referenced-SAP-object tables ─────────────
+    # Assign each package a stable index; each ref carries its per-package
+    # contributions so the client filter can re-sum + re-rank impact for a matched
+    # package subset EXACTLY (not a row-hide). Σ over all packages reproduces the
+    # server totals (asserted in tests). Sizes are sparse (one entry per pkg×ref pair).
+    _ref_pkg_names = sorted(set(pkg_ref_impact) | set(pkg_ref_suc_impact))
+    _ref_pkg_idx   = {p: i for i, p in enumerate(_ref_pkg_names)}
+    _ref_contrib   = defaultdict(list)   # ref -> [[pkgIdx, pts, nobj], ...]
+    for _p, _refs in pkg_ref_impact.items():
+        _pi = _ref_pkg_idx[_p]
+        for _r, _pts in _refs.items():
+            _ref_contrib[_r].append([_pi, _pts, len(pkg_ref_objs[_p][_r])])
+    _suc_contrib = defaultdict(list)     # ref -> [[pkgIdx, pts, nfind, nobj], ...]
+    for _p, _refs in pkg_ref_suc_impact.items():
+        _pi = _ref_pkg_idx[_p]
+        for _r, _pts in _refs.items():
+            _suc_contrib[_r].append(
+                [_pi, _pts, pkg_ref_suc_find[_p][_r], len(pkg_ref_suc_objs[_p][_r])])
+
     return {
         "total_findings":      len(findings),
         "total_p1": total_p1, "total_p2": total_p2, "total_p3": total_p3,
@@ -498,6 +876,15 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
         "potential_reduction": potential_reduction,
         "suc_findings":        sum(1 for f in findings if f["has_successor"]),
         "level_dist":          level_dist,
+        # raw in-scope finding count per package (incl. every counted finding) —
+        # used by the client-side package filter to recompute the findings tile.
+        "pkg_raw_findings":    Counter(f["package"] or "UNKNOWN" for f in findings),
+        # successor-finding count per package over ALL findings (incl. non-focus types),
+        # so Σ over packages == suc_findings — keeps the filtered "Findings with
+        # Successor" numerator consistent with the pkg_raw_findings denominator.
+        "pkg_suc_findings":    Counter(f["package"] or "UNKNOWN" for f in findings if f["has_successor"]),
+        # Includes packages containing only DPRCTD_SUC (no scored objects).
+        "pkg_pot_reduction":   dict(pkg_pot_reduction),
         "objects":             sorted(objects, key=lambda x: x["score"], reverse=True),
         "packages":            sorted(packages, key=lambda x: x["score"], reverse=True),
         "ref_impact":          sorted(ref_impact.items(), key=lambda x: x[1], reverse=True),
@@ -507,10 +894,15 @@ def aggregate(findings: list, released_lookup: dict, classic_lookup: dict, cr_de
         "ref_suc_custom_count":  {r: len(s) for r, s in ref_suc_custom.items()},
         "ref_suc_pkg_count":     {r: len(s) for r, s in ref_suc_packages.items()},
         "ref_suc_finding_count": dict(ref_suc_count),
+        # per-package × per-ref contributions for the client filter (exact reduction)
+        "ref_pkg_names":   _ref_pkg_names,
+        "ref_impact_pkg":  [{"n": r, "c": c} for r, c in _ref_contrib.items()],
+        "ref_suc_pkg":     [{"n": r, "c": c} for r, c in _suc_contrib.items()],
         "level_upgrades":      level_upgrades,
         "pkg_level_upgrades":  pkg_level_upgrades,
         # key: (obj_name, obj_type) — HTML lookup uses both name and type
         "obj_suc_detail":      {obj: _dedup_suc_detail(dets) for obj, dets in obj_suc_detail.items()},
+        "obj_p1_nonsuc_detail": {obj: _dedup_p1_nonsuc(dets) for obj, dets in obj_p1_nonsuc_detail.items()},
         # non-focus objects: tracked but excluded from all KPIs (Object Type Harmonization)
         "non_focus_obj_count": len(non_focus_objs),
         "non_focus_type_counts": dict(Counter(v["type"] for v in non_focus_objs.values())),
@@ -601,28 +993,20 @@ def info_page_html(agg: dict, cr_meta: dict) -> str:
         In addition to the check class filter, this dashboard applies an
         <strong>Object Type Harmonization</strong> that restricts KPI calculations
         to a curated set of <strong>logic-bearing ("focus") object types</strong>.
-        This aligns with the SAP RISE with SAP Methodology Dashboard as of September 2026,
-        which introduced this concept to ensure consistent object counts across data sources
-        (ATC and CCA) and to exclude purely declarative or non-executable types from clean
-        core debt scoring.
-        See also:
+        The default <code>rise</code> set follows
         <a href="https://me.sap.com/notes/3761018" target="_blank">SAP Note 3761018</a>.
+        The optional <code>broad</code> set is exploratory and NOT RISE-aligned.
+        Active focus types: <strong>{", ".join(sorted(FOCUS_OBJECT_TYPES))}</strong>.
       </p>
       <table style="max-width:700px; margin-bottom:1rem;">
         <thead><tr><th>Focus Object Types (included in KPIs)</th><th>Non-Focus Types (tracked, excluded from KPIs)</th></tr></thead>
         <tbody>
           <tr>
             <td style="vertical-align:top;">
-              <code>BDEF</code> Behavior Definition · <code>CLAS</code> Class · <code>INTF</code> Interface ·
-              <code>FUNC</code> Function Module · <code>FUGR</code> Function Group · <code>FUGX</code> Function Group Ext. ·
-              <code>PROG</code> Program · <code>DDLS</code> CDS View ·
-              <code>ENHO</code> Enhancement Implementation · <code>SXCI</code> BAdI Implementation
+              {" · ".join(f"<code>{t}</code>" for t in sorted(FOCUS_OBJECT_TYPES))}
             </td>
             <td style="vertical-align:top;">
-              <code>TABL</code> Table/Structure · <code>VIEW</code> Database/Help View ·
-              <code>SSFO</code> Smart Form · <code>SFPF</code> PDF Form ·
-              <code>FUGS</code> Function Group Shared Part ·
-              <code>DOMA</code> Domain · <code>WAPA</code> Web Dynpro App · and others
+              {" · ".join(f"<code>{t}</code>" for t in sorted({"BDEF", "SXCI", "TABL", "DTEL", "ENHS", "ENHX", "VIEW", "SSFO", "SFPF", "FUGS", "DOMA", "WAPA"} - FOCUS_OBJECT_TYPES))} · and others
             </td>
           </tr>
         </tbody>
@@ -644,7 +1028,7 @@ def info_page_html(agg: dict, cr_meta: dict) -> str:
           Focus objects with no findings are not present in the ATC export and therefore cannot be
           assessed here. They are <em>not</em> labelled "Level A" — that classification requires
           a confirmed absence of findings from a complete ATC run. This analysis covers
-          <strong>{total_objs:,} focus objects</strong> with findings.
+          <strong><span id="method-focus-objs">{total_objs:,}</span> focus objects</strong> with findings.
         </span>
       </div>
     </div>
@@ -721,7 +1105,7 @@ def info_page_html(agg: dict, cr_meta: dict) -> str:
         </tbody>
       </table>
       <p style="font-size:0.8125rem; color:var(--sap-text-secondary);">
-        Total for this run: <strong>{fmt_score(total_score)} points</strong> across all {total_objs:,} objects with findings.
+        Total for this run: <strong><span id="method-run-score">{fmt_score(total_score)}</span> points</strong> across all <span id="method-run-objs">{total_objs:,}</span> objects with findings.
       </p>
     </div>
 
@@ -934,7 +1318,7 @@ def info_page_html(agg: dict, cr_meta: dict) -> str:
           Level A. The "B*" marker is informational — the Clean Core level framework only has A/B/C/D.
           <br/>
           Object types that <em>do</em> support ABAP Cloud Language Version include:
-          BDEF, CLAS, INTF, FUNC, DDLS, DTEL. For these, Level A is technically achievable
+          {", ".join(sorted(LEVEL_A_CAPABLE_TYPES))}. For these, Level A is technically achievable
           after full successor migration — but always verify functional scope per use case.
         </span>
       </div>
@@ -972,8 +1356,172 @@ def info_page_html(agg: dict, cr_meta: dict) -> str:
         <span class="notice-icon">ℹ</span>
         <span>
           <strong>Bundled CR version:</strong> commit date <strong>{cr_date}</strong> ({cr_msg}).<br/>
-          To check for updates: <code>python scripts/update_cr_data.py --check</code><br/>
-          See <code>references/HOW-TO-UPDATE-CR-DATA.md</code> for full instructions.
+          Data is bundled with the skill and refreshed by maintainers — end users do not need
+          to run updates or access the network for score calculation.
+        </span>
+      </div>
+    </div>
+
+    <div class="section-title">10 · Production Usage Data (Optional Enrichment)</div>
+    <div class="card">
+      <p style="margin-bottom:0.75rem;">
+        When an <strong>AGSCCL_OBJECT</strong> export is supplied via the <code>--usage</code>
+        argument, the dashboard enriches each object with production execution frequency data.
+        This helps prioritize remediation of actively-used code over dormant objects.
+      </p>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">Data Source</p>
+      <p style="margin-bottom:0.75rem;">
+        The AGSCCL_OBJECT report is available in SAP Solution Manager or via the
+        <em>Custom Code Lifecycle Management (CCLM)</em> workstream. It records per-object
+        execution statistics over the monitoring period.
+        The key field is <code>EXECFREQUENCY</code> — a ratio between 0.0 and 1.0 representing
+        the fraction of days the object was executed since CCLM tracking began.
+      </p>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">Usage Bands</p>
+      <p style="margin-bottom:0.5rem;">
+        The raw frequency ratio is mapped to human-readable bands displayed as colored dots
+        next to object names:
+      </p>
+      <table style="max-width:700px; margin-bottom:1rem;">
+        <thead><tr><th>Dot</th><th>Band</th><th>Frequency Range</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="usage-dot" style="background:#bb0000;"></span></td>
+            <td><strong>Daily</strong></td>
+            <td>≥ 0.60</td>
+            <td>Executed most business days (220+ days/year)</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#d04a02;"></span></td>
+            <td><strong>High</strong></td>
+            <td>0.20 – 0.60</td>
+            <td>Executed frequently (73 – 219 days/year)</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#e76500;"></span></td>
+            <td><strong>Medium</strong></td>
+            <td>0.05 – 0.20</td>
+            <td>Periodic execution (18 – 73 days/year)</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#0070f2;"></span></td>
+            <td><strong>Low</strong></td>
+            <td>0.01 – 0.05</td>
+            <td>Infrequent execution (4 – 18 days/year)</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#5b738b;"></span></td>
+            <td><strong>Rare</strong></td>
+            <td>&gt; 0 and &lt; 0.01</td>
+            <td>Near-zero execution (&lt; 4 days/year)</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#6a6d70;"></span></td>
+            <td><strong>None</strong></td>
+            <td>0.0 + has Last Used date</td>
+            <td>Confirmed dormant since CCLM activation</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot usage-unknown"></span></td>
+            <td><strong>Unknown</strong></td>
+            <td>0.0 + blank Last Used</td>
+            <td>Ambiguous — never executed or last used before CCLM activation</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot" style="background:#d9d9d9;"></span></td>
+            <td><strong>N/A</strong></td>
+            <td>—</td>
+            <td>Trackable type (FUNC/PROG/CLAS/FUGR) but not found in usage file</td>
+          </tr>
+          <tr>
+            <td><span class="usage-dot usage-nt"></span></td>
+            <td><strong>N/T</strong></td>
+            <td>—</td>
+            <td>Not Tracked — object type not monitored by CCLM (e.g., TABL, ENHO, WDYN, INTF)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">Join Logic</p>
+      <p style="margin-bottom:0.75rem;">
+        Objects are matched between the ATC findings and the usage file by object name and type:
+      </p>
+      <table style="max-width:680px; margin-bottom:1rem;">
+        <thead><tr><th>ATC Object Type</th><th>Usage File Match</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>FUNC</td><td>OBJ_TYPE = FUNC (LIMU)</td><td>Function module name direct match</td></tr>
+          <tr><td>PROG</td><td>OBJ_TYPE = PROG (R3TR)</td><td>Program name direct match</td></tr>
+          <tr><td>CLAS</td><td>OBJ_TYPE = CLAS (R3TR) + METH (LIMU)</td><td>Class-level frequency = max(class freq, max method freq)</td></tr>
+          <tr><td>FUGR</td><td>OBJ_TYPE = FUGR (R3TR)</td><td>Function group name direct match; includes subroutine execution (see below)</td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">Important Caveats</p>
+      <div class="notice" style="margin-bottom:0.75rem; background:#fffbe6; border-color:#e6c200; color:#5a4e00;">
+        <span class="notice-icon">⚠</span>
+        <span>
+          <strong>CCLM Activation Date:</strong> CCLM aggregation was activated at a customer-specific
+          date (often around October 2020). A blank "Last Used" date may mean the object was <em>never</em>
+          executed, <strong>or</strong> its most recent execution was <em>before</em> CCLM tracking started.
+          Objects in the <strong>Unknown</strong> band fall into this ambiguous category.
+        </span>
+      </div>
+      <div class="notice" style="margin-bottom:0.75rem; background:#fffbe6; border-color:#e6c200; color:#5a4e00;">
+        <span class="notice-icon">⚠</span>
+        <span>
+          <strong>Non-Executable Objects:</strong> Only directly-executable ABAP objects are tracked
+          by CCLM. Include programs, workflow templates, and table definitions cannot be individually
+          executed, so their "Last Used" date will always be blank. However, this does <em>not</em> affect
+          the dashboard — ATC findings on includes are attributed to their parent program or function group,
+          which <em>is</em> directly executable and trackable.
+        </span>
+      </div>
+      <div class="notice" style="margin-bottom:0.75rem; background:#f0f8ff; border-color:#b0cce8; color:#1a3a5a;">
+        <span class="notice-icon">ℹ</span>
+        <span>
+          <strong>Subroutine Attribution:</strong> Execution of subroutines inside function group includes
+          (e.g., public/private headers, FG includes) is attributed to the parent function group (FUGR)
+          in the usage data. Similarly, method-level usage is aggregated to the parent class (CLAS).
+          This means FUGR and CLAS usage figures reflect the full execution of their sub-objects.
+        </span>
+      </div>
+      <div class="notice" style="margin-bottom:0.75rem; background:#f0f8ff; border-color:#b0cce8; color:#1a3a5a;">
+        <span class="notice-icon">ℹ</span>
+        <span>
+          <strong>Non-Production Objects:</strong> Some custom objects are designed exclusively for
+          development or QA systems (e.g., test data generators, transport utilities). These will appear
+          as "never used" in production data even if they are actively used in non-production.
+          Consider this when evaluating objects in the <strong>Unknown</strong> or <strong>None</strong> bands.
+        </span>
+      </div>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">KPI: Production Usage</p>
+      <p style="margin-bottom:0.75rem;">
+        The "Production Usage" KPI card on the Dashboard tab shows:
+      </p>
+      <ul style="margin-bottom:0.75rem; padding-left:1.5rem;">
+        <li><strong>Actively used %</strong> — percentage of matched objects with exec frequency &gt; 0</li>
+        <li><strong>Matched</strong> — how many ATC objects were found in the usage data</li>
+        <li><strong>Score in active</strong> — total technical debt score concentrated in actively-used objects (indicates risk in running code)</li>
+      </ul>
+
+      <p style="font-weight:600; margin-bottom:0.5rem;">Excel Export</p>
+      <p style="margin-bottom:0.75rem;">
+        When exporting tables that contain usage dots, the object name is prefixed with the
+        usage band in brackets (e.g., <code>[Daily] ZEMCA_MDSI_ORDER_CREATE_V9</code>,
+        <code>[Unknown] ZOLD_LEGACY_REPORT</code>).
+        This allows filtering and sorting by usage in Excel. The All Data tab additionally
+        exports dedicated "Usage" and "Last Used" columns.
+      </p>
+
+      <div class="notice" style="margin:0; background:#f0f8ff; border-color:#b0cce8; color:#1a3a5a;">
+        <span class="notice-icon">ℹ</span>
+        <span>
+          <strong>Without usage data:</strong> When no <code>--usage</code> file is supplied,
+          the dashboard renders identically to previous versions — no dots, no Usage columns,
+          no Production Usage KPI card.
         </span>
       </div>
     </div>
@@ -1018,17 +1566,24 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
     # Build a compact label like "106 (VIEW×60, SSFO×32, …)"
     _nf_parts = ", ".join(f"{t}×{c}" for t, c in sorted(non_focus_type_counts.items(), key=lambda x: -x[1]))
     non_focus_label = f"{non_focus_obj_count:,} ({_nf_parts})" if _nf_parts else str(non_focus_obj_count)
+    object_set_banner = ""
+    if agg.get("object_set") == "broad":
+        object_set_banner = (
+            '<div class="object-set-banner">⚠ Broad object-type set — '
+            '<strong>NOT aligned with the RISE with SAP Methodology Dashboard</strong>. '
+            'Adds TABL, DTEL, ENHS, ENHX; drops BDEF, SXCI. '
+            'Re-run without <code>--object-set broad</code> for RISE-aligned results.</div>'
+        )
 
     level_dist = agg["level_dist"]
     total_objs = len(agg["objects"])
 
     # ── Auto-scaling by data size ─────────────────────────────────────────
-    # The HTML size is driven by two things that grow with the customer:
-    #   1. dashboard table rows (bounded by DASH_MAX)
-    #   2. referenced-object "chips" per package row = packages × refs (multiplicative)
-    # We pick caps from the actual export size so a huge customer still gets an
-    # openable file. All Data *row* tables stay complete (that's the full view);
-    # only the per-package chip rendering and the dashboard top-N are bounded.
+    # The HTML size is driven primarily by the referenced-object "chips" per
+    # package row (packages × refs = multiplicative growth). We cap chip
+    # rendering and chart bars by data size so even a huge customer gets an
+    # openable file. All table rows are fully rendered (visibility controlled
+    # by the Show-N dropdown defaulting to 10).
     n_findings = agg["total_findings"]
     n_objects  = len(agg["objects"])
     max_pkg_refs = max((len(p["top3_refs"]) for p in agg["packages"]), default=0)
@@ -1052,20 +1607,19 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
     print(f"  Size tier         : {SIZE_TIER} "
           f"(findings={n_findings:,}, objects={n_objects:,}, max refs/pkg={max_pkg_refs:,})",
           file=sys.stderr)
-    print(f"  Render caps       : dashboard rows={DASH_MAX}, chart bars={CHART_MAX}, "
+    print(f"  Render caps       : dashboard rows=all, chart bars={CHART_MAX}, "
           f"refs/pkg={CHIP_CAP}", file=sys.stderr)
 
-    # Dashboard tables render up to DASH_MAX rows into the HTML; a per-table
-    # dropdown reveals a subset client-side (full lists live in All Data).
-    top_pkgs = agg["packages"][:DASH_MAX]
-    top_objs_score = agg["objects"][:DASH_MAX]
-    top_objs_d = sorted(agg["objects"], key=lambda x: x["p1"], reverse=True)[:DASH_MAX]
-    top_refs = agg["ref_impact"][:DASH_MAX]
-    top_refs_suc = agg["ref_suc_impact"][:DASH_MAX]
+    # Dashboard tables render ALL rows into the HTML; a per-table dropdown
+    # controls visibility client-side (defaulting to 10 shown).
+    top_pkgs = agg["packages"]
+    top_objs_score = agg["objects"]
+    top_objs_d = sorted(agg["objects"], key=lambda x: x["p1"], reverse=True)
+    top_refs = agg["ref_impact"]
+    top_refs_suc = agg["ref_suc_impact"]
 
-    # Row-count dropdown steps adapt to DASH_MAX (only offer steps we actually render).
-    _ALL_STEPS = (10, 25, 50, 100, 250, 500, 1000)
-    ROW_STEPS = tuple(n for n in _ALL_STEPS if n <= DASH_MAX)
+    # Row-count dropdown steps offered to the user.
+    ROW_STEPS = (10, 25, 50, 100, 250, 500, 1000)
 
     # "Save to Excel" button — exports the currently-visible rows of one table.
     def export_button(table_id: str) -> str:
@@ -1085,16 +1639,16 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             if n <= total:
                 sel = " selected" if n == 10 else ""
                 opts.append(f'<option value="{n}"{sel}>{n}</option>')
-        # always offer the exact total if it isn't already an option and is within the render cap
-        if total <= DASH_MAX and total not in steps:
+        # always offer the exact total if it isn't already an option
+        if total not in steps:
             sel = " selected" if total <= 10 else ""
-            opts.append(f'<option value="{total}"{sel}>All {total}</option>')
+            opts.append(f'<option value="{total}"{sel}>All {total:,}</option>')
         opts_html = "".join(opts)
         return (
             f'<span class="rowcount-ctl">Show '
             f'<select class="rowcount-select" data-table="{table_id}" '
             f'onchange="applyRowCount(this.value, this.dataset.table)">{opts_html}</select>'
-            f' of {total:,}</span>{export_button(table_id)}'
+            f' of <span class="rowcount-total" data-table="{table_id}">{total:,}</span></span>{export_button(table_id)}'
         )
 
     # --- Build table rows ---
@@ -1115,15 +1669,103 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             f'</span>{export_button(target_id) if exportable else ""}'
         )
 
+    def _usage_kpi_card(a: dict) -> str:
+        """Render the Production Usage KPI card (only when usage data is available)."""
+        if not a.get("usage_available"):
+            return ""
+        matched = a.get("usage_matched", 0)
+        active = a.get("usage_active", 0)
+        unknown = a.get("usage_unknown", 0)
+        total_objs = len(a.get("objects", []))
+        match_pct = f"{matched / total_objs * 100:.0f}" if total_objs else "0"
+        active_pct = f"{active / matched * 100:.0f}" if matched else "0"
+        # Calculate score in actively-used objects
+        active_score = sum(o["score"] for o in a["objects"] if o.get("exec_freq") and o["exec_freq"] > 0)
+        active_score_pct = f"{active_score / a['total_score'] * 100:.0f}" if a["total_score"] else "0"
+        unknown_note = f" &middot; Unknown: {unknown:,}" if unknown else ""
+        return f"""
+    <div class="kpi-card" style="border-top: 4px solid #0070f2;">
+      <div class="kpi-label">Production Usage
+        <span class="kpi-info" title="Objects matched to AGSCCL_OBJECT production usage data. 'Actively Used' means exec frequency > 0 (executed at least once since CCLM activation). 'Unknown' objects have ambiguous usage status (may predate CCLM tracking).">&#9432;</span>
+      </div>
+      <div class="kpi-value" style="color:#0070f2;" id="kpi-usage-pct">{active_pct}%</div>
+      <div class="kpi-sub"><span id="kpi-usage-active">{active:,}</span> of <span id="kpi-usage-matched">{matched:,}</span> matched objects actively used
+        <br/><span style="font-size:0.7rem; color:var(--sap-text-secondary);">
+          Matched: <span id="kpi-usage-matched2">{matched:,}</span> / <span id="kpi-usage-total">{total_objs:,}</span> (<span id="kpi-usage-matchpct">{match_pct}</span>%){unknown_note}
+          <br/>Score in active: <span id="kpi-usage-score">{fmt_score(active_score)}</span> (<span id="kpi-usage-scorepct">{active_score_pct}</span>% of total)</span>
+      </div>
+    </div>"""
+
+    def _usage_sort_control(a: dict) -> str:
+        """Render a sort-by dropdown for the All Objects table (includes Usage option when available)."""
+        if not a.get("usage_available"):
+            return ""
+        return (
+            '<span class="rowcount-ctl">Sort '
+            '<select class="rowcount-select" onchange="sortAlldataObj(this.value)">'
+            '<option value="score" selected>by Score</option>'
+            '<option value="usage_desc">by Usage (high first)</option>'
+            '<option value="usage_asc">by Usage (low first)</option>'
+            '<option value="last_used">by Last Used</option>'
+            '</select></span>'
+        )
+
+    def _usage_legend(a: dict) -> str:
+        """Render a compact legend explaining the usage dot colors."""
+        if not a.get("usage_available"):
+            return ""
+        return """<div class="usage-legend">
+      <span class="usage-legend-title">Production Usage:</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#bb0000;"></span>Daily</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#d04a02;"></span>High</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#e76500;"></span>Medium</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#0070f2;"></span>Low</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#5b738b;"></span>Rare</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#6a6d70;"></span>None</span>
+      <span class="usage-legend-item"><span class="usage-dot usage-unknown"></span>Unknown</span>
+      <span class="usage-legend-item"><span class="usage-dot" style="background:#d9d9d9;"></span>N/A</span>
+      <span class="usage-legend-item"><span class="usage-dot usage-nt"></span>N/T</span>
+    </div>"""
+
+    def _usage_flag(o: dict) -> str:
+        """Return a small colored dot indicating production usage, or empty string.
+        Includes a visually-hidden text label for Excel export."""
+        if not agg.get("usage_available"):
+            return ""
+        band = o.get("usage_band", "")
+        freq = o.get("exec_freq")
+
+        if band == "N/T":
+            # Non-trackable type — render a dash
+            return '<span class="usage-dot usage-nt" title="Not Tracked — object type not monitored by CCLM"><span class="sr-only">[N/T] </span></span>'
+        if band == "N/A":
+            # Trackable but not found in usage file
+            return '<span class="usage-dot" style="background:#d9d9d9;" title="N/A — not found in usage data"><span class="sr-only">[N/A] </span></span>'
+        if band == "Unknown":
+            # Ambiguous: freq=0 + no last_used → could be pre-CCLM
+            return '<span class="usage-dot usage-unknown" title="Unknown — no execution recorded (may predate CCLM tracking)"><span class="sr-only">[Unknown] </span></span>'
+        if band == "None":
+            # Confirmed dormant: freq=0 but has a last_used date
+            return '<span class="usage-dot" style="background:#6a6d70;" title="None — confirmed dormant since CCLM activation"><span class="sr-only">[None] </span></span>'
+        # Active bands
+        color = _usage_color(band)
+        freq_str = f" (freq {freq:.4f})" if freq is not None else ""
+        return f'<span class="usage-dot" style="background:{color};" title="{band} usage{freq_str}"><span class="sr-only">[{band}] </span></span>'
+
+    def _row_style(i: int, default_show: int = 10) -> str:
+        """Return inline style to hide rows beyond the default visible count."""
+        return ' style="display:none"' if i > default_show else ''
+
     def obj_rows(obj_list: list, sort_col: str) -> str:
         rows = []
         for i, o in enumerate(obj_list, 1):
             sc = fmt_score(o["score"])
             badge = level_badge(o["level"])
+            flag = _usage_flag(o)
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
-                f'<td class="mono">{o["name"]}</td>'
+                f'<td class="mono">{flag}{o["name"]}</td>'
                 f'<td>{o["type"]}</td>'
                 f'<td class="mono">{o["package"]}</td>'
                 f'<td class="num red">{o["p1"]}</td>'
@@ -1137,12 +1779,29 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
 
     def obj_rows_full(obj_list: list) -> str:
         """All Data objects table — includes potential/reduction columns so this
-        table is a complete superset of the (capped) Cleanup Potential tables."""
+        table is a complete superset of the (capped) Cleanup Potential tables.
+        When usage data is available, adds Usage band and Last Used columns."""
+        has_usage = agg.get("usage_available", False)
         rows = []
         for i, o in enumerate(obj_list, 1):
             badge = level_badge(o["level"])
+            usage_cols = ""
+            if has_usage:
+                last = o.get("last_used", "")
+                band = o.get("usage_band", "")
+                color = _usage_color(band)
+                if band in ("N/T", "N/A", "Unknown", "None"):
+                    band_badge = f'<span class="usage-badge" style="color:{color}">{band}</span>'
+                elif band:
+                    band_badge = f'<span class="usage-badge" style="color:{color}">{band}</span>'
+                else:
+                    band_badge = ""
+                usage_cols = (
+                    f'<td class="num">{band_badge}</td>'
+                    f'<td class="num" style="white-space:nowrap;font-size:0.75rem;">{last}</td>'
+                )
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}" data-usagefreq="{o.get("exec_freq") if o.get("exec_freq") is not None else -1}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono">{o["name"]}</td>'
                 f'<td>{o["type"]}</td>'
@@ -1155,11 +1814,12 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 f'<td class="num" style="color:var(--sap-success);font-weight:700;">{fmt_score(o["reduction"])}</td>'
                 f'<td class="num">{o["red_pct"]:.1f}%</td>'
                 f'<td>{badge}</td>'
+                f'{usage_cols}'
                 f'</tr>'
             )
         return "\n".join(rows)
 
-    def pkg_rows(pkg_list: list, chip_cap: int = None, more_hint: str = "see All Data") -> str:
+    def pkg_rows(pkg_list: list, chip_cap: int = None, more_hint: str = "see All Data", default_refs: int = 5, default_rows: int = 10) -> str:
         cap = chip_cap if chip_cap is not None else CHIP_CAP
         rows = []
         for i, p in enumerate(pkg_list, 1):
@@ -1171,9 +1831,12 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             # overflow to the complete All Data table; on All Data itself it's uncapped.
             all_refs = p["top3_refs"]
             for ri, (r, s) in enumerate(all_refs[:cap]):
-                # data-refidx lets the "SAP Objects" dropdown reveal/hide chips
+                # data-refidx lets the "SAP Objects" dropdown reveal/hide chips.
+                # Chips beyond the default are hidden in the HTML so the page
+                # renders correctly without waiting for JS.
+                hide = ' style="display:none"' if ri >= default_refs else ''
                 refs_parts.append(
-                    f'<span class="ref-chip" data-refidx="{ri}">{r} <em>({fmt_score(s)})</em></span>'
+                    f'<span class="ref-chip" data-refidx="{ri}"{hide}>{r} <em>({fmt_score(s)})</em></span>'
                 )
             if len(all_refs) > cap and more_hint:
                 refs_parts.append(
@@ -1182,7 +1845,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 )
             refs_html = "".join(refs_parts) if refs_parts else "—"
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i, default_show=default_rows)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono bold">{p["name"]}</td>'
                 f'<td class="num">{p["obj_count"]}</td>'
@@ -1203,7 +1866,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             bar_w = int(sc / max_score * 100)
             custom_cnt = agg["ref_custom_count"].get(ref, 0)
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono">{ref}</td>'
                 f'<td class="num">{custom_cnt}</td>'
@@ -1236,7 +1899,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 f'{obj_cnt} obj / {pkg_cnt} pkg</span>'
             )
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono">{ref}</td>'
                 f'<td class="num">{finding_cnt}</td>'
@@ -1255,22 +1918,24 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
         successor-available findings were migrated (worst-finding logic)."""
         LEVEL_KEY = {"1": "D", "2": "C", "3": "B", None: "A"}
 
-        # index object metadata (level + potential level after migrating successors)
+        # index object metadata (level + potential level after migrating successors).
+        # Keyed by the composite (name, type) key — obj_suc_detail uses the same key.
         obj_meta = {}
         for o in agg["objects"]:
             rem_p1 = o["p1"] - o["suc_p1"]
             rem_p2 = o["p2"] - o["suc_p2"]
             rem_p3 = o["p3"] - o["suc_p3"]
             pot = "1" if rem_p1 > 0 else ("2" if rem_p2 > 0 else ("3" if rem_p3 > 0 else None))
-            obj_meta[o["name"]] = {
+            obj_meta[(o["name"], o["type"])] = {
                 "type": o["type"], "package": o["package"],
                 "level": o["level"], "pot_level": pot, "score": o["score"],
             }
 
         # flatten obj_suc_detail into rows
         flat = []
-        for obj_name, dets in agg["obj_suc_detail"].items():
-            meta = obj_meta.get(obj_name, {})
+        for obj_key, dets in agg["obj_suc_detail"].items():
+            obj_name = obj_key[0] if isinstance(obj_key, tuple) else obj_key
+            meta = obj_meta.get(obj_key, {})
             for d in dets:
                 # successor target string
                 if d["successors"]:
@@ -1315,7 +1980,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             warn = ' <span class="write-warn">⚠ write</span>' if r["write_warning"] else ""
             prio_color = "var(--sap-error)" if r["prio"] == "1" else "var(--sap-warning)" if r["prio"] == "2" else "var(--sap-info)"
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono">{r["ref"]}</td>'
                 f'<td class="mono" style="color:var(--sap-success);">{r["successor"]}{warn}</td>'
@@ -1328,6 +1993,84 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 f'</tr>'
             )
         return "\n".join(rows)
+
+    def incl_xref_rows() -> str:
+        """Render the Include Cross-Reference table rows."""
+        xref = agg.get("incl_xref", {})
+        if not xref:
+            return '<tr><td colspan="9" style="text-align:center;color:var(--sap-text-secondary);">No shared includes found.</td></tr>'
+        # Sort by savings descending
+        sorted_incls = sorted(xref.values(), key=lambda x: x["savings"], reverse=True)
+        rows = []
+        max_savings = sorted_incls[0]["savings"] if sorted_incls else 1
+        for i, inc in enumerate(sorted_incls, 1):
+            bar_w = int(inc["savings"] / max_savings * 100) if max_savings else 0
+            # Build expandable parents list
+            parents_html_parts = []
+            for ptype, pname in inc["parents"][:20]:
+                parents_html_parts.append(f'<span class="ref-chip">{ptype} {pname}</span>')
+            if len(inc["parents"]) > 20:
+                parents_html_parts.append(f'<span class="ref-more">+{len(inc["parents"])-20} more</span>')
+            parents_html = "".join(parents_html_parts)
+
+            panel_id = f"incl-detail-{inc['name'].replace('/','_').replace(' ','_').replace('=','_')}"
+            rows.append(
+                f'<tr data-rowidx="{i}"{" style=\"display:none;cursor:pointer;\"" if i > 10 else " style=\"cursor:pointer;\""} onclick="toggleInclDetail(\'{panel_id}\')">'
+                f'<td class="rank">{i}</td>'
+                f'<td class="mono bold" style="color:var(--sap-link);">{inc["name"]}</td>'
+                f'<td class="num">{inc["n_parents"]}</td>'
+                f'<td class="num">{inc["n_packages"]}</td>'
+                f'<td class="num">{inc["unique_findings"]}</td>'
+                f'<td class="num">{fmt_score(inc["unique_score"])}</td>'
+                f'<td class="num">{fmt_score(inc["inflated_score"])}</td>'
+                f'<td class="num bold" style="color:var(--sap-success);">{fmt_score(inc["savings"])} ({inc["savings_pct"]:.0f}%)</td>'
+                f'<td><div class="mini-bar"><div class="mini-bar-fill" style="width:{bar_w}%;background:var(--sap-success)"></div></div></td>'
+                f'</tr>'
+            )
+        return "\n".join(rows)
+
+    def incl_xref_detail_rows() -> str:
+        """Render detailed parent breakdown for top shared includes."""
+        xref = agg.get("incl_xref", {})
+        if not xref:
+            return ""
+        sorted_incls = sorted(xref.values(), key=lambda x: x["savings"], reverse=True)
+
+        # Build object lookup for level info
+        obj_level_lookup = {}
+        for o in agg["objects"]:
+            obj_level_lookup[(o["name"], o["type"])] = o
+
+        panels = []
+        for i, inc in enumerate(sorted_incls, 1):
+            panel_rows = []
+            for ptype, pname in inc["parents"]:
+                obj_info = obj_level_lookup.get((pname, ptype), {})
+                level = obj_info.get("level", "?")
+                score = obj_info.get("score", 0)
+                pkg = obj_info.get("package", "")
+                level_html = level_badge(level) if level in ("1","2","3") else '<span style="color:var(--sap-text-secondary);">—</span>'
+                panel_rows.append(
+                    f'<tr>'
+                    f'<td>{ptype}</td>'
+                    f'<td class="mono">{pname}</td>'
+                    f'<td class="mono">{pkg}</td>'
+                    f'<td>{level_html}</td>'
+                    f'<td class="num">{fmt_score(score)}</td>'
+                    f'</tr>'
+                )
+            panel_id = f"incl-detail-{inc['name'].replace('/','_').replace(' ','_').replace('=','_')}"
+            panels.append(
+                f'<div class="incl-detail-panel" data-inclidx="{i}" id="{panel_id}" style="display:none;margin-bottom:1.5rem;">'
+                f'<div style="font-weight:700;margin-bottom:0.5rem;">Parents of <code>{inc["name"]}</code> '
+                f'({inc["n_parents"]} objects, {inc["unique_findings"]} unique issues, '
+                f'fix-once savings: {fmt_score(inc["savings"])} pts)</div>'
+                f'<table style="width:100%;">'
+                f'<thead><tr><th>Type</th><th>Parent Object</th><th>Package</th><th>Level</th><th class="num">Total Score</th></tr></thead>'
+                f'<tbody>{"".join(panel_rows)}</tbody>'
+                f'</table></div>'
+            )
+        return "\n".join(panels)
 
     # level distribution cards
     def level_cards() -> str:
@@ -1344,15 +2087,15 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
             cards.append(
                 f'<div class="level-card" style="border-top: 4px solid {color}">'
                 f'<div class="level-label" style="color:{color}">{label}</div>'
-                f'<div class="level-count">{cnt}</div>'
-                f'<div class="level-pct">objects ({p}%)</div>'
+                f'<div class="level-count" id="lvl-{key}-count">{cnt}</div>'
+                f'<div class="level-pct">objects (<span id="lvl-{key}-pct">{p}</span>%)</div>'
                 f'<div class="level-note">worst finding = {note}</div>'
                 f'</div>'
             )
         cards.append(
             f'<div class="level-card info-card">'
             f'<div class="level-label" style="color:#5a5a5a">Objects in analysis</div>'
-            f'<div class="level-count">{total_objs}</div>'
+            f'<div class="level-count" id="lvl-total">{total_objs}</div>'
             f'<div class="level-pct">with at least one finding</div>'
             f'<div class="level-note">Level A = no finding — not in ATC export</div>'
             f'</div>'
@@ -1406,7 +2149,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 f'</div>'
             )
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
                 f'<td class="mono bold">{p["name"]}</td>'
                 f'<td>{sc_bar}</td>'
@@ -1422,10 +2165,11 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
         for i, o in enumerate(obj_list, 1):
             bar = cleanup_bar(o["red_pct"], o["score"])
             tag = size_tag(o["score"])
+            flag = _usage_flag(o)
             rows.append(
-                f'<tr data-rowidx="{i}">'
+                f'<tr data-rowidx="{i}"{_row_style(i)}>'
                 f'<td class="rank">{i}</td>'
-                f'<td class="mono">{o["name"]}</td>'
+                f'<td class="mono">{flag}{o["name"]}</td>'
                 f'<td class="mono">{o["package"]}</td>'
                 f'<td>{tag} {fmt_score(o["score"])}</td>'
                 f'<td class="num">{fmt_score(o["pot_score"])}</td>'
@@ -1572,9 +2316,10 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
 
                     tag = size_tag(o["score"])
                     detail_html = make_detail_panel(o["name"], o["type"])
+                    flag = _usage_flag(o)
                     rows.append(
                         f'<tr data-rowidx="{_row_i}">'
-                        f'<td class="mono">{o["name"]}</td>'
+                        f'<td class="mono">{flag}{o["name"]}</td>'
                         f'<td>{o["type"]}</td>'
                         f'<td class="mono">{o["package"]}</td>'
                         f'<td>{tag} {fmt_score(o["score"])}</td>'
@@ -1645,26 +2390,25 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
     }}
     </script>"""
 
-    def upgrade_summary_html(upgrades: list) -> str:
-        """Compact summary table: one row per transition, switches to that sub-tab on click."""
-        LEVEL_NAME  = {"1": "Level D", "2": "Level C", "3": "Level B", None: "Level A"}
-        LEVEL_COLOR_UP = {"1": "#bb0000", "2": "#e76500", "3": "#0070f2", None: "#107e3e"}
-        TRANSITION_ORDER = [("1",None),("1","2"),("1","3"),("2",None),("2","3"),("3",None)]
+    def _upgrade_transition_rows(upgrades: list) -> list:
+        """Shared row model for the obj-upgrade summary: one entry per rendered row.
 
+        Returns [(tab_key, cur, pot_level, is_b_star, subobjs), ...] in display order.
+        Both the HTML renderer and the per-package reduction payload consume this so
+        the two can never drift out of sync.
+        """
+        TRANSITION_ORDER = [("1",None),("1","2"),("1","3"),("2",None),("2","3"),("3",None)]
         from collections import defaultdict
         groups = defaultdict(list)
         for u in upgrades:
             groups[(u["level"], u["pot_level"])].append(u)
 
-        rows = []
+        result = []
         for cur, pot in TRANSITION_ORDER:
             objs = groups.get((cur, pot), [])
             if not objs:
                 continue
-            cur_badge = f'<span class="badge" style="background:{LEVEL_COLOR_UP[cur]}">{LEVEL_NAME[cur]}</span>'
-
             if pot is None:
-                # split by Level-A capability
                 capable = [o for o in objs if o.get("can_reach_a", True)]
                 b_star  = [o for o in objs if not o.get("can_reach_a", True)]
                 sublists = []
@@ -1674,28 +2418,38 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                     sublists.append(("3", b_star, True))
             else:
                 sublists = [(pot, objs, False)]
-
             for pot_level, subobjs, is_b_star in sublists:
-                if is_b_star:
-                    tab_key  = f"up-{cur}-bstar"
-                    pot_badge = (
-                        f'<span class="badge" style="background:#0070f2">Level B</span>'
-                        f'<sup style="font-size:0.6rem;color:var(--sap-text-secondary);margin-left:2px;" '
-                        f'title="Score can reach 0, but Level A is not technically applicable for these object types">*</sup>'
-                    )
-                else:
-                    tab_key  = f"up-{cur}-{'none' if pot_level is None else pot_level}"
-                    pot_badge = f'<span class="badge" style="background:{LEVEL_COLOR_UP[pot_level]}">{LEVEL_NAME[pot_level]}</span>'
+                tab_key = (f"up-{cur}-bstar" if is_b_star
+                           else f"up-{cur}-{'none' if pot_level is None else pot_level}")
+                result.append((tab_key, cur, pot_level, is_b_star, subobjs))
+        return result
 
-                total_score_sum = sum(o["score"] for o in subobjs)
-                rows.append(
-                    f'<tr class="clickable-row" data-rowidx="{len(rows)+1}" onclick="goToTab(\'obj-upgrades\');setTimeout(function(){{showUpgradeTab(\'{tab_key}\')}},80);">'
-                    f'<td><span class="level-transition">{cur_badge} <span class="level-arrow">→</span> {pot_badge}</span></td>'
-                    f'<td class="num bold">{len(subobjs)}</td>'
-                    f'<td class="num">{fmt_score(total_score_sum)}</td>'
-                    f'<td style="color:var(--sap-accent);font-size:0.8rem;white-space:nowrap;">View details →</td>'
-                    f'</tr>'
+    def upgrade_summary_html(upgrades: list) -> str:
+        """Compact summary table: one row per transition, switches to that sub-tab on click."""
+        LEVEL_NAME  = {"1": "Level D", "2": "Level C", "3": "Level B", None: "Level A"}
+        LEVEL_COLOR_UP = {"1": "#bb0000", "2": "#e76500", "3": "#0070f2", None: "#107e3e"}
+
+        rows = []
+        for tab_key, cur, pot_level, is_b_star, subobjs in _upgrade_transition_rows(upgrades):
+            cur_badge = f'<span class="badge" style="background:{LEVEL_COLOR_UP[cur]}">{LEVEL_NAME[cur]}</span>'
+            if is_b_star:
+                pot_badge = (
+                    f'<span class="badge" style="background:#0070f2">Level B</span>'
+                    f'<sup style="font-size:0.6rem;color:var(--sap-text-secondary);margin-left:2px;" '
+                    f'title="Score can reach 0, but Level A is not technically applicable for these object types">*</sup>'
                 )
+            else:
+                pot_badge = f'<span class="badge" style="background:{LEVEL_COLOR_UP[pot_level]}">{LEVEL_NAME[pot_level]}</span>'
+
+            total_score_sum = sum(o["score"] for o in subobjs)
+            rows.append(
+                f'<tr class="clickable-row" data-rowidx="{len(rows)+1}" data-upgkey="{tab_key}" onclick="goToTab(\'obj-upgrades\');setTimeout(function(){{showUpgradeTab(\'{tab_key}\')}},80);">'
+                f'<td><span class="level-transition">{cur_badge} <span class="level-arrow">→</span> {pot_badge}</span></td>'
+                f'<td class="num bold">{len(subobjs)}</td>'
+                f'<td class="num">{fmt_score(total_score_sum)}</td>'
+                f'<td style="color:var(--sap-accent);font-size:0.8rem;white-space:nowrap;">View details →</td>'
+                f'</tr>'
+            )
 
         return f"""
     <div class="table-wrap">
@@ -1763,7 +2517,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
         return f"""
   <div class="section-title" style="border-bottom-color: var(--sap-success); font-size:0.9rem; margin-top:0.25rem;">
     Level Upgrade Candidates — Packages
-    <span class="count-tag" style="background:var(--sap-success);">{len(upgrades)} packages</span>
+    <span class="count-tag" id="upg-pkg-count-dash" style="background:var(--sap-success);">{len(upgrades)} packages</span>
     {upgrade_count_control("tbl-pkg-upgrade-summary", len(upgrades), "applyUpgradeRowCount")}
   </div>
   <div class="card">
@@ -1881,9 +2635,10 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
                 else:
                     transition = o_cur_badge
                 detail = make_detail_panel(o["name"], o["type"])
+                flag = _usage_flag(o)
                 obj_rows_html.append(
                     f'<tr>'
-                    f'<td class="mono">{o["name"]}</td>'
+                    f'<td class="mono">{flag}{o["name"]}</td>'
                     f'<td>{o["type"]}</td>'
                     f'<td class="num bold">{fmt_score(o["score"])}</td>'
                     f'<td>{transition}</td>'
@@ -1893,7 +2648,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
 
             pkg_panel_id = f"pkg-panel-{p['name'].replace(' ', '_')}"
             parts.append(f"""
-    <div class="transition-group upgrade-pkg-panel" data-pkgidx="{_pkg_idx}" id="{pkg_panel_id}" style="margin-bottom:1.5rem;">
+    <div class="transition-group upgrade-pkg-panel" data-pkgidx="{_pkg_idx}" data-pkg="{p["name"]}" id="{pkg_panel_id}" style="margin-bottom:1.5rem;">
       <div class="transition-group-header">
         <span class="mono bold" style="font-size:0.85rem;">{p["name"]}</span>
         <span class="level-transition">{cur_badge} <span class="level-arrow">→</span> {pot_badge}</span>
@@ -1930,12 +2685,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
       if (backEl) backEl.style.display = '';
     }}
     function showAllPkgPanels() {{
-      _pkgPanelIds.forEach(function(id) {{
-        var el = document.getElementById(id);
-        if (el) el.style.display = '';
-      }});
-      var backEl = document.getElementById('pkg-panel-back');
-      if (backEl) backEl.style.display = 'none';
+      _applyUpgradePanelVisibility();
     }}
     </script>"""
         back_btn = '<div id="pkg-panel-back" style="display:none;margin-bottom:0.75rem;"><button class="back-btn" onclick="showAllPkgPanels()">← Show all packages</button></div>'
@@ -1945,10 +2695,9 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
     # number of distinct transition rows in the Objects upgrade-summary table
     _obj_upgrade_transition_count = len({(u["level"], u["pot_level"]) for u in level_upgrades})
 
-    # cleanup data: rendered up to DASH_MAX, revealed via dropdown (full escape = All Data).
-    # These sorted/filtered views exist nowhere else, so they must not silently truncate.
+    # cleanup data: render all rows, revealed via dropdown (default 10).
     cleanup_pkgs_all = sorted(agg["packages"], key=lambda x: x["red_pct"], reverse=True)
-    cleanup_pkgs = cleanup_pkgs_all[:DASH_MAX]
+    cleanup_pkgs = cleanup_pkgs_all
     pkg_level_upgrades = agg["pkg_level_upgrades"]
 
     # objects by absolute reduction (min score 50 to filter noise)
@@ -1956,17 +2705,18 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
         [o for o in agg["objects"] if o["score"] >= 50],
         key=lambda x: x["reduction"], reverse=True
     )
-    cleanup_objs_abs = cleanup_objs_abs_all[:DASH_MAX]
+    cleanup_objs_abs = cleanup_objs_abs_all
 
     # objects by % reduction (min score 100 for meaningful % comparison)
     cleanup_objs_pct_all = sorted(
         [o for o in agg["objects"] if o["score"] >= 100],
         key=lambda x: x["red_pct"], reverse=True
     )
-    cleanup_objs_pct = cleanup_objs_pct_all[:DASH_MAX]
+    cleanup_objs_pct = cleanup_objs_pct_all
 
-    # Chart data: keep up to CHART_MAX packages (size-adaptive); a dropdown reslices client-side.
-    chart_pkgs  = agg["packages"][:CHART_MAX]
+    # Keep every package so a filter can chart packages beyond the unfiltered cap.
+    # The dropdown still limits the number of displayed bars.
+    chart_pkgs  = agg["packages"]
     pkg_labels  = json.dumps([p["name"] for p in chart_pkgs])
     pkg_scores  = json.dumps([p["score"] for p in chart_pkgs])
     pkg_p1      = json.dumps([p["p1"] * 10 for p in chart_pkgs])
@@ -2024,6 +2774,116 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
     alldata_suc_control = alldata_control(
         "tbl-suc-by-obj", sum(len(v) for v in agg["obj_suc_detail"].values())
     )
+    alldata_incl_control = alldata_control("tbl-incl-xref", len(agg.get("incl_xref", {})))
+
+    # ── Level D Investigation ─────────────────────────────────────────────
+    # Categorise every Level D object (p1 > 0) by the nature of its P1 findings:
+    #   "with_suc"      — all P1 findings have a proper (non-read-only) successor
+    #   "read_suc_only" — all P1 findings have a successor but it is a read-only
+    #                     CDS view; the Level D comes from write access (UPDATE/
+    #                     INSERT/DELETE on TABL) which the CDS successor does not cover
+    #   "without_suc"   — at least one P1 finding has no known successor at all
+    level_d_objs = [o for o in agg["objects"] if o["p1"] > 0]
+
+    def _ld_cat(o):
+        if o["p1"] > o["suc_p1"]:
+            return "without_suc"
+        obj_key = (o["name"], o["type"])
+        p1_suc  = [d for d in agg["obj_suc_detail"].get(obj_key, []) if d["prio"] == "1"]
+        if any(d.get("write_warning") for d in p1_suc):
+            return "read_suc_only"
+        return "with_suc"
+
+    level_d_without_suc = sorted([o for o in level_d_objs if _ld_cat(o) == "without_suc"],    key=lambda x: (-x["p1"], -x["score"]))
+    level_d_read_suc    = sorted([o for o in level_d_objs if _ld_cat(o) == "read_suc_only"],  key=lambda x: (-x["p1"], -x["score"]))
+    level_d_with_suc    = sorted([o for o in level_d_objs if _ld_cat(o) == "with_suc"],       key=lambda x: (-x["p1"], -x["score"]))
+
+    _ld_uid_ctr = [0]
+
+    def level_d_p1_panel(obj_name_str: str, obj_type_str: str) -> str:
+        """Expandable detail panel listing every P1 finding for a Level D object,
+        split into those that have a successor and those that do not."""
+        obj_key   = (obj_name_str, obj_type_str)
+        suc_p1    = [d for d in agg["obj_suc_detail"].get(obj_key, []) if d["prio"] == "1"]
+        nonsuc_p1 = agg.get("obj_p1_nonsuc_detail", {}).get(obj_key, [])
+        if not suc_p1 and not nonsuc_p1:
+            return '<span style="color:var(--sap-text-secondary);font-size:0.75rem;">—</span>'
+        _ld_uid_ctr[0] += 1
+        panel_id  = f"ldp-{_ld_uid_ctr[0]}"
+        rows_html = []
+        has_warn  = False
+        _SUC_CLASS = {
+            "oneObject":       "one successor object",
+            "multipleObjects": "multiple successor objects",
+            "concept":         "successor concept (no specific object yet)",
+            "":                "no successor details in CR",
+        }
+        for d in suc_p1:
+            if d["successors"]:
+                suc_targets = ", ".join(
+                    f'<code>{s.get("objectType","")}&nbsp;{s.get("objectKey","")}</code>'
+                    for s in d["successors"]
+                )
+                suc_desc = f'{_SUC_CLASS.get(d["suc_class"], d["suc_class"])}: {suc_targets}'
+            elif d["suc_concept"]:
+                suc_desc = f'successor concept: <em>{d["suc_concept"]}</em>'
+            else:
+                suc_desc = "Successor flagged by ATC — not detailed in CR"
+            count_str = f' ({d["count"]}×)' if d.get("count", 1) > 1 else ""
+            warn_html = ""
+            if d.get("write_warning"):
+                has_warn = True
+                warn_html = '<span class="write-warn">⚠ write access — CDS successor is read-only</span>'
+            rows_html.append(
+                f'<div class="suc-row">'
+                f'<span style="color:var(--sap-error);font-weight:700;flex-shrink:0;margin-top:1px;">P1</span>'
+                f'<div><span class="suc-ref">{d["display_ref"]}</span>{count_str}'
+                f'<div class="suc-meta" style="color:var(--sap-success);">{suc_desc}{warn_html}</div>'
+                f'</div></div>'
+            )
+        for d in nonsuc_p1:
+            count_str = f' ({d["count"]}×)' if d.get("count", 1) > 1 else ""
+            disp = d["display_ref"] or d["msg"] or "(—)"
+            label = MSG_LABEL.get(d["msg"], "")
+            label_html = (
+                f'<div class="suc-meta">{label}'
+                f' · <code style="color:var(--sap-text-secondary);font-size:0.72rem;">{d["msg"]}</code></div>'
+            ) if label else (
+                f'<div class="suc-meta">no successor identified'
+                f' · <code>{d["msg"]}</code></div>'
+            )
+            rows_html.append(
+                f'<div class="suc-row">'
+                f'<span style="color:var(--sap-error);font-weight:700;flex-shrink:0;margin-top:1px;">P1</span>'
+                f'<div><span class="suc-ref">{disp}</span>{count_str}'
+                f'{label_html}'
+                f'</div></div>'
+            )
+        lbl = "Show P1 findings" + (" ⚠" if has_warn else "")
+        return (
+            f'<button class="detail-toggle" onclick="toggleDetail(\'{panel_id}\')" '
+            f'id="btn-{panel_id}">{lbl}</button>'
+            f'<div class="detail-panel" id="{panel_id}">{"".join(rows_html)}</div>'
+        )
+
+    def level_d_rows_html(obj_list: list) -> str:
+        rows = []
+        for i, o in enumerate(obj_list, 1):
+            panel = level_d_p1_panel(o["name"], o["type"])
+            rows.append(
+                f'<tr data-rowidx="{i}">'
+                f'<td class="rank">{i}</td>'
+                f'<td class="mono">{o["name"]}</td>'
+                f'<td>{o["type"]}</td>'
+                f'<td class="mono">{o["package"]}</td>'
+                f'<td class="num red">{o["p1"]}</td>'
+                f'<td class="num orange">{o["p2"]}</td>'
+                f'<td class="num blue">{o["p3"]}</td>'
+                f'<td class="num bold">{fmt_score(o["score"])}</td>'
+                f'<td>{panel}</td>'
+                f'</tr>'
+            )
+        return "\n".join(rows)
 
     # Full search index of every referenced SAP object (all of them, not just the
     # rendered top-N) so the Tab-1 search box can locate items past the render cap.
@@ -2032,6 +2892,118 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
         {"n": r, "rank": i + 1, "score": s, "suc": (r in _suc_names)}
         for i, (r, s) in enumerate(agg["ref_impact"])
     ])
+
+    # ── Package-filter data ────────────────────────────────────────────────
+    # A per-package rollup that reproduces every headline KPI *additively*, so the
+    # client-side "Filter by Package" box can recompute the tiles, level cards and
+    # chart for any wildcard subset without re-parsing findings. Every counted
+    # finding increments both its object's and its package's counters, so summing
+    # matched packages == the server total (verified against KPI_SERVER on load).
+    _usage_on = agg.get("usage_available", False)
+    _pkg_raw  = agg.get("pkg_raw_findings", {})
+    _pkg_suc  = agg.get("pkg_suc_findings", {})
+    # Per-package object-level histogram (worst-finding level) + usage rollup.
+    _pkg_lvl = defaultdict(lambda: {"lD": 0, "lC": 0, "lB": 0, "mt": 0, "au": 0, "asc": 0})
+    for _o in agg["objects"]:
+        _b = _pkg_lvl[_o["package"] or "UNKNOWN"]
+        _lv = _o["level"]
+        if _lv == "1":   _b["lD"] += 1
+        elif _lv == "2": _b["lC"] += 1
+        else:            _b["lB"] += 1
+        if _usage_on:
+            _freq = _o.get("exec_freq")
+            if _freq is not None:            # object matched to usage data
+                _b["mt"] += 1
+                if _freq > 0:
+                    _b["au"]  += 1
+                    _b["asc"] += _o["score"]
+    _rollup_by_name = {}
+    for _p in agg["packages"]:
+        _nm = _p["name"]
+        _b  = _pkg_lvl.get(_nm, {"lD": 0, "lC": 0, "lB": 0, "mt": 0, "au": 0, "asc": 0})
+        _entry = {
+            "n": _nm,
+            "p1": _p["p1"], "p2": _p["p2"], "p3": _p["p3"],
+            "sc": _p["score"], "pot": _p["score"] - _p.get("pot_reduction", 0),
+            "obj": _p["obj_count"], "rf": _pkg_raw.get(_nm, 0),
+            "suc": _pkg_suc.get(_nm, 0),
+            "lD": _b["lD"], "lC": _b["lC"], "lB": _b["lB"],
+        }
+        if _usage_on:
+            _entry["mt"] = _b["mt"]; _entry["au"] = _b["au"]; _entry["asc"] = _b["asc"]
+        _rollup_by_name[_nm] = _entry
+    # Packages that appear only in non-focus findings carry raw findings but no
+    # focus metrics — add them (zero focus metrics) so Σrf == total_findings.
+    for _nm, _rf in _pkg_raw.items():
+        if _nm not in _rollup_by_name:
+            _e = {"n": _nm, "p1": 0, "p2": 0, "p3": 0, "sc": 0,
+                  "pot": -agg.get("pkg_pot_reduction", {}).get(_nm, 0),
+                  "obj": 0, "rf": _rf, "suc": _pkg_suc.get(_nm, 0), "lD": 0, "lC": 0, "lB": 0}
+            if _usage_on:
+                _e["mt"] = 0; _e["au"] = 0; _e["asc"] = 0
+            _rollup_by_name[_nm] = _e
+    pkg_rollup_json = json.dumps(list(_rollup_by_name.values()), separators=(",", ":"))
+
+    # Fix-Once cross-reference: which packages each shared include touches, so the
+    # filter can approximate Fix-Once savings for the subset (see known limitation:
+    # this is an intersect, not a true per-subset re-run).
+    incl_xref_json = json.dumps([
+        {"pk": x.get("packages", []), "sv": x.get("savings", 0), "np": x.get("n_parents", 0)}
+        for x in agg.get("incl_xref", {}).values()
+    ], separators=(",", ":"))
+
+    # Per-package × per-ref contributions so the filter can EXACTLY reduce the
+    # referenced-SAP-object tables (By Impact, With Successor, All-Data ref list):
+    # re-sum each ref's impact over matched packages, re-rank, re-render.
+    ref_pkg_json = json.dumps({
+        "pkgs":   agg.get("ref_pkg_names", []),
+        "impact": agg.get("ref_impact_pkg", []),
+        "suc":    agg.get("ref_suc_pkg", []),
+    }, separators=(",", ":"))
+
+    # Per-(transition, package) counts+scores so the filter can EXACTLY reduce the
+    # obj-upgrade transition summary (tbl-obj-upgrade-summary): each summary row's
+    # object count and combined score are re-summed over matched packages, and rows
+    # that fall to zero are hidden. Keyed by the row's tab_key (matches data-upgkey).
+    from collections import defaultdict as _dd
+    _upg_summary_pkg = {}
+    for _tk, _cur, _pl, _bs, _subobjs in _upgrade_transition_rows(level_upgrades):
+        _acc = _dd(lambda: [0, 0])
+        for _o in _subobjs:
+            _pk = _o["package"] or "UNKNOWN"
+            _acc[_pk][0] += 1
+            _acc[_pk][1] += _o["score"]
+        _upg_summary_pkg[_tk] = [[_pk, _c, _s] for _pk, (_c, _s) in _acc.items()]
+    upg_summary_json = json.dumps(_upg_summary_pkg, separators=(",", ":"))
+
+    # Fix-Once shared-includes table (tbl-incl-xref): each row is a shared include whose
+    # parents span multiple packages. Reduction = show only includes touching a matched
+    # package (row-filter by package membership; savings themselves are cross-package —
+    # see the Fix-Once known limitation). Package lists are serialized in the SAME
+    # savings-descending order the rows are rendered in, so INCL_ROW_PKGS[rowidx-1] aligns.
+    _incl_sorted = sorted(agg.get("incl_xref", {}).values(),
+                          key=lambda x: x["savings"], reverse=True)
+    incl_row_pkgs_json = json.dumps(
+        [x.get("packages", []) for x in _incl_sorted], separators=(",", ":"))
+
+    # Headline server numbers for an on-load console.assert self-check that proves
+    # the rollup is complete and additive (empty-filter recompute must match these).
+    kpi_server_json = json.dumps({
+        "total_score":         agg["total_score"],
+        "potential_score":     agg["potential_score"],
+        "potential_reduction": agg["potential_reduction"],
+        "total_findings":      agg["total_findings"],
+        "suc_findings":        agg["suc_findings"],
+        "total_objs":          len(agg["objects"]),
+        "pkg_count":           len(agg["packages"]),
+        "p1": agg["total_p1"], "p2": agg["total_p2"], "p3": agg["total_p3"],
+        "fix_once_savings":    agg.get("fix_once_savings", 0),
+        "usage_on":            _usage_on,
+        "usage_matched":       agg.get("usage_matched", 0),
+        "usage_active":        agg.get("usage_active", 0),
+        "active_score":        sum(o["score"] for o in agg["objects"]
+                                   if o.get("exec_freq") and o["exec_freq"] > 0),
+    }, separators=(",", ":"))
 
     generated_on = date.today().isoformat()
 
@@ -2056,6 +3028,7 @@ def generate_html(settings: dict, agg: dict, cr_meta: dict,
   --sap-warning:        #e76500;
   --sap-info:           #0070f2;
   --sap-success:        #107e3e;
+  --sap-link:           #0064d9;
   --sap-text:           #1d2d3e;
   --sap-text-secondary: #6a6d70;
   --sap-radius:         0.5rem;
@@ -2082,6 +3055,10 @@ body {{
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--sap-text);
+}}
+.object-set-banner {{
+  background: #fdecea; color: #8a1c0a; border: 1px solid #f5c6cb;
+  padding: 0.75rem 2rem; font-size: 0.85rem;
 }}
 .run-meta {{
   display: flex;
@@ -2160,6 +3137,7 @@ body {{
 }}
 .excel-btn:hover {{ background: #1a5c37; }}
 .excel-btn:active {{ background: #14472a; }}
+.ref-search {{
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -2199,6 +3177,43 @@ body {{
 }}
 .ref-search-status b {{ color: var(--sap-text); }}
 tr.ref-search-hit td {{ background: #fff6d6 !important; }}
+/* Package filter box — obvious "filter on" accent when active. */
+#pkg-filter-card {{ border-left: 4px solid transparent; transition: border-color .15s, background .15s; }}
+body.pkg-filter-active #pkg-filter-card {{ border-left-color: var(--sap-accent); background: #f2f8ff; }}
+.pkg-filter-hint {{ font-size: 0.72rem; color: var(--sap-text-secondary); margin-top: 0.4rem; }}
+/* Exact-match toggle + Exclude-packages multiselect (below the filter input) */
+.pkg-filter-controls {{ display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap; }}
+.pkg-ctl-check {{ font-size: 0.8rem; color: var(--sap-text); display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; user-select: none; }}
+.pkg-ctl-check input {{ cursor: pointer; }}
+.pkg-excl-wrap {{ position: relative; display: inline-block; }}
+.pkg-excl-btn {{ font-size: 0.8rem; padding: 0.3rem 0.6rem; border: 1px solid var(--sap-border); border-radius: 4px; background: #fff; color: var(--sap-text); cursor: pointer; }}
+.pkg-excl-btn:hover {{ border-color: var(--sap-accent); }}
+.pkg-excl-badge {{ display: inline-block; min-width: 1.1rem; padding: 0 0.3rem; margin: 0 0.1rem; border-radius: 999px; background: var(--sap-accent); color: #fff; font-size: 0.7rem; line-height: 1.1rem; text-align: center; }}
+.pkg-excl-panel {{ position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; width: 320px; max-width: 90vw; background: #fff; border: 1px solid var(--sap-border); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); padding: 0.5rem; }}
+.pkg-excl-search {{ width: 100%; box-sizing: border-box; padding: 0.35rem 0.5rem; font-size: 0.8rem; border: 1px solid var(--sap-border); border-radius: 4px; margin-bottom: 0.4rem; }}
+.pkg-excl-list {{ max-height: 260px; overflow-y: auto; }}
+.pkg-excl-item {{ display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.15rem 0.25rem; cursor: pointer; border-radius: 3px; }}
+.pkg-excl-item:hover {{ background: #f2f8ff; }}
+.pkg-excl-item span {{ font-family: var(--mono, monospace); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.ref-search-status.pkg-nomatch b {{ color: var(--sap-error); }}
+/* Global filter indicator banner — shown on every tab so a reduced subset is unmistakable. */
+.pkg-filter-banner {{
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 1rem 0; padding: 0.6rem 1rem;
+  background: #eaf3ff; border: 1px solid var(--sap-accent);
+  border-left: 4px solid var(--sap-accent); border-radius: 6px;
+  font-size: 0.85rem; color: var(--sap-text);
+}}
+.pkg-filter-banner.pkg-nomatch {{ background: #fdeeee; border-color: var(--sap-error); border-left-color: var(--sap-error); }}
+.pkg-filter-banner .pfb-icon {{ font-size: 1rem; color: var(--sap-accent); }}
+.pkg-filter-banner.pkg-nomatch .pfb-icon {{ color: var(--sap-error); }}
+.pkg-filter-banner .pfb-text {{ flex: 1; }}
+.pkg-filter-banner .pfb-text b {{ color: var(--sap-text); }}
+.pkg-filter-banner .pfb-clear {{
+  border: 1px solid var(--sap-accent); background: #fff; color: var(--sap-accent);
+  border-radius: 4px; padding: 0.25rem 0.7rem; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+}}
+.pkg-filter-banner .pfb-clear:hover {{ background: var(--sap-accent); color: #fff; }}
 
 .card {{
   background: var(--sap-card-bg);
@@ -2334,6 +3349,77 @@ tr:hover td {{ background: #f8f9ff; }}
   border-radius: 999px;
   white-space: nowrap;
 }}
+.usage-badge {{
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}}
+.usage-dot {{
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}}
+.usage-dot .sr-only {{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}}
+.usage-dot.usage-unknown {{
+  background: transparent !important;
+  border: 2px solid #6a6d70;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+}}
+.usage-dot.usage-nt {{
+  background: transparent !important;
+  border: none;
+  border-radius: 0;
+  width: 8px;
+  height: 8px;
+  position: relative;
+}}
+.usage-dot.usage-nt::after {{
+  content: "–";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  font-size: 10px;
+  color: #bbb;
+  line-height: 1;
+}}
+.usage-legend {{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  background: var(--sap-card-bg);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--sap-radius);
+  font-size: 0.75rem;
+  color: var(--sap-text-secondary);
+}}
+.usage-legend-title {{
+  font-weight: 600;
+  color: var(--sap-text);
+}}
+.usage-legend-item {{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}}
 
 .mini-bar {{
   height: 8px;
@@ -2431,6 +3517,31 @@ tr:hover td {{ background: #f8f9ff; }}
   font-size: 0.8rem;
 }}
 .detail-panel.open {{ display: block; }}
+.incl-detail-panel {{
+  display: none;
+  background: #f0f8ff;
+  border: 1px solid #b0cce8;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.25rem 0 0.5rem 0;
+}}
+.incl-detail-panel table {{
+  width: 100%;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}}
+.incl-detail-panel th {{
+  text-align: left;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid #d0daf5;
+  font-size: 0.75rem;
+  color: var(--sap-text-secondary);
+}}
+.incl-detail-panel td {{
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid #edf0f5;
+}}
 .suc-row {{
   display: flex;
   align-items: flex-start;
@@ -2695,8 +3806,9 @@ tr:hover td {{ background: #f8f9ff; }}
 
 <nav class="main-tab-bar" id="main-tabs">
   <button class="main-tab-btn active" data-tab="dashboard" onclick="goToTab('dashboard')">Dashboard</button>
-  <button class="main-tab-btn" data-tab="pkg-upgrades" onclick="goToTab('pkg-upgrades')">Pkg Upgrades <span class="tab-count">{len(pkg_level_upgrades)}</span></button>
-  <button class="main-tab-btn" data-tab="obj-upgrades" onclick="goToTab('obj-upgrades')">Obj Upgrades <span class="tab-count">{len(level_upgrades)}</span></button>
+  <button class="main-tab-btn" data-tab="pkg-upgrades" onclick="goToTab('pkg-upgrades')">Pkg Upgrades <span class="tab-count" id="tabcount-pkg-upgrades">{len(pkg_level_upgrades)}</span></button>
+  <button class="main-tab-btn" data-tab="obj-upgrades" onclick="goToTab('obj-upgrades')">Obj Upgrades <span class="tab-count" id="tabcount-obj-upgrades">{len(level_upgrades)}</span></button>
+  <button class="main-tab-btn" data-tab="level-d" onclick="goToTab('level-d')">Level D <span class="tab-count" id="tabcount-level-d">{len(level_d_objs):,}</span></button>
   <button class="main-tab-btn" data-tab="alldata" onclick="goToTab('alldata')">All Data</button>
   <button class="main-tab-btn" data-tab="info" onclick="goToTab('info')">Methodology &amp; Help</button>
 </nav>
@@ -2709,10 +3821,19 @@ tr:hover td {{ background: #f8f9ff; }}
     <span class="run-meta-item"><strong>Run date:</strong> {run_date}</span>
     <span class="run-meta-item"><strong>Check variant:</strong> {check_var}</span>
     <span class="run-meta-item"><strong>Run series:</strong> {run_series}</span>
-    <span class="run-meta-item"><strong>In-scope findings:</strong> {total_findings:,}</span>
-    <span class="run-meta-item"><strong>Excluded (out-of-scope checks):</strong> {excluded:,}</span>
+    <span class="run-meta-item"><strong>In-scope findings:</strong> <span id="runbar-findings">{total_findings:,}</span></span>
+    <span class="run-meta-item" title="Whole-export figure — out-of-scope findings are not part of any package, so this is not affected by the package filter."><strong>Excluded (out-of-scope checks):</strong> {excluded:,}</span>
     <span class="run-meta-item" title="Non-logic-bearing object types (VIEW, SSFO, SFPF, FUGS, DOMA, WAPA, …) are excluded from all KPIs per Object Type Harmonization. Score shown is what they would contribute if counted."><strong>Non-focus objects (excluded from KPIs):</strong> {non_focus_label} · score {fmt_score(non_focus_score)} not counted</span>
   </div>
+</div>
+
+{object_set_banner}
+<!-- Global filter indicator: lives outside the page-* divs so it shows on EVERY tab
+     (Dashboard, Pkg Upgrades, Obj Upgrades, All Data) whenever a package filter is active. -->
+<div id="pkgFilterBanner" class="pkg-filter-banner" style="display:none;" role="status" aria-live="polite">
+  <span class="pfb-icon">⧩</span>
+  <span class="pfb-text" id="pkgFilterBannerText"></span>
+  <button class="pfb-clear" onclick="clearPkgFilter()">Clear filter</button>
 </div>
 
 <!-- ── DASHBOARD PAGE ─────────────────────────────────────────────────── -->
@@ -2725,7 +3846,7 @@ tr:hover td {{ background: #f8f9ff; }}
     <span>
       This analysis covers only custom code objects with at least one in-scope ATC finding
       <strong>and</strong> of a <strong>logic-bearing ("focus") object type</strong>
-      (BDEF, CLAS, INTF, FUNC, FUGR, FUGX, PROG, DDLS, ENHO, SXCI).
+      ({", ".join(sorted(FOCUS_OBJECT_TYPES))}).
       Objects without findings are <strong>not included</strong> — they cannot be classified as
       "Level A" based on this export alone.
       Non-logic-bearing types (VIEW, SSFO, SFPF, FUGS, DOMA, WAPA, …) are tracked but
@@ -2739,36 +3860,75 @@ tr:hover td {{ background: #f8f9ff; }}
   <!-- ── Section 1: KPI Summary ──────────────────────────────────────────── -->
   <div class="section-title">Technical Debt KPIs</div>
 
+  <!-- Global package filter: wildcards (Z*S4*, *FI*), comma-separated. Filters
+       every table/chart/upgrade view and recomputes the tiles below live. -->
+  <div class="card" id="pkg-filter-card">
+    <div class="ref-search-wrap">
+      <input type="text" id="pkgFilter" class="ref-search-input"
+             placeholder="Filter by package — wildcards ok (e.g. Z*S4*, *FI*, comma-separated)…"
+             oninput="applyPkgFilter(this.value)" autocomplete="off"/>
+      <button class="ref-search-clear" onclick="clearPkgFilter()">Clear</button>
+    </div>
+    <div class="pkg-filter-controls">
+      <label class="pkg-ctl-check" title="When on, each term must equal a package name exactly — e.g. ZSCM matches only ZSCM, not ZSCM_CONF.">
+        <input type="checkbox" id="pkgExact" onchange="_onExactToggle()"/> Exact match
+      </label>
+      <span id="pkgExclWrap" class="pkg-excl-wrap">
+        <button type="button" class="pkg-excl-btn" onclick="_toggleExcludePanel(event)">
+          Exclude packages <span id="pkgExclBadge" class="pkg-excl-badge" style="display:none;"></span> ▾
+        </button>
+        <div id="pkgExclPanel" class="pkg-excl-panel" style="display:none;">
+          <input type="text" id="pkgExclSearch" class="pkg-excl-search" placeholder="Search packages…"
+                 oninput="_filterExcludeList(this.value)" autocomplete="off"/>
+          <div id="pkgExclList" class="pkg-excl-list"></div>
+        </div>
+      </span>
+    </div>
+    <div id="pkgFilterStatus" class="ref-search-status"></div>
+    <div class="pkg-filter-hint">Filters every package/object table, the chart, both Upgrade tabs, and recomputes the KPI tiles &amp; level cards for the matching subset. Tick <em>Exact match</em> for whole-name matches, or use <em>Exclude packages</em> to drop specific packages.</div>
+  </div>
+
   <div class="kpi-grid">
     <div class="kpi-card accent">
       <div class="kpi-label">Total Technical Debt Score</div>
-      <div class="kpi-value">{fmt_score(total_score)}</div>
-      <div class="kpi-sub">{fmt_score(agg["total_p1"])} × 10 + {fmt_score(agg["total_p2"])} × 5 + {fmt_score(agg["total_p3"])} × 1</div>
+      <div class="kpi-value" id="kpi-total-score">{fmt_score(total_score)}</div>
+      <div class="kpi-sub"><span id="kpi-ts-p1">{fmt_score(agg["total_p1"])}</span> × 10 + <span id="kpi-ts-p2">{fmt_score(agg["total_p2"])}</span> × 5 + <span id="kpi-ts-p3">{fmt_score(agg["total_p3"])}</span> × 1</div>
     </div>
     <div class="kpi-card success">
       <div class="kpi-label">Potential Score
         <span class="kpi-info" title="One possible scenario: if all findings with a known successor were migrated. This is not a target or commitment — successor coverage must be verified per use case (not all fields/functionality may be available in the successor). See Methodology → Section 7 for details.">ⓘ</span>
       </div>
-      <div class="kpi-value">{fmt_score(potential_score)}</div>
-      <div class="kpi-sub"><em>−{fmt_score(reduction)} pts ({reduction_pct}%)</em> if {suc_count:,} successor findings resolved
+      <div class="kpi-value" id="kpi-pot-score">{fmt_score(potential_score)}</div>
+      <div class="kpi-sub"><em>−<span id="kpi-reduction">{fmt_score(reduction)}</span> pts (<span id="kpi-reduction-pct">{reduction_pct}</span>%)</em> if <span id="kpi-suc-count">{suc_count:,}</span> successor findings resolved
         <br/><span style="font-size:0.7rem; color:var(--sap-text-secondary);">Indicative only — verify successor scope</span>
       </div>
     </div>
     <div class="kpi-card warning">
       <div class="kpi-label">Objects with Findings</div>
-      <div class="kpi-value">{total_objs:,}</div>
-      <div class="kpi-sub">Across {len(agg["packages"]):,} packages · {total_findings:,} total findings</div>
+      <div class="kpi-value" id="kpi-total-objs">{total_objs:,}</div>
+      <div class="kpi-sub">Across <span id="kpi-pkg-count">{len(agg["packages"]):,}</span> packages · <span id="kpi-total-findings">{total_findings:,}</span> total findings</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Priority Breakdown</div>
       <div class="kpi-value" style="font-size:1.2rem; display:flex; gap:1rem; align-items:baseline;">
-        <span style="color:var(--sap-error)">{agg["total_p1"]:,}<small style="font-size:0.65rem;font-weight:400"> P1</small></span>
-        <span style="color:var(--sap-warning)">{agg["total_p2"]:,}<small style="font-size:0.65rem;font-weight:400"> P2</small></span>
-        <span style="color:var(--sap-info)">{agg["total_p3"]:,}<small style="font-size:0.65rem;font-weight:400"> P3</small></span>
+        <span style="color:var(--sap-error)"><span id="kpi-pb-p1">{agg["total_p1"]:,}</span><small style="font-size:0.65rem;font-weight:400"> P1</small></span>
+        <span style="color:var(--sap-warning)"><span id="kpi-pb-p2">{agg["total_p2"]:,}</span><small style="font-size:0.65rem;font-weight:400"> P2</small></span>
+        <span style="color:var(--sap-info)"><span id="kpi-pb-p3">{agg["total_p3"]:,}</span><small style="font-size:0.65rem;font-weight:400"> P3</small></span>
       </div>
       <div class="kpi-sub">Error · Warning · Info</div>
     </div>
+    <div class="kpi-card" style="border-top: 4px solid #107e3e;">
+      <div class="kpi-label">Fix-Once Leverage
+        <span class="kpi-info" title="Score inflation caused by shared includes (same code reported N times for N parent objects). Fixing the include once removes debt from all parents simultaneously. See Include Cross-Reference in All Data tab.">ⓘ</span>
+      </div>
+      <div class="kpi-value" style="color:#107e3e;" id="kpi-fixonce">{fmt_score(agg.get("fix_once_savings", 0))}</div>
+      <div class="kpi-sub"><span id="kpi-incl">{len(agg.get("incl_xref", dict())):,}</span> shared includes across <span id="kpi-parents">{sum(x["n_parents"] for x in agg.get("incl_xref", dict()).values()):,}</span> parents
+        <br/><span style="font-size:0.7rem; color:var(--sap-text-secondary);">Adjusted score: <span id="kpi-adjusted">{fmt_score(agg.get("adjusted_score", total_score))}</span></span>
+      </div>
+    </div>
+    {_usage_kpi_card(agg)}
   </div>
+  {_usage_legend(agg)}
 
   <!-- ── Section 2: Clean Core Level Distribution ─────────────────────────── -->
   <div class="section-title">Clean Core Level Distribution
@@ -2786,7 +3946,7 @@ tr:hover td {{ background: #f8f9ff; }}
               onchange="applyChartCount(this.value)">
         {chart_count_options}
       </select>
-      of {min(CHART_MAX, len(agg["packages"])):,} shown
+      of <span id="pkgchart-total">{len(agg["packages"]):,}</span> available
     </span>
   </div>
 
@@ -3003,17 +4163,17 @@ tr:hover td {{ background: #f8f9ff; }}
     <div class="potential-grid">
       <div class="potential-item">
         <div class="potential-label">Findings with Successor</div>
-        <div class="potential-value">{suc_count:,}</div>
-        <div class="potential-sub">of {total_findings:,} in-scope findings ({pct(suc_count, total_findings)}%)</div>
+        <div class="potential-value" id="pot-suc-count">{suc_count:,}</div>
+        <div class="potential-sub">of <span id="pot-suc-of">{total_findings:,}</span> in-scope findings (<span id="pot-suc-pct">{pct(suc_count, total_findings)}</span>%)</div>
       </div>
       <div class="potential-item">
         <div class="potential-label">Score Reduction Possible</div>
-        <div class="potential-value">−{fmt_score(reduction)}</div>
-        <div class="potential-sub">{reduction_pct}% of current total score</div>
+        <div class="potential-value" id="pot-reduction">−{fmt_score(reduction)}</div>
+        <div class="potential-sub"><span id="pot-reduction-pct">{reduction_pct}</span>% of current total score</div>
       </div>
       <div class="potential-item">
         <div class="potential-label">Potential Score</div>
-        <div class="potential-value">{fmt_score(potential_score)}</div>
+        <div class="potential-value" id="pot-score">{fmt_score(potential_score)}</div>
         <div class="potential-sub">after full successor migration</div>
       </div>
     </div>
@@ -3025,7 +4185,7 @@ tr:hover td {{ background: #f8f9ff; }}
   <!-- ── Section 8c: Level Upgrade Candidates — Objects (summary) ─────── -->
   <div class="section-title" style="border-bottom-color: var(--sap-success); font-size:0.9rem; margin-top:0.25rem;">
     Level Upgrade Candidates — Objects
-    <span class="count-tag" style="background:var(--sap-success);">{len(level_upgrades)} objects</span>
+    <span class="count-tag" id="upg-obj-count-dash" style="background:var(--sap-success);">{len(level_upgrades)} objects</span>
     {upgrade_count_control("tbl-obj-upgrade-summary", _obj_upgrade_transition_count, "applyUpgradeRowCount")}
   </div>
 
@@ -3142,10 +4302,11 @@ tr:hover td {{ background: #f8f9ff; }}
   <div style="margin-bottom:1rem;">
     <button class="back-btn" onclick="goToTab('dashboard')">← Back to Dashboard</button>
   </div>
+  {_usage_legend(agg)}
 
   <div class="section-title" style="border-bottom-color: var(--sap-success);">
     Level Upgrade Candidates — By Package
-    <span class="count-tag" style="background:var(--sap-success);">{len(pkg_level_upgrades)} packages</span>
+    <span class="count-tag" id="upg-pkg-count-tab" style="background:var(--sap-success);">{len(pkg_level_upgrades)} packages</span>
     {upgrade_count_control("upgrade-pkg", len(pkg_level_upgrades), "applyUpgradePkgCount", exportable=False)}
   </div>
   <div class="card">
@@ -3170,10 +4331,11 @@ tr:hover td {{ background: #f8f9ff; }}
   <div style="margin-bottom:1rem;">
     <button class="back-btn" onclick="goToTab('dashboard')">← Back to Dashboard</button>
   </div>
+  {_usage_legend(agg)}
 
   <div class="section-title" style="border-bottom-color: var(--sap-success);">
     Level Upgrade Candidates — By Transition Type
-    <span class="count-tag" style="background:var(--sap-success);">{len(level_upgrades)} objects</span>
+    <span class="count-tag" id="upg-obj-count-tab" style="background:var(--sap-success);">{len(level_upgrades)} objects</span>
   </div>
   <div class="card">
     <div class="notice" style="margin-bottom:1rem; background:#f0faf0; border-color:#a0d8a0;">
@@ -3205,6 +4367,179 @@ tr:hover td {{ background: #f8f9ff; }}
 </main>
 </div>
 
+<!-- ── LEVEL D INVESTIGATION PAGE ──────────────────────────────────────── -->
+<div id="page-level-d" class="tab-page" style="display:none;">
+<main class="page">
+
+  <div style="margin-bottom:1rem;">
+    <button class="back-btn" onclick="goToTab('dashboard')">← Back to Dashboard</button>
+  </div>
+
+  <div class="section-title" style="border-bottom-color: var(--sap-error);">
+    Level D Investigation — Objects with P1 (Error) Findings
+    <span class="count-tag" id="ld-count" style="background:var(--sap-error);">{len(level_d_objs):,} objects</span>
+  </div>
+
+  <!-- KPI summary row -->
+  <div class="kpi-grid" style="margin-bottom:1.5rem;">
+    <div class="kpi-card" style="border-top:4px solid var(--sap-error)">
+      <div class="kpi-label">Without Successor</div>
+      <div class="kpi-value" id="ld-kpi-without" style="color:var(--sap-error)">{len(level_d_without_suc):,}</div>
+      <div class="kpi-sub">At least one P1 finding has no known successor — manual remediation required</div>
+    </div>
+    <div class="kpi-card" style="border-top:4px solid var(--sap-warning)">
+      <div class="kpi-label">Read-Successor Only</div>
+      <div class="kpi-value" id="ld-kpi-readsuc" style="color:var(--sap-warning)">{len(level_d_read_suc):,}</div>
+      <div class="kpi-sub">All P1 findings have a successor, but it covers reads only — write access still causes Level D</div>
+    </div>
+    <div class="kpi-card" style="border-top:4px solid var(--sap-success)">
+      <div class="kpi-label">With Successor</div>
+      <div class="kpi-value" id="ld-kpi-withsuc" style="color:var(--sap-success)">{len(level_d_with_suc):,}</div>
+      <div class="kpi-sub">All P1 findings have a proper successor — Level D can potentially be resolved via migration</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="notice" style="margin-bottom:1rem;">
+      <span class="notice-icon">ℹ</span>
+      <span>
+        This tab shows all <strong>Level D objects</strong> — objects with at least one P1 (Error) finding
+        from the in-scope check classes. They are grouped by whether a <strong>successor is available
+        for the P1-causing finding</strong>:
+        <ul style="margin:0.4rem 0 0 1.2rem;padding:0;">
+          <li><strong style="color:var(--sap-success);">With Successor:</strong>
+            all P1 findings reference SAP objects that have a proper successor in the
+            Cloudification Repository. Migrating to the successor can eliminate the Level D classification
+            (subject to functional verification per use case).</li>
+          <li><strong style="color:var(--sap-warning);">Read-Successor Only:</strong>
+            all P1 findings have a successor, but it is a <em>read-only CDS view</em>.
+            These P1 findings come from <strong>write access</strong> on a database table
+            (INSERT/UPDATE/DELETE) — which the CDS successor does not replace.
+            The Level D persists until a write-capable successor is found or the write access is removed.</li>
+          <li><strong style="color:var(--sap-error);">Without Successor:</strong>
+            at least one P1 finding references a SAP object with no known successor.
+            These are the hardest to fix — manual code remediation is required.</li>
+        </ul>
+        Expand <em>"Show P1 findings"</em> per object to see exactly which findings cause Level D
+        and what successors (if any) exist. Use the <strong>Obj Upgrades</strong> tab for the full
+        level-transition analysis across all priorities.
+      </span>
+    </div>
+
+    <!-- Sub-tab bar -->
+    <div class="subtab-label">Select a group:</div>
+    <div class="subtab-bar">
+      <button class="subtab-btn active" id="btn-ld-without"
+              onclick="showLdTab('without')">
+        <span class="badge" style="background:var(--sap-error)">Without Successor</span>
+        <span class="upgrade-count-badge" id="ld-badge-without">{len(level_d_without_suc):,}</span>
+      </button>
+      <button class="subtab-btn" id="btn-ld-readsuc"
+              onclick="showLdTab('readsuc')">
+        <span class="badge" style="background:var(--sap-warning)">Read-Successor Only</span>
+        <span class="upgrade-count-badge" id="ld-badge-readsuc">{len(level_d_read_suc):,}</span>
+      </button>
+      <button class="subtab-btn" id="btn-ld-withsuc"
+              onclick="showLdTab('withsuc')">
+        <span class="badge" style="background:var(--sap-success)">With Successor</span>
+        <span class="upgrade-count-badge" id="ld-badge-withsuc">{len(level_d_with_suc):,}</span>
+      </button>
+    </div>
+
+    <!-- Without Successor panel -->
+    <div id="ld-panel-without" class="upgrade-subtab-panel">
+      <p style="font-size:0.8rem;color:var(--sap-text-secondary);margin-bottom:0.75rem;">
+        At least one P1 finding has no known successor — manual remediation is required to remove Level D.
+        <span style="float:right;">{rowcount_control("tbl-ld-without", len(level_d_without_suc))}</span>
+      </p>
+      <div class="table-wrap">
+        <table id="tbl-ld-without" style="table-layout:fixed;width:100%;">
+          <colgroup>
+            <col style="width:2rem"/><col style="width:25%"/><col style="width:5%"/><col style="width:18%"/>
+            <col style="width:4%"/><col style="width:4%"/><col style="width:4%"/><col style="width:6%"/><col/>
+          </colgroup>
+          <thead><tr>
+            <th>#</th><th>Object</th><th>Type</th><th>Package</th>
+            <th class="num" style="color:var(--sap-error)">P1</th>
+            <th class="num" style="color:var(--sap-warning)">P2</th>
+            <th class="num" style="color:var(--sap-info)">P3</th>
+            <th class="num">Score</th>
+            <th>P1 Findings (causing Level D)</th>
+          </tr></thead>
+          <tbody>{level_d_rows_html(level_d_without_suc)}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Read-Successor Only panel -->
+    <div id="ld-panel-readsuc" class="upgrade-subtab-panel" style="display:none;">
+      <p style="font-size:0.8rem;color:var(--sap-text-secondary);margin-bottom:0.75rem;">
+        All P1 findings reference objects with a successor, but the successor is a <strong>read-only CDS view</strong>.
+        The Level D is caused by <em>write access</em> (INSERT/UPDATE/DELETE on TABL) — which a CDS view does not replace.
+        Level D persists until a write-capable successor is confirmed or write access is removed.
+        <span style="float:right;">{rowcount_control("tbl-ld-readsuc", len(level_d_read_suc))}</span>
+      </p>
+      <div class="table-wrap">
+        <table id="tbl-ld-readsuc" style="table-layout:fixed;width:100%;">
+          <colgroup>
+            <col style="width:2rem"/><col style="width:25%"/><col style="width:5%"/><col style="width:18%"/>
+            <col style="width:4%"/><col style="width:4%"/><col style="width:4%"/><col style="width:6%"/><col/>
+          </colgroup>
+          <thead><tr>
+            <th>#</th><th>Object</th><th>Type</th><th>Package</th>
+            <th class="num" style="color:var(--sap-error)">P1</th>
+            <th class="num" style="color:var(--sap-warning)">P2</th>
+            <th class="num" style="color:var(--sap-info)">P3</th>
+            <th class="num">Score</th>
+            <th>P1 Findings (causing Level D)</th>
+          </tr></thead>
+          <tbody>{level_d_rows_html(level_d_read_suc)}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- With Successor panel -->
+    <div id="ld-panel-withsuc" class="upgrade-subtab-panel" style="display:none;">
+      <p style="font-size:0.8rem;color:var(--sap-text-secondary);margin-bottom:0.75rem;">
+        All P1 findings have a proper successor. Migrating to the successor can potentially eliminate Level D.
+        Verify successor scope per use case before planning migration.
+        <span style="float:right;">{rowcount_control("tbl-ld-withsuc", len(level_d_with_suc))}</span>
+      </p>
+      <div class="table-wrap">
+        <table id="tbl-ld-withsuc" style="table-layout:fixed;width:100%;">
+          <colgroup>
+            <col style="width:2rem"/><col style="width:25%"/><col style="width:5%"/><col style="width:18%"/>
+            <col style="width:4%"/><col style="width:4%"/><col style="width:4%"/><col style="width:6%"/><col/>
+          </colgroup>
+          <thead><tr>
+            <th>#</th><th>Object</th><th>Type</th><th>Package</th>
+            <th class="num" style="color:var(--sap-error)">P1</th>
+            <th class="num" style="color:var(--sap-warning)">P2</th>
+            <th class="num" style="color:var(--sap-info)">P3</th>
+            <th class="num">Score</th>
+            <th>P1 Findings (causing Level D)</th>
+          </tr></thead>
+          <tbody>{level_d_rows_html(level_d_with_suc)}</tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+</div>
+<script>
+var _ldTabs = ['without', 'readsuc', 'withsuc'];
+function showLdTab(key) {{
+  _ldTabs.forEach(function(k) {{
+    var panel = document.getElementById('ld-panel-' + k);
+    var btn   = document.getElementById('btn-ld-' + k);
+    if (panel) panel.style.display = (k === key) ? '' : 'none';
+    if (btn) btn.classList.toggle('active', k === key);
+  }});
+}}
+</script>
+
 <!-- ── ALL DATA PAGE ──────────────────────────────────────────────────── -->
 <div id="page-alldata" class="tab-page" style="display:none;">
 <main class="page">
@@ -3215,12 +4550,12 @@ tr:hover td {{ background: #f8f9ff; }}
 
   <div class="notice">
     <span class="notice-icon">ℹ</span>
-    <span>Full untruncated data for all {len(agg["objects"]):,} objects and {len(agg["packages"]):,} packages with in-scope findings.
+    <span>Full untruncated data for all <span id="alldata-notice-obj">{len(agg["objects"]):,}</span> objects and <span id="alldata-notice-pkg">{len(agg["packages"]):,}</span> packages with in-scope findings.
     Use your browser's Ctrl+F to search within each table.</span>
   </div>
 
   <div class="section-title">All Packages — Full List
-    <span class="count-tag">{len(agg["packages"]):,} packages</span>
+    <span class="count-tag" id="alldata-pkg-count">{len(agg["packages"]):,} packages</span>
     {alldata_pkg_control}
     <span class="rowcount-ctl">SAP Objects
       <select class="rowcount-select" data-table="tbl-alldata-pkg"
@@ -3242,14 +4577,15 @@ tr:hover td {{ background: #f8f9ff; }}
             <th>Top Referenced SAP Objects (score within pkg)</th>
           </tr>
         </thead>
-        <tbody>{pkg_rows(agg["packages"], chip_cap=max_pkg_refs, more_hint="")}</tbody>
+        <tbody>{pkg_rows(agg["packages"], chip_cap=max_pkg_refs, more_hint="", default_refs=5, default_rows=10)}</tbody>
       </table>
     </div>
   </div>
 
   <div class="section-title">All Objects — Full List
-    <span class="count-tag">{len(agg["objects"]):,} objects</span>
+    <span class="count-tag" id="alldata-obj-count">{len(agg["objects"]):,} objects</span>
     {alldata_obj_control}
+    {_usage_sort_control(agg)}
   </div>
   <div class="card">
     <div class="table-wrap">
@@ -3265,6 +4601,7 @@ tr:hover td {{ background: #f8f9ff; }}
             <th class="num">Reduction</th>
             <th class="num">Reduction %</th>
             <th>Level</th>
+            {'<th class="num">Usage</th><th class="num">Last Used</th>' if agg.get("usage_available") else ''}
           </tr>
         </thead>
         <tbody>{obj_rows_full(agg["objects"])}</tbody>
@@ -3273,7 +4610,7 @@ tr:hover td {{ background: #f8f9ff; }}
   </div>
 
   <div class="section-title">All Referenced SAP Objects — Full List
-    <span class="count-tag">{len(agg["ref_impact"]):,} objects</span>
+    <span class="count-tag" id="alldata-ref-count">{len(agg["ref_impact"]):,} objects</span>
     {alldata_ref_control}
   </div>
   <div class="card">
@@ -3293,7 +4630,7 @@ tr:hover td {{ background: #f8f9ff; }}
   </div>
 
   <div class="section-title">Successors by Object — What Each Migration Would Move
-    <span class="count-tag">{sum(len(v) for v in agg["obj_suc_detail"].values()):,} rows</span>
+    <span class="count-tag" id="suc-by-obj-count">{sum(len(v) for v in agg["obj_suc_detail"].values()):,} rows</span>
     {alldata_suc_control}
   </div>
   <div class="card">
@@ -3330,6 +4667,59 @@ tr:hover td {{ background: #f8f9ff; }}
     </div>
   </div>
 
+  <div class="section-title">Include Cross-Reference — Shared Includes (Fix-Once Leverage)
+    <span class="count-tag" id="incl-xref-count">{len(agg.get("incl_xref", dict())):,} shared includes</span>
+    {alldata_incl_control}
+  </div>
+  <div class="card">
+    <div class="notice" style="margin-bottom:0.75rem;">
+      <span class="notice-icon">ℹ</span>
+      <span>
+        <strong>Shared includes</strong> are ABAP include programs (<code>INCLUDE &lt;name&gt;.</code>)
+        used in multiple parent objects. ATC reports their findings once per parent, inflating
+        the total score. Fixing the include <strong>once</strong> reduces debt across
+        <strong>all parents simultaneously</strong>.
+        <br/><br/>
+        <strong>Fix-Once Savings = Inflated Score - Effective Score (1x)</strong>.
+        This is a derived estimate, not a change to the official score. With a package filter,
+        includes touching any matched package retain their full cross-package savings; this is
+        an approximation, not a recalculation of savings within the subset.
+        The Effective Score counts each issue only once; the Inflated Score is what the
+        dashboard currently counts (duplicated across N parents). Click any include name to
+        see its parent objects.
+        <br/><br/>
+        <strong>Total Fix-Once Savings: <span style="color:var(--sap-success);font-size:1.1rem;" id="incl-fixonce-savings">{fmt_score(agg.get("fix_once_savings", 0))}</span></strong>
+        points (reducing Technical Debt Score from <span id="incl-total-score">{fmt_score(agg["total_score"])}</span> to an adjusted
+        <span id="incl-adjusted-score">{fmt_score(agg.get("adjusted_score", agg["total_score"]))}</span>).
+      </span>
+    </div>
+    <div style="margin-bottom:0.75rem; display:flex; gap:0.5rem; align-items:center;">
+      <button type="button" class="excel-btn" id="btn-incl-expand-all" onclick="toggleAllInclDetails()" style="background:#0070f2;">Expand All Parents</button>
+      <button type="button" class="excel-btn" onclick="exportInclXrefToExcel()" title="Export include cross-reference with all parent details to Excel">⬇ Excel (with Parents)</button>
+    </div>
+    <div class="table-wrap">
+      <table id="tbl-incl-xref">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Include Name</th>
+            <th class="num">Parents</th>
+            <th class="num">Packages</th>
+            <th class="num">Unique Issues</th>
+            <th class="num">Score (1x)</th>
+            <th class="num">Inflated (Nx)</th>
+            <th class="num">Fix-Once Savings</th>
+            <th>Relative Savings</th>
+          </tr>
+        </thead>
+        <tbody>{incl_xref_rows()}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem;" id="incl-detail-container">
+      {incl_xref_detail_rows()}
+    </div>
+  </div>
+
 </main>
 </div>
 
@@ -3343,7 +4733,7 @@ tr:hover td {{ background: #f8f9ff; }}
 
 <script>
 // ── Tab management ────────────────────────────────────────────────────────
-var TABS = ['dashboard', 'pkg-upgrades', 'obj-upgrades', 'alldata', 'info'];
+var TABS = ['dashboard', 'pkg-upgrades', 'obj-upgrades', 'level-d', 'alldata', 'info'];
 
 function showTab(tabName) {{
   TABS.forEach(function(t) {{
@@ -3372,17 +4762,78 @@ document.addEventListener('DOMContentLoaded', function() {{
       applyRowCount(sel.value, sel.dataset.table);
     }}
   }});
+  // Package-filter rollup completeness check (console only).
+  _snapshotKpis();
+  _snapshotRefTbls();
+  try {{ _pkgFilterSelfCheck(); }} catch (e) {{ console.warn('pkg-filter self-check failed to run:', e); }}
 }});
 
 // Show only the first N rows of a dashboard table, hide the rest.
+// Routes through _applyRowVisibility so an active package filter is respected
+// (post-filter N: "Show 10" = the top 10 *matching* rows).
 function applyRowCount(n, tableId) {{
-  n = parseInt(n, 10);
-  var tbl = document.getElementById(tableId);
+  // tbl-incl-xref is reduced by package membership (not a package column), so while a
+  // filter is active its Show-N must go through the membership-aware rebuild.
+  if (tableId === 'tbl-incl-xref') {{ _rebuildInclXref(); return; }}
+  _applyRowVisibility(tableId);
+}}
+
+// Sort the All Data objects table by usage frequency or score.
+function sortAlldataObj(mode) {{
+  var tbl = document.getElementById('tbl-alldata-obj');
   if (!tbl) return;
-  tbl.querySelectorAll('tbody tr[data-rowidx]').forEach(function(tr) {{
-    var idx = parseInt(tr.dataset.rowidx, 10);
-    tr.style.display = (idx <= n) ? '' : 'none';
+  var tbody = tbl.querySelector('tbody');
+  var rows = Array.from(tbody.querySelectorAll('tr[data-rowidx]'));
+  // Column layout: #(0), Object(1), Type(2), Package(3), P1(4), P2(5), P3(6),
+  //   Score(7), Potential(8), Reduction(9), Reduction%(10), Level(11),
+  //   Usage(12), LastUsed(13) — last two only when usage data present
+  var scoreCol = 7;
+  var usageCol = 12;
+  var lastCol = 13;
+
+  // Map usage band text to numeric rank for sorting
+  function getUsageRank(tr) {{
+    var freq = parseFloat(tr.dataset.usagefreq);
+    return isNaN(freq) ? -1 : freq;
+  }}
+
+  rows.sort(function(a, b) {{
+    if (mode === 'score') {{
+      var av = parseInt(a.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      var bv = parseInt(b.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      return bv - av;
+    }} else if (mode === 'usage_desc') {{
+      var av = getUsageRank(a);
+      var bv = getUsageRank(b);
+      if (bv !== av) return bv - av;
+      var as = parseInt(a.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      var bs = parseInt(b.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      return bs - as;
+    }} else if (mode === 'usage_asc') {{
+      var av = getUsageRank(a);
+      var bv = getUsageRank(b);
+      if (av < 0 && bv >= 0) return 1;
+      if (bv < 0 && av >= 0) return -1;
+      if (av !== bv) return av - bv;
+      var as = parseInt(a.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      var bs = parseInt(b.cells[scoreCol].textContent.replace(/,/g,'')) || 0;
+      return bs - as;
+    }} else if (mode === 'last_used') {{
+      var av = a.cells[lastCol] ? a.cells[lastCol].textContent.trim() || '0000-00-00' : '0000-00-00';
+      var bv = b.cells[lastCol] ? b.cells[lastCol].textContent.trim() || '0000-00-00' : '0000-00-00';
+      return bv.localeCompare(av);
+    }}
+    return 0;
   }});
+  // Re-append in sorted order and re-number
+  rows.forEach(function(row, i) {{
+    row.dataset.rowidx = i + 1;
+    row.cells[0].textContent = i + 1;
+    tbody.appendChild(row);
+  }});
+  // Re-apply the show-N filter (and any active package filter)
+  var sel = document.querySelector('select[data-table="tbl-alldata-obj"]');
+  if (sel) _applyRowVisibility('tbl-alldata-obj');
 }}
 
 // Save the currently-VISIBLE rows of a table to a real Excel (.xlsx) file.
@@ -3490,28 +4941,697 @@ function applyRefCount(n, tableId) {{
 
 // Upgrade tab — By Transition Type: show first N rows of one sub-tab table.
 function applyUpgradeRowCount(n, tableId) {{
-  n = parseInt(n, 10);
-  var tbl = document.getElementById(tableId);
-  if (!tbl) return;
-  tbl.querySelectorAll('tbody tr[data-rowidx]').forEach(function(tr) {{
-    var idx = parseInt(tr.dataset.rowidx, 10);
-    tr.style.display = (idx <= n) ? '' : 'none';
-  }});
+  _applyRowVisibility(tableId);
 }}
 
 // Upgrade tab — By Package: show first N package panels.
 function applyUpgradePkgCount(n, _ignored) {{
-  n = parseInt(n, 10);
+  _applyUpgradePanelVisibility();
+}}
+
+// ── Filter by Package (wildcards; live recompute of tiles/chart/level cards) ──
+var PKG_ROLLUP = {pkg_rollup_json};
+var INCL_XREF  = {incl_xref_json};
+var KPI_SERVER = {kpi_server_json};
+var REF_PKG    = {ref_pkg_json};
+var UPG_SUMMARY    = {upg_summary_json};      // tab_key -> [[pkgName, count, score], ...]
+var INCL_ROW_PKGS  = {incl_row_pkgs_json};    // rowidx-1 -> [packages] (savings-desc order)
+var USAGE_ON   = !!KPI_SERVER.usage_on;
+var _pkgFilterActive = null;   // null = no filter; else array of RegExp
+var _kpiSnapshot = null;       // cached server-rendered tile text (unfiltered view)
+var _pkgDebounce = null;
+var _pkgExactMode = false;     // true = each term must equal a package name exactly
+var _pkgExclude = {{}};          // name -> true : packages the user ticked to exclude
+var _pkgExcludeN = 0;          // count of excluded packages (cheap gate)
+// A filter is "on" when there are include patterns OR any exclusions. Many views
+// gate on this (relabels, rebuilds, snapshot/restore, banner) — not just the include box.
+function _pkgFilterOn() {{ return !!_pkgFilterActive || _pkgExcludeN > 0; }}
+
+// Package-cell column index per filterable table (uptbl-* handled in _pkgColIdx).
+var PKG_COL_IDX = {{
+  'tbl-pkg': 1, 'tbl-alldata-pkg': 1,
+  'tbl-obj-score': 3, 'tbl-obj-d': 3, 'tbl-alldata-obj': 3,
+  'tbl-cleanup-pkg': 1, 'tbl-cleanup-abs': 2, 'tbl-cleanup-pct': 2,
+  'tbl-suc-by-obj': 7, 'tbl-pkg-upgrade-summary': 0,
+  'tbl-ld-without': 3, 'tbl-ld-readsuc': 3, 'tbl-ld-withsuc': 3
+}};
+var PKG_TABLE_IDS = ['tbl-pkg','tbl-alldata-pkg','tbl-obj-score','tbl-obj-d',
+  'tbl-alldata-obj','tbl-cleanup-pkg','tbl-cleanup-abs','tbl-cleanup-pct',
+  'tbl-suc-by-obj','tbl-pkg-upgrade-summary',
+  'tbl-ld-without','tbl-ld-readsuc','tbl-ld-withsuc'];
+
+function _pkgColIdx(tableId) {{
+  if (Object.prototype.hasOwnProperty.call(PKG_COL_IDX, tableId)) return PKG_COL_IDX[tableId];
+  if (tableId.indexOf('uptbl-') === 0) return 2;
+  return -1;   // not a package table -> Show-N only, no package filtering
+}}
+
+// One raw token -> RegExp. In exact mode every special (incl. '*' '?') is escaped
+// and the pattern is anchored, so the term must equal a package name exactly.
+// Otherwise '*'->'.*', '?'->'.'; anchored when it contains a wildcard, substring
+// (contains) otherwise. Always case-insensitive.
+function _pkgOnePattern(tok) {{
+  if (_pkgExactMode) {{
+    var escx = tok.replace(/[.+*?^$(){{}}|\\[\\]\\\\]/g, '\\\\$&');
+    try {{ return new RegExp('^' + escx + '$', 'i'); }}
+    catch (e) {{ return null; }}
+  }}
+  var hasWild = /[*?]/.test(tok);
+  var esc = tok.replace(/[.+^$(){{}}|\\[\\]\\\\]/g, '\\\\$&');
+  esc = esc.replace(/\\*/g, '.*').replace(/\\?/g, '.');
+  try {{ return new RegExp(hasWild ? ('^' + esc + '$') : esc, 'i'); }}
+  catch (e) {{ return null; }}
+}}
+function _pkgPatternToRegex(raw) {{
+  var out = [];
+  (raw || '').split(/[,\\s]+/).forEach(function(t) {{
+    if (t) {{ var r = _pkgOnePattern(t); if (r) out.push(r); }}
+  }});
+  return out.length ? out : null;
+}}
+function _pkgMatch(name) {{
+  var nm = (name == null ? '' : String(name)).trim() || 'UNKNOWN';
+  if (_pkgExcludeN && _pkgExclude[nm]) return false;   // exclusion wins over everything
+  if (!_pkgFilterActive) return true;                  // no include filter -> keep (unless excluded)
+  for (var i = 0; i < _pkgFilterActive.length; i++) {{
+    if (_pkgFilterActive[i].test(nm)) return true;
+  }}
+  return false;
+}}
+
+// Show-N limit for a table (row-count selects use data-table OR data-target).
+function _showLimit(tableId) {{
+  var sel = document.querySelector(
+    '.rowcount-select[data-table="' + tableId + '"], .rowcount-select[data-target="' + tableId + '"]');
+  if (!sel) return Infinity;
+  var v = parseInt(sel.value, 10);
+  return isNaN(v) ? Infinity : v;
+}}
+
+// Single authority for row visibility: package filter AND post-filter Show-N.
+// With no filter active this degenerates to the original "first N rows" behavior.
+function _applyRowVisibility(tableId) {{
+  var tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  var colIdx = _pkgColIdx(tableId);
+  var lim = _showLimit(tableId);
+  var shown = 0, matched = 0;
+  tbl.querySelectorAll('tbody tr[data-rowidx]').forEach(function(tr) {{
+    var ok = true;
+    if (colIdx >= 0) {{
+      var cell = tr.cells[colIdx];
+      ok = _pkgMatch(cell ? cell.textContent : '');
+    }}
+    if (ok) matched++;
+    if (ok && shown < lim) {{ tr.style.display = ''; shown++; }}
+    else {{ tr.style.display = 'none'; }}
+  }});
+  _setRowTotal(tableId, matched);
+  var ct = ROW_COUNT_TAG[tableId];
+  if (ct) _setCountTag(ct[0], matched, ct[1]);
+}}
+
+// Package-upgrade panels (Pkg Upgrades tab): filter by data-pkg, post-filter N.
+function _applyUpgradePanelVisibility() {{
+  var lim = _showLimit('upgrade-pkg');
+  var shown = 0;
   document.querySelectorAll('.upgrade-pkg-panel[data-pkgidx]').forEach(function(panel) {{
-    var idx = parseInt(panel.dataset.pkgidx, 10);
-    panel.style.display = (idx <= n) ? '' : 'none';
+    var ok = _pkgMatch(panel.getAttribute('data-pkg') || '');
+    if (ok && shown < lim) {{ panel.style.display = ''; shown++; }}
+    else {{ panel.style.display = 'none'; }}
+  }});
+  var backEl = document.getElementById('pkg-panel-back');
+  if (backEl) backEl.style.display = 'none';
+}}
+
+// ── Live KPI + level recompute for the matched subset ──────────────────────
+function _fmtScore(n) {{ return Math.round(n).toLocaleString('en-US'); }}
+function _int(n)      {{ return Math.round(n).toLocaleString('en-US'); }}
+function _pct(part, total) {{ return total === 0 ? '0.0' : (part / total * 100).toFixed(1); }}
+function _pct0(part, total) {{ return total === 0 ? '0' : String(Math.round(part / total * 100)); }}
+function _setText(id, txt) {{ var el = document.getElementById(id); if (el) el.textContent = txt; }}
+// "Show N of M" — update the M (row total) to the matched count while a filter is
+// active, restoring the original server total when cleared. Original is snapshotted
+// on first touch so restore is exact.
+var _rowTotalOrig = {{}};
+var _rowAllOrig = {{}};
+function _setRowTotal(tableId, n) {{
+  // Relabel the "All N" / "Max (N)" dropdown option so it reads the matched total
+  // while a filter is active (avoids the contradictory "Show All 7,937 of 800").
+  // The option's value is left untouched — "All" still means "show every matched row".
+  var sel = document.querySelector(
+    '.rowcount-select[data-table="' + tableId + '"], .rowcount-select[data-target="' + tableId + '"]');
+  if (sel) {{
+    for (var i = 0; i < sel.options.length; i++) {{
+      var op = sel.options[i], m = /^(All |Max \\()/.exec(op.text);
+      if (!m) continue;
+      if (_rowAllOrig[tableId] == null) _rowAllOrig[tableId] = op.text;
+      op.text = _pkgFilterOn()
+        ? (m[1] === 'All ' ? 'All ' + _int(n) : 'Max (' + _int(n) + ')')
+        : _rowAllOrig[tableId];
+    }}
+  }}
+  var el = document.querySelector('.rowcount-total[data-table="' + tableId + '"]');
+  if (!el) return;
+  if (_rowTotalOrig[tableId] == null) _rowTotalOrig[tableId] = el.textContent;
+  el.textContent = _pkgFilterOn() ? _int(n) : _rowTotalOrig[tableId];
+}}
+function _esc(s) {{ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }}
+
+// Section-header count-tags (e.g. "9,173 rows", "141 packages"): show the matched
+// count while a filter is active, restore the original server text when cleared.
+// Original snapshotted on first touch so restore is exact. Suffix keeps the unit label.
+var _countTagOrig = {{}};
+function _setCountTag(id, n, suffix) {{
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (_countTagOrig[id] == null) _countTagOrig[id] = el.textContent;
+  el.textContent = _pkgFilterOn() ? (_int(n) + suffix) : _countTagOrig[id];
+}}
+// Maps a package-filtered table to the section count-tag that should mirror its
+// matched row count (used by _applyRowVisibility). [tagId, unit-suffix].
+var ROW_COUNT_TAG = {{
+  'tbl-alldata-pkg': ['alldata-pkg-count', ' packages'],
+  'tbl-alldata-obj': ['alldata-obj-count', ' objects'],
+  'tbl-suc-by-obj':  ['suc-by-obj-count', ' rows']
+}};
+
+var _KPI_IDS = ['kpi-total-score','kpi-ts-p1','kpi-ts-p2','kpi-ts-p3',
+  'kpi-pot-score','kpi-reduction','kpi-reduction-pct','kpi-suc-count',
+  'kpi-total-objs','kpi-pkg-count','kpi-total-findings',
+  'kpi-pb-p1','kpi-pb-p2','kpi-pb-p3','kpi-fixonce','kpi-incl','kpi-parents',
+  'kpi-adjusted','lvl-1-count','lvl-1-pct','lvl-2-count','lvl-2-pct',
+  'lvl-3-count','lvl-3-pct','lvl-total','kpi-usage-pct','kpi-usage-active',
+  'kpi-usage-matched','kpi-usage-matched2','kpi-usage-total','kpi-usage-matchpct',
+  'kpi-usage-score','kpi-usage-scorepct',
+  'pot-suc-count','pot-suc-of','pot-suc-pct','pot-reduction','pot-reduction-pct','pot-score',
+  'incl-fixonce-savings','incl-total-score','incl-adjusted-score',
+  'runbar-findings','alldata-notice-obj','alldata-notice-pkg',
+  'pkgchart-total','method-focus-objs','method-run-objs','method-run-score'];
+
+// Snapshot the server-rendered tile text once (before any filter), so clearing
+// restores the exact headline values — avoids focus/non-focus & rounding drift
+// on the unfiltered view.
+function _snapshotKpis() {{
+  if (_kpiSnapshot) return;
+  _kpiSnapshot = {{}};
+  _KPI_IDS.forEach(function(id) {{
+    var el = document.getElementById(id);
+    if (el) _kpiSnapshot[id] = el.textContent;
   }});
 }}
+function _restoreKpis() {{
+  if (!_kpiSnapshot) return;
+  Object.keys(_kpiSnapshot).forEach(function(id) {{ _setText(id, _kpiSnapshot[id]); }});
+}}
+
+function _recomputeKpis() {{
+  var ts=0, pot=0, rf=0, obj=0, p1=0, p2=0, p3=0, suc=0, pkgN=0;
+  var lD=0, lC=0, lB=0, mt=0, au=0, asc=0;
+  var matched = {{}};
+  PKG_ROLLUP.forEach(function(r) {{
+    if (!_pkgMatch(r.n)) return;
+    matched[r.n] = true;
+    ts+=r.sc; pot+=r.pot; rf+=r.rf; obj+=r.obj;
+    p1+=r.p1; p2+=r.p2; p3+=r.p3; suc+=r.suc;
+    lD+=r.lD; lC+=r.lC; lB+=r.lB;
+    if (r.obj > 0) pkgN++;
+    if (USAGE_ON) {{ mt+=(r.mt||0); au+=(r.au||0); asc+=(r.asc||0); }}
+  }});
+  var reduction = ts - pot;
+  _setText('kpi-total-score', _fmtScore(ts));
+  _setText('kpi-ts-p1', _fmtScore(p1)); _setText('kpi-ts-p2', _fmtScore(p2)); _setText('kpi-ts-p3', _fmtScore(p3));
+  _setText('kpi-pot-score', _fmtScore(pot));
+  _setText('kpi-reduction', _fmtScore(reduction));
+  _setText('kpi-reduction-pct', _pct(reduction, ts));
+  _setText('kpi-suc-count', _int(suc));
+  _setText('kpi-total-objs', _int(obj));
+  _setText('kpi-pkg-count', _int(pkgN));
+  _setText('kpi-total-findings', _int(rf));
+  _setText('runbar-findings', _int(rf));
+  _setText('alldata-notice-obj', _int(obj));
+  _setText('alldata-notice-pkg', _int(pkgN));
+  _setText('method-focus-objs', _int(obj));
+  _setText('method-run-objs', _int(obj));
+  _setText('method-run-score', _fmtScore(ts));
+  // Section 8a "Potential Score — Successor-Available Findings" panel mirrors these.
+  _setText('pot-suc-count', _int(suc));
+  _setText('pot-suc-of', _int(rf));
+  _setText('pot-suc-pct', _pct(suc, rf));
+  _setText('pot-reduction', '−' + _fmtScore(reduction));
+  _setText('pot-reduction-pct', _pct(reduction, ts));
+  _setText('pot-score', _fmtScore(pot));
+  _setText('kpi-pb-p1', _int(p1)); _setText('kpi-pb-p2', _int(p2)); _setText('kpi-pb-p3', _int(p3));
+  _setText('lvl-1-count', _int(lD)); _setText('lvl-2-count', _int(lC)); _setText('lvl-3-count', _int(lB));
+  _setText('lvl-1-pct', _pct(lD, obj)); _setText('lvl-2-pct', _pct(lC, obj)); _setText('lvl-3-pct', _pct(lB, obj));
+  _setText('lvl-total', _int(obj));
+  // Fix-Once: savings from shared includes touching ANY matched package
+  // (intersect — an approximation, not a per-subset re-run; see code note).
+  var fo=0, incl=0, parents=0;
+  INCL_XREF.forEach(function(x) {{
+    var hit = false;
+    for (var i=0; i<x.pk.length; i++) {{ if (matched[x.pk[i]]) {{ hit = true; break; }} }}
+    if (hit) {{ fo += x.sv; incl++; parents += x.np; }}
+  }});
+  _setText('kpi-fixonce', _fmtScore(fo));
+  _setText('kpi-incl', _int(incl));
+  _setText('kpi-parents', _int(parents));
+  _setText('kpi-adjusted', _fmtScore(ts - fo));
+  // Fix-Once section summary sentence mirrors the tile (same intersect basis).
+  _setText('incl-fixonce-savings', _fmtScore(fo));
+  _setText('incl-total-score', _fmtScore(ts));
+  _setText('incl-adjusted-score', _fmtScore(ts - fo));
+  if (USAGE_ON) {{
+    _setText('kpi-usage-pct', _pct0(au, mt) + '%');
+    _setText('kpi-usage-active', _int(au));
+    _setText('kpi-usage-matched', _int(mt));
+    _setText('kpi-usage-matched2', _int(mt));
+    _setText('kpi-usage-total', _int(obj));
+    _setText('kpi-usage-matchpct', _pct0(mt, obj));
+    _setText('kpi-usage-score', _fmtScore(asc));
+    _setText('kpi-usage-scorepct', _pct0(asc, ts));
+  }}
+  return {{pkgN: pkgN, obj: obj, ts: ts, rf: rf}};
+}}
+
+// On-load self-check: empty-filter (all packages) recompute must equal the server
+// headline numbers — proves the rollup is complete and additive.
+function _pkgFilterSelfCheck() {{
+  var ts=0,pot=0,rf=0,obj=0,p1=0,p2=0,p3=0,lsum=0,mt=0,au=0,asc=0,fo=0,suc=0;
+  PKG_ROLLUP.forEach(function(r) {{
+    ts+=r.sc; pot+=r.pot; rf+=r.rf; obj+=r.obj; p1+=r.p1; p2+=r.p2; p3+=r.p3;
+    lsum+=r.lD+r.lC+r.lB; suc+=r.suc;
+    if (USAGE_ON) {{ mt+=(r.mt||0); au+=(r.au||0); asc+=(r.asc||0); }}
+  }});
+  INCL_XREF.forEach(function(x) {{ fo += x.sv; }});
+  function ck(name, got, exp) {{
+    console.assert(got === exp, 'pkg-filter rollup mismatch: ' + name + ' got ' + got + ' expected ' + exp);
+  }}
+  ck('total_score', ts, KPI_SERVER.total_score);
+  ck('potential_score', pot, KPI_SERVER.potential_score);
+  ck('total_findings', rf, KPI_SERVER.total_findings);
+  ck('suc_findings', suc, KPI_SERVER.suc_findings);
+  ck('total_objs', obj, KPI_SERVER.total_objs);
+  ck('level_sum', lsum, KPI_SERVER.total_objs);
+  ck('p1', p1, KPI_SERVER.p1); ck('p2', p2, KPI_SERVER.p2); ck('p3', p3, KPI_SERVER.p3);
+  ck('fix_once', fo, KPI_SERVER.fix_once_savings);
+  if (USAGE_ON) {{
+    ck('usage_matched', mt, KPI_SERVER.usage_matched);
+    ck('usage_active', au, KPI_SERVER.usage_active);
+    ck('active_score', asc, KPI_SERVER.active_score);
+  }}
+}}
+
+// ── Referenced-SAP-object tables: exact per-package reduction ───────────────
+// tbl-ref / tbl-alldata-ref (By Impact) and tbl-ref-suc (With Successor) are keyed
+// by the referenced SAP object, whose impact sums across many custom packages — so
+// they can't be reduced by hiding rows. Instead we re-sum each ref's impact over the
+// matched packages only (REF_PKG contributions), drop refs that fall to zero, re-rank
+// by the filtered impact, and re-render the tbody. This is exact. The original tbody
+// HTML is snapshotted once so Clear restores it 1:1 (no rounding/format drift).
+var _refTblSnapshot = {{}};   // tableId -> original tbody innerHTML
+
+function _snapshotRefTbl(id) {{
+  if (_refTblSnapshot[id] != null) return;
+  var tbl = document.getElementById(id);
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (tb) _refTblSnapshot[id] = tb.innerHTML;
+}}
+function _snapshotRefTbls() {{ ['tbl-ref','tbl-ref-suc','tbl-alldata-ref'].forEach(_snapshotRefTbl); }}
+function _restoreRefTbl(id) {{
+  var snap = _refTblSnapshot[id];
+  if (snap == null) return;
+  var tbl = document.getElementById(id);
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (tb) tb.innerHTML = snap;
+}}
+function _restoreRefTbls() {{ ['tbl-ref','tbl-ref-suc','tbl-alldata-ref'].forEach(_restoreRefTbl); }}
+
+function _refBar(w, green) {{
+  return '<td><div class="mini-bar"><div class="mini-bar-fill" style="width:' + w +
+         '%' + (green ? ';background:var(--sap-success)' : '') + '"></div></div></td>';
+}}
+
+// Rebuild a By-Impact table (tbl-ref / tbl-alldata-ref) for the matched packages.
+function _rebuildRefImpact(id) {{
+  var tbl = document.getElementById(id);
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (!tb) return;
+  var rows = [];
+  REF_PKG.impact.forEach(function(ref) {{
+    var sc = 0, obj = 0;
+    for (var i = 0; i < ref.c.length; i++) {{
+      var c = ref.c[i];                       // [pkgIdx, pts, nobj]
+      if (_pkgMatch(REF_PKG.pkgs[c[0]])) {{ sc += c[1]; obj += c[2]; }}
+    }}
+    if (sc > 0) rows.push([ref.n, sc, obj]);
+  }});
+  rows.sort(function(a, b) {{ return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); }});
+  var lim = _showLimit(id), maxsc = rows.length ? rows[0][1] : 1, html = '';
+  for (var i = 0; i < rows.length; i++) {{
+    var r = rows[i], idx = i + 1, bw = Math.floor(r[1] / maxsc * 100);
+    html += '<tr data-rowidx="' + idx + '"' + (idx > lim ? ' style="display:none"' : '') + '>' +
+      '<td class="rank">' + idx + '</td>' +
+      '<td class="mono">' + _esc(r[0]) + '</td>' +
+      '<td class="num">' + r[2] + '</td>' +
+      '<td class="num bold">' + _fmtScore(r[1]) + '</td>' +
+      _refBar(bw, false) + '</tr>';
+  }}
+  tb.innerHTML = html;
+  _setRowTotal(id, rows.length);
+  if (id === 'tbl-alldata-ref') _setCountTag('alldata-ref-count', rows.length, ' objects');
+}}
+
+// Rebuild the With-Successor table (tbl-ref-suc) for the matched packages.
+function _rebuildRefSuc(id) {{
+  var tbl = document.getElementById(id);
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (!tb) return;
+  var rows = [];
+  REF_PKG.suc.forEach(function(ref) {{
+    var sc = 0, find = 0, obj = 0, pkg = 0;
+    for (var i = 0; i < ref.c.length; i++) {{
+      var c = ref.c[i];                       // [pkgIdx, pts, nfind, nobj]
+      if (_pkgMatch(REF_PKG.pkgs[c[0]])) {{ sc += c[1]; find += c[2]; obj += c[3]; pkg++; }}
+    }}
+    if (sc > 0) rows.push([ref.n, sc, find, obj, pkg]);
+  }});
+  rows.sort(function(a, b) {{ return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); }});
+  var lim = _showLimit(id), maxsc = rows.length ? rows[0][1] : 1, html = '';
+  for (var i = 0; i < rows.length; i++) {{
+    var r = rows[i], idx = i + 1, bw = Math.floor(r[1] / maxsc * 100);
+    var obj = r[3], pkg = r[4], color, title;
+    if (obj <= 5 && pkg === 1) {{ color = 'var(--sap-success)'; title = 'Highly concentrated — few objects, single package'; }}
+    else if (obj <= 10 && pkg <= 2) {{ color = 'var(--sap-warning)'; title = 'Moderately concentrated'; }}
+    else {{ color = 'var(--sap-text-secondary)'; title = 'Spread across many objects / packages'; }}
+    var conc = '<span title="' + title + '" style="color:' + color + ';font-weight:700;">' +
+               obj + ' obj / ' + pkg + ' pkg</span>';
+    html += '<tr data-rowidx="' + idx + '"' + (idx > lim ? ' style="display:none"' : '') + '>' +
+      '<td class="rank">' + idx + '</td>' +
+      '<td class="mono">' + _esc(r[0]) + '</td>' +
+      '<td class="num">' + r[2] + '</td>' +
+      '<td class="num bold">' + _fmtScore(r[1]) + '</td>' +
+      '<td style="text-align:right;">' + conc + '</td>' +
+      _refBar(bw, true) + '</tr>';
+  }}
+  tb.innerHTML = html;
+  _setRowTotal(id, rows.length);
+}}
+function _rebuildRefTbls() {{
+  _rebuildRefImpact('tbl-ref');
+  _rebuildRefImpact('tbl-alldata-ref');
+  _rebuildRefSuc('tbl-ref-suc');
+}}
+
+// ── Obj-upgrade transition summary: exact per-package reduction ─────────────
+// tbl-obj-upgrade-summary has one row per level transition; each row aggregates
+// objects across many packages, so it can't be reduced by hiding on a package
+// column. Instead re-sum each row's object count + combined score over the matched
+// packages (UPG_SUMMARY[tab_key]), update the two number cells, and hide rows that
+// fall to zero. The badge/onclick markup stays intact; Clear restores originals.
+var _upgSnapshot = null;   // [{{key, cnt, score, display}}] captured pre-filter
+function _rebuildUpgSummary() {{
+  var tbl = document.getElementById('tbl-obj-upgrade-summary');
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (!tb) return;
+  var trs = tb.querySelectorAll('tr[data-upgkey]');
+  if (_upgSnapshot == null) {{
+    _upgSnapshot = [];
+    trs.forEach(function(tr) {{
+      _upgSnapshot.push({{ tr: tr,
+        c1: tr.cells[1] ? tr.cells[1].innerHTML : '',
+        c2: tr.cells[2] ? tr.cells[2].innerHTML : '',
+        display: tr.style.display }});
+    }});
+  }}
+  if (!_pkgFilterOn()) {{
+    _upgSnapshot.forEach(function(s) {{
+      if (s.tr.cells[1]) s.tr.cells[1].innerHTML = s.c1;
+      if (s.tr.cells[2]) s.tr.cells[2].innerHTML = s.c2;
+      s.tr.style.display = s.display;
+    }});
+    _setRowTotal('tbl-obj-upgrade-summary', 0);   // restore "All N" transition label
+    return;
+  }}
+  var vis = 0;
+  trs.forEach(function(tr) {{
+    var key = tr.getAttribute('data-upgkey');
+    var contribs = UPG_SUMMARY[key] || [];
+    var cnt = 0, sc = 0;
+    for (var i = 0; i < contribs.length; i++) {{
+      if (_pkgMatch(contribs[i][0])) {{ cnt += contribs[i][1]; sc += contribs[i][2]; }}
+    }}
+    if (cnt === 0) {{ tr.style.display = 'none'; return; }}
+    vis++;
+    tr.style.display = '';
+    if (tr.cells[1]) tr.cells[1].textContent = _int(cnt);
+    if (tr.cells[2]) tr.cells[2].textContent = _fmtScore(sc);
+  }});
+  _setRowTotal('tbl-obj-upgrade-summary', vis);   // visible transition rows -> "All N"
+}}
+
+// ── Fix-Once shared-includes table: reduce by package membership ────────────
+// tbl-incl-xref rows are shared includes whose savings are inherently cross-package,
+// so we don't re-sum (that's the documented Fix-Once intersect limitation). We show
+// only includes touching a matched package. INCL_ROW_PKGS[rowidx-1] holds each row's
+// parent packages in the same savings-descending order the rows are rendered.
+function _rebuildInclXref() {{
+  var tbl = document.getElementById('tbl-incl-xref');
+  var tb  = tbl && tbl.querySelector('tbody');
+  if (!tb) return;
+  var trs = tb.querySelectorAll('tr[data-rowidx]');
+  var lim = _showLimit('tbl-incl-xref'), shown = 0;
+  var visible = {{}};
+  trs.forEach(function(tr) {{
+    var idx = parseInt(tr.dataset.rowidx, 10);
+    var pkgs = INCL_ROW_PKGS[idx - 1] || [];
+    var match = !_pkgFilterOn();
+    for (var i = 0; i < pkgs.length; i++) {{ if (_pkgMatch(pkgs[i])) {{ match = true; break; }} }}
+    if (!match) {{ tr.style.display = 'none'; return; }}
+    shown++;
+    tr.style.display = (shown <= lim) ? '' : 'none';
+    if (shown <= lim) visible[idx] = true;
+  }});
+  document.querySelectorAll('.incl-detail-panel').forEach(function(panel) {{
+    if (!visible[panel.dataset.inclidx]) panel.style.display = 'none';
+  }});
+  _setCountTag('incl-xref-count', shown, ' shared includes');   // matched includes
+  _setRowTotal('tbl-incl-xref', shown);                         // matched -> "Max (N)" label
+}}
+
+// Recompute the upgrade-candidate count badges (nav tab-counts, section count-tags,
+// and per-transition sub-tab badges) for the matched subset. Fully recomputable from
+// UPG_SUMMARY + the panel data-pkg attrs, so calling it with no filter restores totals.
+function _recomputeUpgradeCounts() {{
+  var objTotal = 0;
+  Object.keys(UPG_SUMMARY).forEach(function(key) {{
+    var c = 0, contribs = UPG_SUMMARY[key];
+    for (var i = 0; i < contribs.length; i++) {{ if (_pkgMatch(contribs[i][0])) c += contribs[i][1]; }}
+    objTotal += c;
+    var btn = document.getElementById('btn-' + key);
+    var badge = btn && btn.querySelector('.upgrade-count-badge');
+    if (badge) badge.textContent = c;
+  }});
+  _setText('upg-obj-count-dash', _int(objTotal) + ' objects');
+  _setText('upg-obj-count-tab',  _int(objTotal) + ' objects');
+  _setText('tabcount-obj-upgrades', _int(objTotal));
+
+  var pkgTotal = 0;
+  document.querySelectorAll('.upgrade-pkg-panel[data-pkgidx]').forEach(function(p) {{
+    if (_pkgMatch(p.getAttribute('data-pkg') || '')) pkgTotal++;
+  }});
+  _setText('upg-pkg-count-dash', _int(pkgTotal) + ' packages');
+  _setText('upg-pkg-count-tab',  _int(pkgTotal) + ' packages');
+  _setText('tabcount-pkg-upgrades', _int(pkgTotal));
+  _setRowTotal('upgrade-pkg', pkgTotal);   // matched panels -> "All N" label (restores on clear)
+}}
+
+// Level D tab: recount matched objects per category (package col = 3) and update the
+// 3 KPI cards, 3 sub-tab badges, the header count-tag and the main tab-count. With no
+// filter active _pkgMatch() is true for all rows, so counts restore to server totals.
+function _recomputeLevelDCounts() {{
+  var cats = [['tbl-ld-without', 'ld-kpi-without', 'ld-badge-without'],
+              ['tbl-ld-readsuc', 'ld-kpi-readsuc', 'ld-badge-readsuc'],
+              ['tbl-ld-withsuc', 'ld-kpi-withsuc', 'ld-badge-withsuc']];
+  var total = 0;
+  cats.forEach(function(c) {{
+    var tbl = document.getElementById(c[0]);
+    var n = 0;
+    if (tbl) {{
+      tbl.querySelectorAll('tbody tr[data-rowidx]').forEach(function(tr) {{
+        var cell = tr.cells[3];
+        if (_pkgMatch(cell ? cell.textContent : '')) n++;
+      }});
+    }}
+    total += n;
+    _setText(c[1], _int(n));
+    _setText(c[2], _int(n));
+  }});
+  _setText('tabcount-level-d', _int(total));
+  _setText('ld-count', _int(total) + ' objects');
+}}
+
+// ── Orchestrator ───────────────────────────────────────────────────────────
+function applyPkgFilter(raw) {{
+  if (_pkgDebounce) clearTimeout(_pkgDebounce);
+  _pkgDebounce = setTimeout(function() {{ _doPkgFilter(raw); }}, 150);
+}}
+function _doPkgFilter(raw) {{
+  _snapshotKpis();
+  _snapshotRefTbls();
+  clearRefSearch();
+  var trimmed = (raw || '').trim();
+  _pkgFilterActive = trimmed ? _pkgPatternToRegex(trimmed) : null;
+  document.body.classList.toggle('pkg-filter-active', _pkgFilterOn());
+
+  PKG_TABLE_IDS.forEach(function(id) {{ _applyRowVisibility(id); }});
+  document.querySelectorAll('table[id^="uptbl-"]').forEach(function(t) {{ _applyRowVisibility(t.id); }});
+  _applyChartVisibility();
+  _applyUpgradePanelVisibility();
+  _rebuildUpgSummary();
+  _rebuildInclXref();
+  _recomputeUpgradeCounts();
+  _recomputeLevelDCounts();
+
+  var status = document.getElementById('pkgFilterStatus');
+  if (!_pkgFilterOn()) {{
+    _restoreKpis();
+    _restoreRefTbls();
+    _setRowTotal('tbl-ref', 0); _setRowTotal('tbl-ref-suc', 0);   // restore originals
+    _setRowTotal('tbl-alldata-ref', 0);                           // restore "Max (N)" label
+    _setCountTag('alldata-ref-count', 0, ' objects');             // restore original
+    if (status) {{ status.className = 'ref-search-status'; status.innerHTML = ''; }}
+    _setPkgBanner(null, null);
+    return;
+  }}
+  _rebuildRefTbls();
+  var sums = _recomputeKpis();
+  if (status) {{
+    if (sums.pkgN === 0) {{
+      status.className = 'ref-search-status pkg-nomatch';
+      status.innerHTML = trimmed
+        ? ('No package matches “<b>' + _esc(trimmed) + '</b>”' + (_pkgExactMode ? ' (exact)' : '') + '.')
+        : 'No packages remain after exclusions.';
+    }} else {{
+      status.className = 'ref-search-status';
+      var head = trimmed
+        ? ('Filter “<b>' + _esc(trimmed) + '</b>”' + (_pkgExactMode ? ' (exact)' : ''))
+        : ('Excluding <b>' + _int(_pkgExcludeN) + '</b> package' + (_pkgExcludeN === 1 ? '' : 's'));
+      var excl = (trimmed && _pkgExcludeN)
+        ? (' · excluding <b>' + _int(_pkgExcludeN) + '</b>') : '';
+      status.innerHTML = head + excl + ' — <b>' + _int(sums.pkgN) +
+        '</b> of ' + _int(KPI_SERVER.pkg_count) + ' packages, <b>' + _int(sums.obj) +
+        '</b> objects, score <b>' + _fmtScore(sums.ts) + '</b>, ' + _int(sums.rf) + ' findings.';
+    }}
+  }}
+  _setPkgBanner(trimmed, sums);
+}}
+// Global cross-tab indicator: mirrors the Dashboard status line so users on Pkg
+// Upgrades / Obj Upgrades / All Data can see the data is a filtered subset.
+function _setPkgBanner(trimmed, sums) {{
+  var banner = document.getElementById('pkgFilterBanner');
+  var text   = document.getElementById('pkgFilterBannerText');
+  if (!banner) return;
+  if (!_pkgFilterOn()) {{ banner.style.display = 'none'; banner.classList.remove('pkg-nomatch'); return; }}
+  banner.style.display = '';
+  if (sums && sums.pkgN === 0) {{
+    banner.classList.add('pkg-nomatch');
+    if (text) text.innerHTML = trimmed
+      ? ('Package filter active — no package matches “<b>' + _esc(trimmed) + '</b>”' + (_pkgExactMode ? ' (exact)' : '') + '. All views empty.')
+      : 'Package filter active — no packages remain after exclusions. All views empty.';
+  }} else {{
+    banner.classList.remove('pkg-nomatch');
+    var head = trimmed
+      ? ('“<b>' + _esc(trimmed) + '</b>”' + (_pkgExactMode ? ' (exact)' : ''))
+      : ('excluding <b>' + _int(_pkgExcludeN) + '</b> package' + (_pkgExcludeN === 1 ? '' : 's'));
+    var excl = (trimmed && _pkgExcludeN) ? (' · excluding <b>' + _int(_pkgExcludeN) + '</b>') : '';
+    if (text) text.innerHTML = 'Package filter active: ' + head + excl + ' — showing <b>' +
+      _int(sums.pkgN) + '</b> of ' + _int(KPI_SERVER.pkg_count) + ' packages, <b>' +
+      _int(sums.obj) + '</b> objects, score <b>' + _fmtScore(sums.ts) + '</b>. All tabs reflect this subset.';
+  }}
+}}
+function clearPkgFilter() {{
+  var box = document.getElementById('pkgFilter');
+  if (box) box.value = '';
+  if (_pkgDebounce) {{ clearTimeout(_pkgDebounce); _pkgDebounce = null; }}
+  _pkgExactMode = false;
+  var ex = document.getElementById('pkgExact'); if (ex) ex.checked = false;
+  _pkgExclude = {{}}; _pkgExcludeN = 0;
+  document.querySelectorAll('#pkgExclList input[type=checkbox]').forEach(function(cb) {{ cb.checked = false; }});
+  _updateExcludeBadge();
+  _doPkgFilter('');
+}}
+
+// ── Exact-match toggle + Exclude-packages multiselect ─────────────────────
+function _onExactToggle() {{
+  var ex = document.getElementById('pkgExact');
+  _pkgExactMode = !!(ex && ex.checked);
+  var box = document.getElementById('pkgFilter');
+  _doPkgFilter(box ? box.value : '');
+}}
+var _pkgExcludeBuilt = false;
+function _buildExcludeList() {{
+  if (_pkgExcludeBuilt) return;
+  var list = document.getElementById('pkgExclList');
+  if (!list) return;
+  var names = PKG_ROLLUP.map(function(r) {{ return r.n; }})
+    .filter(function(n) {{ return n != null && n !== ''; }});
+  names = names.filter(function(n, i) {{ return names.indexOf(n) === i; }});   // de-dupe
+  names.sort(function(a, b) {{
+    var ua = a.toUpperCase(), ub = b.toUpperCase();
+    return ua < ub ? -1 : (ua > ub ? 1 : 0);
+  }});
+  var html = '';
+  names.forEach(function(n) {{
+    html += '<label class="pkg-excl-item"><input type="checkbox" value="' + _esc(n) +
+      '" onchange="_onExcludeToggle(this)"> <span>' + _esc(n) + '</span></label>';
+  }});
+  list.innerHTML = html;
+  _pkgExcludeBuilt = true;
+}}
+function _toggleExcludePanel(ev) {{
+  if (ev) ev.stopPropagation();
+  var panel = document.getElementById('pkgExclPanel');
+  if (!panel) return;
+  _buildExcludeList();
+  var open = !(panel.style.display === 'block');
+  panel.style.display = open ? 'block' : 'none';
+  if (open) {{ var s = document.getElementById('pkgExclSearch'); if (s) s.focus(); }}
+}}
+function _onExcludeToggle(cb) {{
+  var nm = cb.value;
+  if (cb.checked) {{ if (!_pkgExclude[nm]) {{ _pkgExclude[nm] = true; _pkgExcludeN++; }} }}
+  else {{ if (_pkgExclude[nm]) {{ delete _pkgExclude[nm]; _pkgExcludeN--; }} }}
+  _updateExcludeBadge();
+  var box = document.getElementById('pkgFilter');
+  _doPkgFilter(box ? box.value : '');
+}}
+function _updateExcludeBadge() {{
+  var b = document.getElementById('pkgExclBadge');
+  if (!b) return;
+  if (_pkgExcludeN > 0) {{ b.style.display = ''; b.textContent = _int(_pkgExcludeN); }}
+  else {{ b.style.display = 'none'; b.textContent = ''; }}
+}}
+function _filterExcludeList(q) {{
+  q = (q || '').trim().toUpperCase();
+  document.querySelectorAll('#pkgExclList .pkg-excl-item').forEach(function(it) {{
+    var cb = it.querySelector('input');
+    var nm = (cb ? cb.value : '').toUpperCase();
+    it.style.display = (!q || nm.indexOf(q) !== -1) ? '' : 'none';
+  }});
+}}
+document.addEventListener('click', function(e) {{
+  var panel = document.getElementById('pkgExclPanel');
+  var wrap  = document.getElementById('pkgExclWrap');
+  if (panel && wrap && panel.style.display === 'block' && !wrap.contains(e.target)) {{
+    panel.style.display = 'none';
+  }}
+}});
 
 // ── Referenced-object search (Tab 1) ──────────────────────────────────────
 // Full index of every referenced SAP object, including those past the render cap.
 var REF_INDEX = {ref_search_index};
-var REF_RENDER_CAP = {DASH_MAX};
+var REF_RENDER_CAP = {len(agg["ref_impact"])};
 
 function _refSearchTable(tableId, q) {{
   // Reveal + highlight matching rows in one table; returns count of visible matches.
@@ -3590,6 +5710,87 @@ function toggleDetail(id) {{
       : btn.textContent.replace('Hide', 'Show');
   }}
 }}
+
+// Include cross-reference: toggle detail panel on row click
+function toggleInclDetail(panelId) {{
+  var panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+}}
+
+// Include cross-reference: expand/collapse ALL detail panels
+var _inclAllExpanded = false;
+function toggleAllInclDetails() {{
+  _inclAllExpanded = !_inclAllExpanded;
+  var panels = document.querySelectorAll('.incl-detail-panel');
+  panels.forEach(function(p) {{
+    var row = document.querySelector('#tbl-incl-xref tr[data-rowidx="' + p.dataset.inclidx + '"]');
+    p.style.display = _inclAllExpanded && row && row.style.display !== 'none' ? 'block' : 'none';
+  }});
+  var btn = document.getElementById('btn-incl-expand-all');
+  if (btn) btn.textContent = _inclAllExpanded ? 'Collapse All Parents' : 'Expand All Parents';
+}}
+
+// Include cross-reference: export to Excel with parent details
+function exportInclXrefToExcel() {{
+  if (typeof XLSX === 'undefined') {{
+    alert('The Excel library could not be loaded (no internet connection?). '
+        + 'Please connect to the internet and reload the dashboard.');
+    return;
+  }}
+  var aoa = [];
+  // Sheet 1: Summary table
+  aoa.push(['#', 'Include Name', 'Parents', 'Packages', 'Unique Issues',
+            'Score (1x)', 'Inflated (Nx)', 'Fix-Once Savings', 'Savings %']);
+  var tbl = document.getElementById('tbl-incl-xref');
+  if (tbl) {{
+    tbl.querySelectorAll('tbody tr[data-rowidx]').forEach(function(tr) {{
+      if (tr.style.display === 'none') return;
+      var row = [];
+      tr.querySelectorAll('td').forEach(function(td, idx) {{
+        var txt = td.textContent.replace(/\\s+/g, ' ').trim();
+        if (idx >= 2 && idx <= 7) {{
+          var num = parseFloat(txt.replace(/,/g, '').replace('%', '').replace('(','').replace(')',''));
+          if (!isNaN(num)) {{ row.push(num); return; }}
+        }}
+        row.push(txt);
+      }});
+      aoa.push(row);
+    }});
+  }}
+  var ws1 = XLSX.utils.aoa_to_sheet(aoa);
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws1, 'Include Summary');
+
+  // Sheet 2: Parent details (one row per include-parent combination)
+  var aoa2 = [['Include Name', 'Parent Type', 'Parent Object', 'Package', 'Level', 'Parent Total Score']];
+  var panels = document.querySelectorAll('.incl-detail-panel');
+  panels.forEach(function(panel) {{
+    var row = document.querySelector('#tbl-incl-xref tr[data-rowidx="' + panel.dataset.inclidx + '"]');
+    if (!row || row.style.display === 'none') return;
+    var title = panel.querySelector('code');
+    var inclName = title ? title.textContent.trim() : '?';
+    panel.querySelectorAll('tbody tr').forEach(function(tr) {{
+      var cells = tr.querySelectorAll('td');
+      if (cells.length >= 5) {{
+        var pType = cells[0].textContent.trim();
+        var pName = cells[1].textContent.trim();
+        var pkg   = cells[2].textContent.trim();
+        var level = cells[3].textContent.trim();
+        var score = parseFloat(cells[4].textContent.replace(/,/g, '').trim()) || 0;
+        aoa2.push([inclName, pType, pName, pkg, level, score]);
+      }}
+    }});
+  }});
+  var ws2 = XLSX.utils.aoa_to_sheet(aoa2);
+  XLSX.utils.book_append_sheet(wb, ws2, 'Include Parents');
+
+  var wbout = XLSX.write(wb, {{bookType: 'xlsx', type: 'array'}});
+  var blob = new Blob([wbout], {{
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  }});
+  saveBlob(blob, 'include-cross-reference.xlsx');
+}}
 </script>
 
 <script>
@@ -3602,16 +5803,44 @@ var _pkgAll = {{
 }};
 
 function applyChartCount(n) {{
-  n = parseInt(n, 10);
+  _applyChartVisibility();
+}}
+
+// Reslice the chart to the first N packages that match the active package filter.
+// All packages are available; the dropdown caps displayed bars after filtering.
+function _applyChartVisibility() {{
   if (!_pkgChart) return;
-  _pkgChart.data.labels = _pkgAll.labels.slice(0, n);
-  _pkgChart.data.datasets[0].data = _pkgAll.p1.slice(0, n);
-  _pkgChart.data.datasets[1].data = _pkgAll.p2.slice(0, n);
-  _pkgChart.data.datasets[2].data = _pkgAll.p3.slice(0, n);
+  var sel = document.getElementById('pkgChartCount');
+  var n = sel ? parseInt(sel.value, 10) : 10;
+  if (isNaN(n)) n = 10;
+  var L=[], A=[], B=[], C=[], count=0;
+  for (var i=0; i<_pkgAll.labels.length && count<n; i++) {{
+    if (typeof _pkgMatch === 'function' && !_pkgMatch(_pkgAll.labels[i])) continue;
+    L.push(_pkgAll.labels[i]); A.push(_pkgAll.p1[i]); B.push(_pkgAll.p2[i]); C.push(_pkgAll.p3[i]);
+    count++;
+  }}
+  _pkgChart.data.labels = L;
+  _pkgChart.data.datasets[0].data = A;
+  _pkgChart.data.datasets[1].data = B;
+  _pkgChart.data.datasets[2].data = C;
   _pkgChart.update();
+  // Caption "of M shown": M = packages available to the chart (capped at CHART_MAX),
+  // narrowed to the matched subset while a filter is active.
+  var cap = document.getElementById('pkgchart-total');
+  if (cap) {{
+    var avail = _pkgAll.labels.length;
+    if (_pkgFilterOn()) {{
+      avail = 0;
+      for (var j=0; j<_pkgAll.labels.length; j++) {{
+        if (typeof _pkgMatch !== 'function' || _pkgMatch(_pkgAll.labels[j])) avail++;
+      }}
+    }}
+    cap.textContent = _int(avail);
+  }}
 }}
 
 (function() {{
+  try {{
   const N = 10;  // default number of packages shown
   const labels  = _pkgAll.labels.slice(0, N);
   const p1Data  = _pkgAll.p1.slice(0, N);
@@ -3652,6 +5881,11 @@ function applyChartCount(n) {{
       }}
     }}
   }});
+  }} catch(e) {{
+    var el = document.getElementById('pkgChart');
+    if (el) {{ el.parentNode.innerHTML = '<p style="text-align:center;padding:2rem;color:#6a6d70;">Chart could not be loaded. Make sure Chart.js CDN is accessible (requires internet) or reload the page.</p>'; }}
+    console.warn('Chart.js init failed:', e);
+  }}
 }})();
 </script>
 </body>
@@ -3674,7 +5908,25 @@ def main():
     parser.add_argument("--top", type=int, default=10,
                         help="Reserved for future use (default: 10). The HTML dashboard lists "
                              "are fully rendered and controlled by in-page dropdowns.")
+    parser.add_argument("--object-set", choices=["rise", "broad"], default="rise",
+                        help="Object-type set used for all KPI calculations. 'rise' (default) is "
+                             "the SAP Note 3761018 set aligned with the RISE with SAP Methodology "
+                             "Dashboard. 'broad' is an exploratory alternative (adds TABL, DTEL, ENHS, "
+                             "ENHX; drops BDEF, SXCI) that is NOT aligned with the RISE Dashboard.")
+    parser.add_argument("--usage", default=None,
+                        help="Optional: path to an AGSCCL_OBJECT production-usage export "
+                             "(XLSX, a ZIP containing an XLSX, or a pre-converted CSV). Enriches "
+                             "objects with execution-frequency context. Does NOT change any KPI "
+                             "score or the level distribution.")
     args = parser.parse_args()
+
+    global FOCUS_OBJECT_TYPES, LEVEL_A_CAPABLE_TYPES
+    FOCUS_OBJECT_TYPES = FOCUS_OBJECT_TYPES_BROAD if args.object_set == "broad" else FOCUS_OBJECT_TYPES_RISE
+    LEVEL_A_CAPABLE_TYPES = LEVEL_A_CAPABLE_BROAD if args.object_set == "broad" else LEVEL_A_CAPABLE_RISE
+    if args.object_set == "broad":
+        print("WARNING: --object-set broad is NOT aligned with the RISE with SAP Methodology "
+              "Dashboard. KPI scores and level distribution will differ from the official "
+              "dashboard. Use the default (rise) for RISE-aligned results.", file=sys.stderr)
 
     zip_path = Path(args.zip_path)
     if not zip_path.exists():
@@ -3682,9 +5934,14 @@ def main():
         sys.exit(1)
 
     print(f"Parsing {zip_path.name}...")
-    settings, findings, excluded = parse_zip(str(zip_path))
+    try:
+        settings, findings, excluded, incl_xref = parse_zip(str(zip_path))
+    except (ValueError, zipfile.BadZipFile, ET.ParseError, OSError) as e:
+        print(f"Error: cannot read ATC export {zip_path.name}: {e}", file=sys.stderr)
+        sys.exit(1)
     print(f"  In-scope findings : {len(findings):,}")
     print(f"  Excluded findings : {excluded:,}")
+    print(f"  Shared includes   : {len(incl_xref):,}")
 
     print("Loading Cloudification Repository data...")
     released_lookup, classic_lookup, cr_detail = load_cr_lookup()
@@ -3692,8 +5949,63 @@ def main():
     print(f"  Classic API objects: {len(classic_lookup):,}")
     cr_meta = load_cr_metadata()
 
+    # Optional: parse production usage data (enrichment only).
+    usage_lookup = {}
+    if args.usage:
+        usage_file = Path(args.usage)
+        if not usage_file.exists():
+            print(f"  Warning: usage file not found: {usage_file}", file=sys.stderr)
+        else:
+            print(f"Parsing production usage data ({usage_file.name})...")
+            try:
+                usage_lookup = parse_usage_data(str(usage_file))
+            except (ValueError, zipfile.BadZipFile, ET.ParseError, OSError) as e:
+                print(f"  Warning: cannot read production usage export: {e}", file=sys.stderr)
+            print(f"  Usage entries loaded: {len(usage_lookup):,}")
+
     print("Calculating scores...")
     agg = aggregate(findings, released_lookup, classic_lookup, cr_detail)
+    agg["object_set"] = args.object_set
+
+    # Fix-Once Leverage: additive, derived metric. The headline total/potential score
+    # and the level distribution are NOT affected — this only reports how much of the
+    # existing debt is inflated by includes shared across multiple parent objects.
+    agg["incl_xref"] = incl_xref
+    total_fix_once_savings = sum(x["savings"] for x in incl_xref.values())
+    agg["fix_once_savings"] = total_fix_once_savings
+    agg["adjusted_score"] = agg["total_score"] - total_fix_once_savings
+
+    # Enrich objects with usage data (purely additive — scores already computed above).
+    if usage_lookup:
+        matched = active = unknown_count = 0
+        for o in agg["objects"]:
+            key = (o["name"], o["type"])
+            usage = usage_lookup.get(key)
+            if usage:
+                o["exec_freq"] = usage["exec_freq"]
+                o["last_used"] = usage["last_used"]
+                o["code_origin"] = usage["code_origin"]
+                o["usage_band"] = _usage_label(usage["exec_freq"], usage["last_used"])
+                matched += 1
+                if usage["exec_freq"] > 0:
+                    active += 1
+                elif not usage["last_used"]:
+                    unknown_count += 1
+            else:
+                o["exec_freq"] = None
+                o["last_used"] = ""
+                o["code_origin"] = ""
+                o["usage_band"] = "N/A" if o["type"] in _TRACKABLE_TYPES else "N/T"
+        agg["usage_available"] = True
+        agg["usage_matched"] = matched
+        agg["usage_active"] = active
+        agg["usage_unknown"] = unknown_count
+        agg["usage_total"] = len(usage_lookup)
+        print(f"  Usage matched     : {matched:,} / {len(agg['objects']):,} objects")
+        print(f"  Actively used     : {active:,} objects")
+    else:
+        agg["usage_available"] = False
+
     print(f"  Total score       : {agg['total_score']:,}")
     print(f"  Potential score   : {agg['potential_score']:,}")
     print(f"  Objects           : {len(agg['objects']):,}")

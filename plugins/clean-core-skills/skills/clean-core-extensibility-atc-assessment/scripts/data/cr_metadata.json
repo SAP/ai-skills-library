@@ -1,18 +1,18 @@
 {
-  "bundled_on": "2026-09-08",
+  "bundled_on": "2026-12-05",
   "source_repo": "https://github.com/SAP/abap-atc-cr-cv-s4hc",
   "files": {
     "objectReleaseInfo_PCELatest.json": {
-      "commit_sha": "04861814ff8a",
-      "commit_date": "2026-02-25",
-      "commit_message": "Add files via upload - 2025 FPS1 file updates",
-      "object_count": 44541
+      "commit_sha": "a1e452e4162d",
+      "commit_date": "2026-09-28",
+      "commit_message": "Cloud ERP Private 2025 FPS02 (#191)",
+      "object_count": 45148
     },
     "objectClassifications_SAP.json": {
-      "commit_sha": "fb377c7379e0",
-      "commit_date": "2026-07-06",
-      "commit_message": "6Jul update of classic API (#165)",
-      "object_count": 8588
+      "commit_sha": "00c96ed5981c",
+      "commit_date": "2026-11-12",
+      "commit_message": "exception class update (#210)",
+      "object_count": 8978
     }
   }
 }
