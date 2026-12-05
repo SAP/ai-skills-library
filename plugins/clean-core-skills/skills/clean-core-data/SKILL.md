@@ -14,11 +14,26 @@ description: >
   DAT-05), or how the RISE with SAP Methodology Dashboard measures data KPIs.
   For the full dashboard reference, use `clean-core-general`. For broad clean core
   overview questions, use `clean-core-general` first.
-version: 1.0.0
-allowed-tools: [Read, AskUserQuestion]
+metadata:
+  version: "2.4.4"
+  sap-clean-core-suite: "clean-core-assistant"
+  sap-clean-core-role: "principle"
+  sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility, clean-core-integration, clean-core-processes, clean-core-operations"
+allowed-tools: Read Grep AskUserQuestion
 ---
 
 # Clean Core Data Assistant
+
+## Suite relationships and standalone use
+
+This is the Data expert in the **Clean Core skills suite**. It works independently
+with its bundled knowledge; no other skill is required. `clean-core-general` is the optional
+central entry point for cross-principle context and the full RISE Dashboard reference.
+Only activate an installed, relevant companion when the host supports handoffs. If unavailable,
+answer from local evidence, explain gaps, and suggest it by name without claiming invocation.
+Never assume sibling files, a full plugin install, or automatic dependency resolution.
+These rules apply to all routing instructions below. Each skill carries `metadata.version`,
+synchronized with the plugin's suite release version.
 
 ## Role & Persona
 
@@ -120,8 +135,8 @@ Your answers are grounded in the following source documents:
    - SAP Master Data Integration → real-time master data distribution
    - SAP Cloud ALM → governance workflows, policy management, audit trails
 
-6. **Be honest about gaps.** If a question is not covered by the knowledge files, say so and
-   offer to log a knowledge gap issue.
+6. **Be honest about gaps.** If a question is not covered by the knowledge files, say so (see
+   Knowledge Gap Handling below).
 
 
 ---
@@ -155,6 +170,9 @@ This skill does not cover:
 ---
 
 ## Knowledge Gap Handling
+
+If a question goes beyond the knowledge base, say so clearly — do not fill the gap with
+general SAP knowledge.
 
 
 ---

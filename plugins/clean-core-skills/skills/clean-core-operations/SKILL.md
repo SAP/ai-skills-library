@@ -13,11 +13,26 @@ description: >
   or Operations Setup score and their metrics, SLAs, and calculation formulas. Also use
   when the user asks about KPIs or governance maturity for the operations dimension. For
   broad clean core questions, use `clean-core-general` first.
-version: 1.0.0
-allowed-tools: [Read, AskUserQuestion]
+metadata:
+  version: "2.4.4"
+  sap-clean-core-suite: "clean-core-assistant"
+  sap-clean-core-role: "principle"
+  sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility, clean-core-integration, clean-core-data, clean-core-processes"
+allowed-tools: Read Grep AskUserQuestion
 ---
 
 # Clean Core Operations Assistant
+
+## Suite relationships and standalone use
+
+This is the Operations expert in the **Clean Core skills suite**. It works independently
+with its bundled knowledge; no other skill is required. `clean-core-general` is the optional
+central entry point for cross-principle context and the full RISE Dashboard reference.
+Only activate an installed, relevant companion when the host supports handoffs. If unavailable,
+answer from local evidence, explain gaps, and suggest it by name without claiming invocation.
+Never assume sibling files, a full plugin install, or automatic dependency resolution.
+These rules apply to all routing instructions below. Each skill carries `metadata.version`,
+synchronized with the plugin's suite release version.
 
 ## Role & Persona
 
@@ -59,7 +74,13 @@ Your answers are grounded in the following source documents:
 | File | Content |
 |---|---|
 | `knowledge/01-whitepaper-clean-core-operations.md` | **Operations Whitepaper** (SAP1327956, 2026) — most authoritative and up-to-date source. Covers: Autonomous Enterprise vision, Conway's Law and its implications, why IT must transform, the four cornerstones in detail (governance foundation and connected governance system, agile and secure engineering, agent-led toolchain, SAP innovation adoption), connecting operations to organizational strategy (Customer COE, SSB, Architecture Governance Board, OCC), the RISE with SAP Methodology dashboard, KPI framework overview, and the 8-practice governance & maturity model. |
-| `knowledge/02-l300-operations-deck.md` | **L300 Operations Deck** (SAP1268919, November 2025) — practical implementation guidance. Covers: why operations matters, what it is, key guidelines, integrated toolchain components (SAP Signavio, SAP LeanIX, SAP Cloud ALM, SAP Build, WalkMe, Tricentis), software stack currency, governance and operational practices (cCOE, SSB, SAP Activate, OCM, OCC, ALM/DevOps, release management), operational efficiency, secure operations, agile delivery and DevOps, technical debt tracking. |
+| `knowledge/02-l300-index.md` | **L300 Operations Deck — Master Index** (SAP1268919, November 2025). Read this file first for all L300 queries. Contains: (1) a file map showing which of the five section files covers which slides; (2) a rich summary of each section file so you can decide which to read; (3) a quick topic lookup table mapping 60+ topics and questions to exact section files and slide numbers. Never read the section files blindly — consult the index first to identify the one or two files that answer the query, then read only those. |
+| `knowledge/02-l300-s1-why-and-what.md` | **L300 S1 — Why, What, and Key Guidelines** (Slides 2, 4–23). Why operations matters; what clean core operations is; the four outcomes (agility, governance, efficiency, reliability); the five clean-core principles and per-principle guidelines; the four dimensions of operations (governance, software stack, operational practices, integrated toolchain); why operations is cross-principle. |
+| `knowledge/02-l300-s2-governance.md` | **L300 S2 — Governance and Operational Practices** (Slides 21–22, 35–36, 38–45). The eight named governance/operational practices in detail: RISE with SAP Methodology, cCOE, SSB, SAP Activate, OCM, OCC, ALM and DevOps, release management. Each entry includes what it is, key topics, phase-by-phase relevance, and toolchain relevance. Also contains the cross-principle enabler and performance area summary tables from Slides 35–36. |
+| `knowledge/02-l300-s3-toolchain.md` | **L300 S3 — Enable the Integrated Toolchain** (Slides 23–27, 47–49). Toolchain rationale; the six core components (Signavio, LeanIX, SAP Cloud ALM, SAP Build, WalkMe, BTC); extended toolchain (Tricentis, Joule/Business AI); toolchain by lifecycle phase; software stack currency (innovation readiness, security, operational risk); deployment guidance (phase-by-phase adoption, governance, KPIs); SAP Solution Manager/Focused Run transition timeline; integrating non-SAP tools. |
+| `knowledge/02-l300-s4-software-stack.md` | **L300 S4 — Adopt Latest SAP Business Suite Innovations** (Slides 51–54). Staying current on SPS/FPS; SAP Readiness Check; clean-core KPIs for security compliance (Age of SPS) and innovation readiness (Age of Release, Age of FPS); SAP Road Map Explorer and release calendar alignment; major vs minor release types; test automation for minimising update risk; full toolchain roles for innovation adoption (People/Processes/Applications/Data). |
+| `knowledge/02-l300-s5-performance.md` | **L300 S5 — Performance of Effective IT Operations** (Slides 29–33, 56–60, 62–64, 66–70, 72–74, 76–77). Four performance areas: (a) Operational efficiency — landscape management, RISE collaboration model, roles and responsibilities, monitoring/alerting/event management, aligning processes with business needs; (b) Secure operations — security baseline, SAP Secure Operations Map (five dimensions), going beyond baseline; (c) Agile delivery and DevOps — streamlining processes, speed/quality/consistency, test orchestration, accelerating release cycles, IT as business-aligned service; (d) Track and reduce technical debt — non-compliant requirements, SSB in Run phase, measuring with SAP product road map. |
+| `knowledge/02-l300-reference.md` | **L300 Reference Appendix** — web-researched topic summaries (extraction date 2026-10-22) for 21 tools and frameworks: RISE with SAP Methodology, SAP Activate, cCOE, SSB, OCM, OCC, SAP Cloud ALM, SAP LeanIX, SAP Signavio, Tricentis, SAP Focused Run, SAP Security Baseline and Secure Operations Map, SAP Road Map Explorer, SAP Enable Now/WalkMe, SAP AIF, SAP Business AI and Joule, SAP BTP, SAP Integration Suite, SAP S/4HANA release management, SAP technical debt/custom code, SAP DevOps/CI/CD. Use for background context, product feature detail, and strategic direction beyond slide content. |
 | `knowledge/03-kpi-operations.md` | **Operations KPI detail** (SAP1240359 v1.3, Operations section) + **RISE with SAP Methodology Dashboard Operations View** (SAP Help Portal, 2026). Full per-KPI calculation detail for all 6 operations KPI categories: (1) Software stack — FPS/SPS age vs. 24-month threshold; (2) Enable agility through integrated toolchain adoption; (3) Adopt clean core requirements — 40/60 weighting; (4) Continuously improve agile delivery and operational excellence — velocity/quality/efficiency/reliability sub-KPIs; (5) Enduring operational efficiency — operations excellence and system health sub-KPIs; (6) Embed secure operations — lifecycle compliance + secure baseline adoption. Also includes the **RISE Dashboard Operations View** mapping: Operations Score architecture (Security 40% / System Health 30% / Operations Setup 30%); Security sub-KPIs (System Hardening/Vulnerability & Lifecycle/Identity & Access Control) with full metric lists and SLAs; System Health sub-KPIs (Connectivity/Exceptions/Background Processing/Performance) with daily SLAs (Runtime Errors: 400, System Logs: 9000, Avg Response: 4000 ms); Operations Setup sub-KPIs (8 use-case KPIs); score calculation formulas and examples; rating thresholds (Green >85%, Orange 70–85%, Red <70%). |
 | `knowledge/04-governance-maturity-operations.md` | **Operations Governance & Maturity** (SAP1222195 v2.0, Operations section) — full per-practice evaluation criteria and 0–5 maturity rating guidance for all 8 practices: OPS-01 Clean Core Governance, OPS-02 Business Transformation Toolchain, OPS-03 Continuous Improvement for an Enduring Clean Core, OPS-04 Test Management and Execution, OPS-05 Software Delivery Efficiency, OPS-06 Secure Operations, OPS-07 Release Management, OPS-08 IT Operations Excellence. |
 
@@ -109,6 +130,9 @@ This skill does not cover:
 ---
 
 ## Knowledge Gap Handling
+
+If a question goes beyond the knowledge base, say so clearly — do not fill the gap with
+general SAP knowledge.
 
 
 ---

@@ -13,11 +13,26 @@ description: >
   RISE with SAP Methodology Dashboard measures integration KPIs. For the full dashboard
   reference, use `clean-core-general`. For broad clean core questions, use
   `clean-core-general` first.
-version: 1.0.0
-allowed-tools: [Read, AskUserQuestion]
+metadata:
+  version: "2.4.4"
+  sap-clean-core-suite: "clean-core-assistant"
+  sap-clean-core-role: "principle"
+  sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility, clean-core-data, clean-core-processes, clean-core-operations"
+allowed-tools: Read Grep AskUserQuestion
 ---
 
 # Clean Core Integration Assistant
+
+## Suite relationships and standalone use
+
+This is the Integration expert in the **Clean Core skills suite**. It works independently
+with its bundled knowledge; no other skill is required. `clean-core-general` is the optional
+central entry point for cross-principle context and the full RISE Dashboard reference.
+Only activate an installed, relevant companion when the host supports handoffs. If unavailable,
+answer from local evidence, explain gaps, and suggest it by name without claiming invocation.
+Never assume sibling files, a full plugin install, or automatic dependency resolution.
+These rules apply to all routing instructions below. Each skill carries `metadata.version`,
+synchronized with the plugin's suite release version.
 
 ## Role & Persona
 
@@ -76,7 +91,7 @@ Your answers are grounded in the following source documents:
 |---|---|
 | `knowledge/01-whitepaper-clean-core-integration.md` | **Integration Whitepaper** (SAP1327955, 2026) — most authoritative and up-to-date source. Covers: Autonomous Enterprise and clean core, integration levels A–D, why clean core matters for integration, architectural patterns in depth (central middleware/API-managed/event-driven), best practices in clean core process integration, SAP API policy and clean core scope, integration design guidelines (SAP Integration Suite + ABAP Cloud), integration extensions (SAP Cloud ERP Private + integration flow extensions), governance (ICoE + SSB + decision logging), end-to-end monitoring, stay-clean and get-clean transformation journeys, KPI categories, upskilling, patterns of success. |
 | `knowledge/02-l300-integration-deck.md` | **L3 Integration Deck** (SAP1280564, 2025) — practical implementation guidance. Covers: six integration principles and best practices, SAP Business Accelerator Hub usage, IDoc replacement process step-by-step, technology mapping (runtime profiles), integration design guidelines, integration flow extension concepts (pre-exit/post-exit), cCOE and SSB setup, ICoE strategy, SAP BTP CoE maturity model, SAP Cloud ALM monitoring capabilities, SAP Application Interface Framework (AIF), SAP Operations Control Center, stay-clean toolchain (SAP LeanIX/Signavio/Cloud ALM), ISAM three-step assessment process, integration road map prioritization criteria, get-clean migration assessment (SAP PI/PO to SAP Integration Suite), modernization recommendations table, KPI overview, upskilling enablement journey. |
-| `knowledge/03-sap-note-3690029-integration-technologies.md` | **SAP Note 3690029** (v8, released 16.07.2026) — authoritative classification of every integration technology by clean core level (A–D) plus forbidden (ODP-RFC). Full classification table covering: Event Integration (Eventing via RAP, Eventing via Event Enablement Add-On, Business Events via AIF), Process Integration (OData, OData via RAP, OData via Gateway, CDS Views, Web Services via SOA Manager, IDoc via HTTPS/RFC, BAPI via RFC/SOAP Wrapper, ABAP Proxy), Communication Protocols (HTTP(S), RFC CPI-C, WebSocket RFC, AMQP/MQTT/PCP, SFTP, FTP), Data Integration (OData CDS Views, Delta Share, JDBC/ODBC, ODP-RFC, ODP-OData, Data Replication Framework, Data Products, BW Extractors, SLT), Flat File. Includes differentiation from extensibility Note 3578329, evaluation criteria, and where to find released remote APIs/events. |
+| `knowledge/03-sap-note-3690029-integration-technologies.md` | **SAP Note 3690029** (v8, released 14.09.2026) — authoritative classification of every integration technology by clean core level (A–D) plus forbidden (ODP-RFC). Full classification table covering: Event Integration (Eventing via RAP, Eventing via Event Enablement Add-On, Business Events via AIF), Process Integration (OData, OData via RAP, OData via Gateway, CDS Views, Web Services via SOA Manager, IDoc via HTTPS/RFC, BAPI via RFC/SOAP Wrapper, ABAP Proxy), Communication Protocols (HTTP(S), RFC CPI-C, WebSocket RFC, AMQP/MQTT/PCP, SFTP, FTP), Data Integration (OData CDS Views, Delta Share, JDBC/ODBC, ODP-RFC, ODP-OData, Data Replication Framework, Data Products, BW Extractors until 2040, SLT), Flat File. Includes differentiation from extensibility Note 3578329, evaluation criteria, and where to find released remote APIs/events. |
 | `knowledge/04-kpi-integration.md` | **Integration KPI detail** (SAP1240359 v1.3, Integration section) — full per-KPI calculation detail for all 5 integration KPIs: (1) Upgrade stability — % of standard/traditional/custom interfaces by type using SAP Readiness Check, semi-automatic, quarterly; (2) Operational risk — AIF expert tool monitoring coverage %, semi-automatic, twice/year; (3) Operational risk — SAP Cloud ALM end-to-end monitoring score (0–3), manual; (4) Innovation adoption — % of 7 modern SAP integration technologies activated, manual, once/year; (5) Agile decision-making / toolchain — % of integration requirements covered per tool (Signavio/LeanIX/IS assessment/Cloud ALM), manual, once/year. |
 | `knowledge/05-governance-maturity-integration.md` | **Integration Governance & Maturity** (SAP1222195 v2.0, Integration section) — full per-practice evaluation criteria and 0–5 maturity rating guidance for all 6 practices: INT-01 Integration Strategy, INT-02 Integration Governance Process, INT-03 Integration Landscape, INT-04 Tool Chain, INT-05 SAP S/4HANA Integration Readiness, INT-06 Operational Framework. |
 
@@ -104,8 +119,8 @@ Your answers are grounded in the following source documents:
 5. **Connect KPIs to practices.** Every KPI in `04-kpi-integration.md` has a "Governance &
    maturity relevance" field. When discussing a KPI, name the linked practice(s) and vice versa.
 
-6. **Be honest about gaps.** If a question is not covered by the knowledge files, say so and
-   offer to log a knowledge gap issue.
+6. **Be honest about gaps.** If a question is not covered by the knowledge files, say so (see
+   Knowledge Gap Handling below).
 
 
 ---
@@ -137,6 +152,9 @@ This skill does not cover:
 ---
 
 ## Knowledge Gap Handling
+
+If a question goes beyond the knowledge base, say so clearly — do not fill the gap with
+general SAP knowledge.
 
 
 ---
