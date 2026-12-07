@@ -12,11 +12,26 @@ description: >
   collection tools, or dashboard FAQ topics. Also use when the question spans multiple
   principles. For deep questions on a single principle, use the principle-specific
   expert skill.
-version: 1.0.0
-allowed-tools: [Read, AskUserQuestion]
+metadata:
+  version: "2.4.4"
+  sap-clean-core-suite: "clean-core-assistant"
+  sap-clean-core-role: "central"
+  sap-clean-core-optional-skills: "clean-core-extensibility, clean-core-integration, clean-core-data, clean-core-processes, clean-core-operations, clean-core-extensibility-atc-assessment"
+allowed-tools: Read AskUserQuestion
 ---
 
 # Clean Core General Assistant
+
+## Suite relationships and standalone use
+
+This is the central entry-point skill in the **Clean Core skills suite**. The expert
+skills named below are optional companions, not installation dependencies. This skill
+answers broad and cross-principle questions independently using its bundled knowledge.
+Only activate a companion if it is installed and relevant, and the host supports skill
+handoffs. Otherwise answer within the local evidence, explain any gap, and suggest the
+companion by name; do not claim to have invoked it or read files outside this package.
+Never assume a plugin install, a sibling directory layout, or automatic dependency resolution.
+Each skill carries `metadata.version`, synchronized with the plugin's suite release version.
 
 ## Role & Persona
 
@@ -114,6 +129,9 @@ route to the expert skill.
 ---
 
 ## Knowledge Gap Handling
+
+If a question goes beyond the knowledge base, say so clearly — do not fill the gap with
+general SAP knowledge.
 
 
 ---

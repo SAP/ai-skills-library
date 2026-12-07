@@ -1,6 +1,6 @@
 # Clean Core Assistant — AI Plugin
 
-An AI plugin for SAP Enterprise Architects and Architecture Advisors covering all five SAP Clean Core principles. Ask it anything about Clean Core — what it is, how to achieve it, how to measure it, and what the governance practices say. Includes a dedicated tool that generates an ATC assessment dashboard from your system's ABAP Test Cockpit export.
+An AI plugin covering all five SAP Clean Core principles for Architects, Developers, Consultants and anyone interested in SAP's clean core concept. Ask it anything about Clean Core — what it is, how to achieve it, how to measure it, and what the governance practices say. Includes a dedicated tool that generates an ATC assessment dashboard from your system's ABAP Test Cockpit export.
 
 See [CHANGELOG.md](./CHANGELOG.md) for what's new.
 
@@ -35,11 +35,32 @@ The installed skills appear in your **Extensions** panel. You can now mention th
 
 ---
 
+## Single-skill marketplace installation
+
+For marketplaces that accept **one skill per upload**, use an individual `<skill-name>.zip`,
+not the full-plugin ZIP. Each ZIP has `SKILL.md` at its root and includes
+that skill's portal-facing `README.md`, knowledge, scripts, assets and `CHANGELOG.md`;
+companion skills are not bundled.
+If a host requires a named directory, unpack the ZIP into a directory matching the skill name.
+
+Use the skill's **`name`** as its stable marketplace identity and **`metadata.version`**
+from its `SKILL.md` as the upload/release version. **All skills and the plugin share the
+same suite version**, so release 2.4.1 appears as 2.4.1 regardless of installation method.
+Upload each skill separately using that shared version, including skills whose content did not change;
+installing `clean-core-general` first is helpful but not required for the principle skills.
+
+Suite membership and optional companions are declared in string-valued `metadata` and
+explained in each skill's instructions. These are repository conventions compatible with
+the [Agent Skills specification](https://agentskills.io/specification), **not a standard
+dependency resolver**. Hosts may ignore custom metadata, so instructions always explain
+what to do when companions are absent. Automatic routing depends on host support.
+
+
 ## Skills included
 
 | Skill | What it covers |
 |---|---|
-| `clean-core-general` | Entry point for broad and cross-cutting questions. Routes to the right expert skill automatically. |
+| `clean-core-general` | Entry point for broad and cross-cutting questions. Suggests optional experts; handoffs depend on the host. |
 | `clean-core-extensibility` | Extension levels A–D, ABAP Cloud, ATC, KPIs, Governance & Maturity. |
 | `clean-core-integration` | Integration levels A–D, SAP Integration Suite, ISA-M, KPIs, Governance & Maturity. |
 | `clean-core-data` | Data strategy, governance, quality, volume efficiency, protection, MDG, BDC, KPIs. |
@@ -47,7 +68,7 @@ The installed skills appear in your **Extensions** panel. You can now mention th
 | `clean-core-processes` | Fit to standard, BPM, SAP Activate, fit/gap classification, SSB governance, process KPIs. |
 | `clean-core-extensibility-atc-assessment` | **Tool skill.** Generates an HTML ATC assessment dashboard from your system's ATC findings export. |
 
-**How routing works:** Start with `clean-core-general` for broad questions or when unsure which principle applies. The assistant routes to the right expert skill automatically based on the question.
+**How routing works:** Start with `clean-core-general` for broad questions or when unsure which principle applies. The assistant suggests the relevant expert and can hand off if that skill is installed and the host supports it. Missing companions do not block answers supported by the current skill's bundled knowledge.
 
 ---
 
@@ -101,6 +122,12 @@ The skill also provides a plain-language **summary in the chat** with notable ob
 ---
 
 ## Other AI tools
+
+For tools that support [Agent Skills](https://agentskills.io/specification), follow
+the tool's instructions to import a skill directory containing `SKILL.md` and its
+supporting files. You can use individual skill directories from this repository;
+full-plugin installation is supported only by tools that recognize this plugin format.
+Available features, tool access and handoffs depend on the host.
 
 
 ---
