@@ -1,9 +1,9 @@
 {
-  "skill_name": "aicore-sdk-java",
-  "description": "Trigger evals for aicore-sdk-java. should_trigger=true means Claude should select this skill; false means a neighboring skill (named in `belongs_to`) should fire instead. Near-miss negatives share SAP AI Core vocabulary but belong elsewhere.",
+  "skill_name": "ai-core-sdk-java",
+  "description": "Trigger evals for ai-core-sdk-java. should_trigger=true means Claude should select this skill; false means a neighboring skill (named in `belongs_to`) should fire instead. Near-miss negatives share SAP AI Core vocabulary but belong elsewhere.",
   "queries": [
     {
-      "query": "Give me Java code to chat with a GenAI Hub model",
+      "query": "Give me Java code to chat with a GenAI Hub model using OrchestrationClient",
       "should_trigger": true
     },
     {
@@ -11,31 +11,27 @@
       "should_trigger": true
     },
     {
-      "query": "Java snippet for streaming tokens from SAP orchestration",
+      "query": "Java snippet for streaming tokens from SAP orchestration with ResponseBodyEmitter",
       "should_trigger": true
     },
     {
-      "query": "I need a Java starter that calls an SAP AI Core LLM",
+      "query": "I need a Maven pom.xml and Java starter that calls an SAP AI Core LLM",
       "should_trigger": true
     },
     {
-      "query": "How do I do a multi-turn conversation with the SAP AI SDK for Java?",
+      "query": "How do I do a multi-turn conversation with OrchestrationClient in Java?",
       "should_trigger": true
     },
     {
-      "query": "Show me how to get text embeddings from GenAI Hub in Java",
+      "query": "Show me how to get text embeddings from GenAI Hub using OrchestrationEmbeddingRequest in Java",
       "should_trigger": true
     },
     {
-      "query": "How do I use OrchestrationClient with gpt-4o-mini in Java?",
+      "query": "How do I use OrchestrationClient with GPT_41_MINI in Java?",
       "should_trigger": true
     },
     {
-      "query": "Give me a Maven project that calls an SAP AI Core LLM",
-      "should_trigger": true
-    },
-    {
-      "query": "I have a deployment and a gpt-4o model — give me the Java code to call it",
+      "query": "I have a deployment id and a gpt-4o model — give me the Java code to call it with com.sap.ai.sdk",
       "should_trigger": true
     },
     {
@@ -43,7 +39,15 @@
       "should_trigger": true
     },
     {
-      "query": "Show me structured JSON output with ResponseJsonSchema in Java",
+      "query": "Java code for RAG on SAP AI Core: Grounding.createGroundingPrompt with a vector store",
+      "should_trigger": true
+    },
+    {
+      "query": "How do I load a versioned prompt template from the SAP Prompt Registry using PromptTemplate.reference() in Java?",
+      "should_trigger": true
+    },
+    {
+      "query": "How do I anonymize PII with DpiMasking before sending to an LLM in Java?",
       "should_trigger": true
     },
     {
@@ -51,39 +55,83 @@
       "should_trigger": true
     },
     {
-      "query": "Java code for RAG on SAP AI Core: grounding with a vector store",
+      "query": "Give me a Kotlin example for calling GenAI Hub models via com.sap.ai.sdk",
       "should_trigger": true
     },
     {
-      "query": "How do I load a versioned prompt template from the SAP Prompt Registry in Java?",
+      "query": "My pom.xml uses orchestration 1.20.0 — give me Java code using OrchestrationPrompt to call the LLM",
       "should_trigger": true
     },
     {
-      "query": "How do I anonymize PII before sending to an LLM using the Java SDK?",
+      "query": "I'm using OrchestrationPrompt in my code, how do I migrate it to PromptTemplate in v2?",
       "should_trigger": true
     },
     {
-      "query": "How do I use extended thinking / reasoning with Claude via the SAP AI SDK for Java?",
+      "query": "client.chatCompletion(prompt, config) is giving me an error after upgrading com.sap.ai.sdk",
       "should_trigger": true
     },
     {
-      "query": "Give me a Kotlin example for calling GenAI Hub models via SAP AI SDK",
+      "query": "How do I use PromptTemplate with variable substitution in the SAP AI SDK for Java?",
       "should_trigger": true
     },
     {
-      "query": "How do I use prompt templates with variable substitution in the SAP AI SDK for Java?",
+      "query": "Show me structured JSON output with OrchestrationModuleConfig in Java",
+      "should_trigger": true
+    },
+    {
+      "query": "How do I use OrchestrationChatModel with Spring AI in Java?",
       "should_trigger": true
     },
 
     {
+      "query": "Write the SAP orchestration chat code in Python",
+      "should_trigger": false,
+      "belongs_to": "ai-core-sdk-python"
+    },
+    {
+      "query": "Give me a Python snippet for GenAI Hub embeddings",
+      "should_trigger": false,
+      "belongs_to": "ai-core-sdk-python"
+    },
+    {
       "query": "Give me TypeScript code to chat with a GenAI Hub model",
       "should_trigger": false,
-      "belongs_to": "aicore-sdk-js"
+      "belongs_to": "ai-core-sdk-js"
     },
     {
       "query": "How do I use @sap-ai-sdk/orchestration in my Node app?",
       "should_trigger": false,
-      "belongs_to": "aicore-sdk-js"
+      "belongs_to": "ai-core-sdk-js"
+    },
+    {
+      "query": "Create a gpt-4o-mini deployment and wait for it to be running",
+      "should_trigger": false,
+      "belongs_to": "aicore-lifecycle-management"
+    },
+    {
+      "query": "List and delete my AI Core deployments",
+      "should_trigger": false,
+      "belongs_to": "aicore-lifecycle-management"
+    },
+    {
+      "query": "What foundation models are available in my AI Core instance?",
+      "should_trigger": false,
+      "belongs_to": "genai-hub-foundation-models"
+    },
+    {
+      "query": "Which model name should I use for Claude on GenAI Hub?",
+      "should_trigger": false,
+      "belongs_to": "genai-hub-foundation-models"
+    },
+    {
+      "query": "I keep getting 401 Unauthorized calling AI Core — how do I fix my credentials?",
+      "should_trigger": false,
+      "belongs_to": "aicore-admin-resources"
+    },
+    {
+      "query": "Explain the orchestration service concepts and its grounding module (no code)",
+      "should_trigger": false,
+      "belongs_to": "genai-hub-orchestration"
     }
   ]
 }

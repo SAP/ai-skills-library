@@ -3,7 +3,7 @@
  *   <dependency>
  *     <groupId>com.sap.ai.sdk</groupId>
  *     <artifactId>orchestration</artifactId>
- *     <version>1.22.0</version>
+ *     <version>2.0.0</version>
  *   </dependency>
  *
  * Credentials: set AICORE_SERVICE_KEY env var to your AI Core service key JSON,
@@ -13,10 +13,10 @@
 
 import com.sap.ai.sdk.orchestration.DpiMasking;
 import com.sap.ai.sdk.orchestration.Message;
-import com.sap.ai.sdk.orchestration.OrchestrationAiModel;
+import static com.sap.ai.sdk.orchestration.OrchestrationAiModel.GPT_41_MINI;
 import com.sap.ai.sdk.orchestration.OrchestrationClient;
 import com.sap.ai.sdk.orchestration.OrchestrationModuleConfig;
-import com.sap.ai.sdk.orchestration.OrchestrationPrompt;
+import com.sap.ai.sdk.orchestration.PromptTemplate;
 import com.sap.ai.sdk.orchestration.model.DPIEntities;
 
 public class MaskingOrchestration {
@@ -25,8 +25,7 @@ public class MaskingOrchestration {
         // Credentials are auto-loaded from AICORE_SERVICE_KEY or VCAP_SERVICES
         var client = new OrchestrationClient();
 
-        var config = new OrchestrationModuleConfig()
-                .withLlmConfig(OrchestrationAiModel.GPT_4O_MINI);
+        var config = new OrchestrationModuleConfig(GPT_41_MINI);
 
         // --- Example 1: DPI anonymization by entity type ---
         // DPIEntities.PERSON replaces detected person names with anonymized tokens
@@ -40,8 +39,8 @@ public class MaskingOrchestration {
         var entityMaskingConfig = DpiMasking.anonymization().withEntities(DPIEntities.PERSON, DPIEntities.EMAIL);
         var configWithEntityMasking = config.withMaskingConfig(entityMaskingConfig);
 
-        var entityPrompt = new OrchestrationPrompt(systemMessage, userMessage);
-        var entityResponse = client.chatCompletion(entityPrompt, configWithEntityMasking);
+        var entityPrompt = PromptTemplate.create(systemMessage, userMessage);
+        var entityResponse = client.chatCompletion().config(configWithEntityMasking).promptTemplate(entityPrompt).execute();
         System.out.println("Entity masking — response: " + entityResponse.getContent());
 
         // --- Example 2: DPI anonymization by custom regex ---
@@ -52,9 +51,33 @@ public class MaskingOrchestration {
         var regexMaskingConfig = DpiMasking.anonymization().withRegex(regex, replacement);
         var configWithRegexMasking = config.withMaskingConfig(regexMaskingConfig);
 
-        var regexPrompt = new OrchestrationPrompt(
+        var regexPrompt = PromptTemplate.create(
                 "Summarize the treatment notes for patient_id_482910 and patient_id_319045.");
-        var regexResponse = client.chatCompletion(regexPrompt, configWithRegexMasking);
+        var regexResponse = client.chatCompletion().config(configWithRegexMasking).promptTemplate(regexPrompt).execute();
         System.out.println("Regex masking — response: " + regexResponse.getContent());
+
+        // --- Example 3: DPI pseudonymization ---
+        // Pseudonymization replaces PII with consistent tokens (e.g. "PERSON_1") so the LLM
+        // can refer to entities without exposing real identity. Unlike anonymization, the
+        // mapping is retained so the SDK can restore the originals in the response.
+        var sysMsg = Message.system(
+                """
+                Please write an initial response to the below user feedback, stating that we are working on the feedback and will get back to them soon.
+                Please make sure to address the user in person and end with "Best regards, the AI SDK team".
+                """);
+        var userMsg = Message.user(
+                """
+                Username: Mallory
+                userEmail: mallory@sap.com
+
+                I think the SDK is good, but could use some further enhancements.
+                """);
+
+        var pseudoMaskingConfig = DpiMasking.pseudonymization().withEntities(DPIEntities.PERSON, DPIEntities.EMAIL);
+        var configWithPseudo = config.withMaskingConfig(pseudoMaskingConfig);
+
+        var pseudoPrompt = PromptTemplate.create(sysMsg, userMsg);
+        var pseudoResponse = client.chatCompletion().config(configWithPseudo).promptTemplate(pseudoPrompt).execute();
+        System.out.println("Pseudonymization — response: " + pseudoResponse.getContent());
     }
 }
