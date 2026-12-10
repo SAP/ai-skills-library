@@ -3,8 +3,7 @@
   "description": "An AI plugin covering all five SAP Clean Core principles for Architects, Developers, Consultants and anyone interested in SAP's clean core concept. Ask it anything about Clean Core — what it is, how to achieve it, how to measure it, and what the governance practices say. Includes a dedicated tool that generates an ATC assessment dashboard from your system's ABAP Test Cockpit export.",
   "version": "2.4.4",
   "author": {
-    "name": "Lukas Bretschneider",
-    "email": "lukas.bretschneider@sap.com"
+    "name": "SAP"
   },
   "homepage": "https://skills.cloud.sap",
   "repository": "https://github.com/SAP/ai-skills-library",

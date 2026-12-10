@@ -732,7 +732,7 @@ decisions for themselves to support
 their work
 ## The Anatomy of an Explanation
 
-When an explanation is both explainable and interpretable, it becomes understandable. Making explanations understandable is a key goal of XAI. The diagram below comes from a presentation to the SAP engineering ecosystem. You can read the [slide deck on FigJam](https://www.figma.com/slides/7TgFZnaFhjKuVUWMpDB7OT/JXAI-Ecosystem-Share-out?node-id=4039-513\&t=0gTR58kMGjat6yeb-1).
+When an explanation is both explainable and interpretable, it becomes understandable. Making explanations understandable is a key goal of XAI. The diagram below comes from a presentation to the SAP engineering ecosystem.
 
 Venn diagram showing the anatomy of an explanation
 

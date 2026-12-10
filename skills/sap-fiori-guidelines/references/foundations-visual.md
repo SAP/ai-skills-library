@@ -114,7 +114,7 @@ faster recognition.
 **Friendly**: Soft curves and approachable proportions.
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------x-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------x-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-Use the [Icon Creation Kit](https://www.figma.com/design/QHrbGNCBzNItkhkGLzzng6/Icon-Creation-Kit?node-id=0-1\&t=MrlzfoTBgtijUCtx-1), in combination with the Icon Creation Guidance, to ensure consistency and compliance when creating new icons.
+Use the Icon Creation Kit, in combination with the Icon Creation Guidance, to ensure consistency and compliance when creating new icons.
 
 ## Format
 
@@ -280,7 +280,7 @@ to use a highlight layer, if needed.
 
 ## Product Icon Creation
 
-To streamline icon creation for new products in SAP Business Suite, refer to the [Figma file](https://www.figma.com/design/03GEXkHM25FT4OwCkwhbCX/Product-Launch-Icons) featuring a usage guide and a product launch icon template with the color variables. To request a new product launch icon or to request access to an existing one, there will be a central request process.
+To streamline icon creation for new products in SAP Business Suite, refer to the Product Launch Icons Figma file featuring a usage guide and a product launch icon template with the color variables. To request a new product launch icon or to request access to an existing one, there will be a central request process.
 
 ---
 
