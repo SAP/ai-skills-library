@@ -146,7 +146,7 @@ The sections below look at each of these explanation levels in more detail.
 
 Use the explanation indicator to mark elements or combinations of elements created or manipulated with the help of AI. It gives users context about the nature and quality of the service. When users click the indicator, show a more detailed explanation (Level 2).
 
-An explanation indicator is a form of AI notice. For more information, see [AI Notice User Research](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=604\&e=KhBG4c) in the User Research Library.
+An explanation indicator is a form of AI notice. For more information, see AI Notice User Research in the User Research Library.
 
 The following sections describe the explanation indicator variants and when to use them.
 
@@ -190,7 +190,7 @@ accessible explanation indicators.
 
 To help you understand XAI concepts in practice, this section shows illustrative scenarios and example explanation indicators. These are conceptual examples, not technical specifications. They show how explanations can be represented in a design.
 
-For visual design specifications – colors, spacing, typography, or component usage – see the official [Visual Core](https://wiki.one.int.sap/wiki/display/visualcore/Horizon) guidelines. This ensures consistency with the SAP Design System and avoids duplicating technical guidance.
+For visual design specifications – colors, spacing, typography, or component usage – see the official Visual Core guidelines. This ensures consistency with the SAP Design System and avoids duplicating technical guidance.
 
 *Note: This version of the guidelines does not include equivalent design patterns for global explanations. Future iterations will add them.*
 
@@ -412,7 +412,7 @@ Completed task – information in Joule
 
 This section summarizes the most important XAI principles and guidelines.
 
-Before you start with your design, conduct research to figure out the answers to the questions below. If user research is not an option, use [a heuristic evaluation method](https://sap.sharepoint.com/sites/206103/SitePages/Understand%20research/Heuristic%20Evaluation.aspx) as outlined in the [SAP User Research Portal SharePoint](https://sap.sharepoint.com/sites/206103) to test your design. This should be the minimum investment.
+Before you start with your design, conduct research to figure out the answers to the questions below. If user research is not an option, use a heuristic evaluation method to test your design. This should be the minimum investment.
 
 **Keep explanations human-centered**
 
@@ -456,7 +456,7 @@ Before you start with your design, conduct research to figure out the answers to
 
 **Always respect privacy and ethics**
 
-- Follow the [SAP AI Ethics Policy](https://sap.sharepoint.com/teams/SAPOneAssets/Library/company_policies_and_guidelines/Global_AI_Ethics_Policy_English.pdf) and [Agentic AI Ethics Guidelines](https://sap.sharepoint.com/teams/AISecurity-CoE/SitePages/Agentic-AI-Ethics-Guidelines.aspx).
+- Follow the SAP AI Ethics Policy and Agentic AI Ethics Guidelines.
 - Ensure explanations don't expose sensitive data unnecessarily.
 - Make fairness and accountability visible when relevant.
 
@@ -485,17 +485,17 @@ Explanation in SAP SuccessFactors (work in progress)
 
 ## Why Explainable AI?
 
-Explainable AI (XAI) isn’t just a nice-to-have design feature. Laws require you to provide human oversight for AI outputs, especially in high-risk situations. You can find more details about risk and legal requirements in the [SAP AI Ethics Handbook](https://www.sap.com/products/artificial-intelligence/ai-ethics.html?pdf-asset=7211ee96-647e-0010-bca6-c68f7e60039b\&page=1) on SAP.com and in [SAP’s AI Ethics Policy](https://sap.sharepoint.com/teams/SAPOneAssets/Library/company_policies_and_guidelines/Global_AI_Ethics_Policy_English.pdf) on SharePoint.
+Explainable AI (XAI) isn’t just a nice-to-have design feature. Laws require you to provide human oversight for AI outputs, especially in high-risk situations. You can find more details about risk and legal requirements in the [SAP AI Ethics Handbook](https://www.sap.com/products/artificial-intelligence/ai-ethics.html?pdf-asset=7211ee96-647e-0010-bca6-c68f7e60039b\&page=1) on SAP.com.
 
-An explanation doesn’t just lay out technical processes. It also needs to make sense to users and work in their daily context. SAP’s approach to XAI is human-centered (HCXAI), which means you should design explanations with the end user in mind. For more about HCXAI, see [SAP’s research findings](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=674\&e=dby1Iz) on explainability in the [SAP user research library](https://sap.sharepoint.com/sites/206415/SitePages/Home.aspx).
+An explanation doesn’t just lay out technical processes. It also needs to make sense to users and work in their daily context. SAP’s approach to XAI is human-centered (HCXAI), which means you should design explanations with the end user in mind. For more about HCXAI, see SAP’s research findings on explainability in the SAP user research library.
 
 In short, explanations should:
 
 - Be human-centric, concise, glanceable, and tailored to the user’s role where possible.
 - Enable data transparency by providing explanations with an appropriate level of detail.
 - Use global explanations to prioritize ethics and privacy, which SAP business users highlight as top concerns.
-  For the full list of ethical and responsible AI principles, see [SAP’s AI Ethics Policy on SharePoint](https://sap.sharepoint.com/teams/SAPOneAssets/Library/company_policies_and_guidelines/Global_AI_Ethics_Policy_English.pdf).
-- Follow the [Agentic AI Ethics Guidelines on SharePoint](https://sap.sharepoint.com/teams/AISecurity-CoE/SitePages/Agentic-AI-Ethics-Guidelines.aspx).
+  For the full list of ethical and responsible AI principles, see SAP’s AI Ethics Policy.
+- Follow the Agentic AI Ethics Guidelines.
   Example: “Human-in-the-loop” (HITL) as a core ethical safeguard.
 
 Although these guidelines focus on design best practices and policies, you should also use the inclusive research methods described in the [Inclusive Research Handbook](https://www.sap.com/documents/2023/11/24adccec-967e-0010-bca6-c68f7e60039b.html) on SAP.com. This ensures human-centered XAI reflects the needs of all users and promotes equity. As a designer, you’ll benefit from this foundation when creating explanations for diverse audiences.
@@ -577,7 +577,7 @@ The scale usually includes three levels:
 - **Calibrated trust**: Users’ trust matches the AI’s real capabilities, so they rely on it appropriately.
 - **Over trust**: Users put too much confidence in the AI and might follow its recommendations even when they aren’t correct.
 
-Calibrated trust scale. Distrust quotation from [BBC News](https://www.bbc.com/news/articles/c2l799gxjjpo). Over trust quotation from [SAP research on AI Notice](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=604\&e=KhBG4c) in the user research library.
+Calibrated trust scale. Distrust quotation from [BBC News](https://www.bbc.com/news/articles/c2l799gxjjpo). Over trust quotation from SAP research on AI Notice in the user research library.
 
 ### Building Trust: “How Might We” Checklist
 
@@ -620,11 +620,11 @@ Protect privacy and security
 
 Be transparent about gaps or uncertainty
 
-For more guidance on using “how might we” statements, see [Innovation for Scalable Impact](https://sap.sharepoint.com/teams/DesignforScalable/Lists/Method%20Store/DispForm.aspx?ID=23\&e=x0ALTG) on SharePoint.
+For more guidance on using “how might we” statements, see Innovation for Scalable Impact.
 
 ## Risk Level Framework
 
-The scope and content of the explanations you need to provide depend on the inherent risk level of the use case. Use the [AI Use Case Impact Assessment](https://forms.office.com/pages/responsepage.aspx?id=bGf3QlX0PEKC9twtmXka9zf8tKw_q5tKgiS22ce24yJUMkFGOTBOWURSTFhGWllKUEpISVRZNDBGWiQlQCN0PWcu\&route=shorturl) to determine the risk level for each use case.
+The scope and content of the explanations you need to provide depend on the inherent risk level of the use case. Use the AI Use Case Impact Assessment to determine the risk level for each use case.
 
 **Table**
 
@@ -634,7 +634,7 @@ Redline/prohibited | Use of AI for this purpose  | AI Ethics Policy, p. 11: “A
 is highly unethical. If     |
 your use case is built for  | AI Ethics Policy, p. 13: “Negative social, economic, and environmental impacts must be avoided.”                                                                                                                                                                         | Social scoring
 a redline purpose, you must |
-**immediately** stop        | For full details, see the [SAP AI Ethics Policy](https://sap.sharepoint.com/teams/SAPOneAssets/Library/company_policies_and_guidelines/Global_AI_Ethics_Policy_English.pdf) on SharePoint.                                                                               | Deliberate discrimination
+**immediately** stop        | For full details, see the SAP AI Ethics Policy.                                                                               | Deliberate discrimination                                                                                                                                           
 developing, deploying, or   |
 selling it.\                |                                                                                                                                                                                                                                                                          | De-anonymizing data that
 \                           |                                                                                                                                                                                                                                                                          | was previously anonymized
@@ -669,9 +669,9 @@ positive.                   |
 
 Standard/Low       | Use cases that involve      | Consider the user roles and scenarios present in the use case and the types of local explanations users will expect.                                                                                                                                                     | Chatbots answering
 minimal potential for harm  |                                                                                                                                                                                                                                                                          | frequently asked questions
-or adverse consequences.    | Set up a feedback system to identify which types of explanations are most useful, based on [SAP multi-agent system research findings](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=315\&e=Fu5mmo) in the user research library.
+or adverse consequences.    | Set up a feedback system to identify which types of explanations are most useful, based on SAP multi-agent system research findings in the user research library.                                                                                               
 |                                                                                                                                                                                                                                                                          | Automatic content
-| Use *Principle 6: Human oversight and determination* from the [SAP Global AI Ethics Policy](https://sap.sharepoint.com/teams/SAPOneAssets/Library/company_policies_and_guidelines/Global_AI_Ethics_Policy_English.pdf) as the guiding principle for global explanations. | summarization
+| Use *Principle 6: Human oversight and determination* from the SAP Global AI Ethics Policy as the guiding principle for global explanations. | summarization                                                                                                                             
 |                                                                                                                                                                                                                                                                          | Internal knowledge base
 |                                                                                                                                                                                                                                                                          | assistants
 |                                                                                                                                                                                                                                                                          | Personalized learning
@@ -732,7 +732,7 @@ decisions for themselves to support
 their work
 ## The Anatomy of an Explanation
 
-When an explanation is both explainable and interpretable, it becomes understandable. Making explanations understandable is a key goal of XAI. The diagram below comes from a presentation to the SAP engineering ecosystem. You can read the [slide deck on FigJam](https://www.figma.com/slides/7TgFZnaFhjKuVUWMpDB7OT/JXAI-Ecosystem-Share-out?node-id=4039-513\&t=0gTR58kMGjat6yeb-1), access the [full recorded presentation](https://sap-my.sharepoint.com/:v:/r/personal/klaus_haeuptle_sap_com/Documents/Recordings/Ecosystem%20What%20Will%20It%20Take%20to%20Design%20and%20Operationalize%20Responsible,%20Human-Centered%20Explainable%20AI%20\(HCXAI\)%20Opportunities%20and%20Challenges%20for%20Joule%20and%20Multidisc-20250731_150112-Meeting%20Recording.mp4?csf=1\&web=1\&e=SWnjRB\&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D), or find related [SAP research findings](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=674\&e=dby1Iz) on explainability in the user research library.
+When an explanation is both explainable and interpretable, it becomes understandable. Making explanations understandable is a key goal of XAI. The diagram below comes from a presentation to the SAP engineering ecosystem. You can read the [slide deck on FigJam](https://www.figma.com/slides/7TgFZnaFhjKuVUWMpDB7OT/JXAI-Ecosystem-Share-out?node-id=4039-513\&t=0gTR58kMGjat6yeb-1).
 
 Venn diagram showing the anatomy of an explanation
 
@@ -765,7 +765,7 @@ Understandability | Users understand AI outputs   | Builds adequate trust and co
 
 Intervenability   | Users can act on AI decisions | Ensures user control and agency
 
-For more details on measuring adequate trust, see the research findings on [AI trust scores](https://sap.sharepoint.com/sites/206415/Lists/User%20Studies/DispForm.aspx?ID=841\&e=oapaFH) in the [SAP user research library](https://sap.sharepoint.com/sites/206415/SitePages/Home.aspx).
+For more details on measuring adequate trust, see the research findings on AI trust scores in the SAP user research library.
 
 ### Explanation Types
 

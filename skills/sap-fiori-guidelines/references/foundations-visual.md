@@ -35,9 +35,9 @@ The DNA color palette ensures coherence across SAP and throughout the customer j
 UI reference colors derived from the DNA color palette
 
 
-Theme-specific colors are listed here: [Theming – Reference Colors (Horizon)](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2637292033)
+Theme-specific colors are defined in the Theming – Reference Colors (Horizon) specification.
 Don’t apply these colors directly to user interface components. Instead, they are mapped to a stable set of parameters for styling the interface.
-All colors used in user interface components are listed here: [Semantic Control Parameters (Horizon)](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2650676507)
+All colors used in user interface components are defined in the Semantic Control Parameters (Horizon) specification.
 
 ## Color Contrast
 
@@ -61,11 +61,6 @@ The 9th shade is used against the 1st shade, or the 9th shade is used against wh
 
 Color contrast rule for high contrast
 
-
-### Learn More
-For more detailed best practices, check the full guideline and specification:
-- [Theming – Reference Colors (Horizon)](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2637292033)
-- [Semantic Control Parameters (Horizon)](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2650676507)
 
 ---
 
@@ -119,7 +114,7 @@ faster recognition.
 **Friendly**: Soft curves and approachable proportions.
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------x-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------x-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-Use the [Icon Creation Kit](https://www.figma.com/design/QHrbGNCBzNItkhkGLzzng6/Icon-Creation-Kit?node-id=0-1\&t=MrlzfoTBgtijUCtx-1), in combination with the [Icon Creation Guidance](https://wiki.one.int.sap/wiki/spaces/visualcore/pages/2599409981/Iconography\+%E2%80%93\+Icon\+Design\+Guideline\+Horizon), to ensure consistency and compliance when creating new icons.
+Use the [Icon Creation Kit](https://www.figma.com/design/QHrbGNCBzNItkhkGLzzng6/Icon-Creation-Kit?node-id=0-1\&t=MrlzfoTBgtijUCtx-1), in combination with the Icon Creation Guidance, to ensure consistency and compliance when creating new icons.
 
 ## Format
 
@@ -426,9 +421,9 @@ The examples below show content **shadow level 0 on the overview page**.
 The examples below show a **combination of content shadow levels 1 and 2**.
 
 Content shadow **level 1** is used by the following components:
-- [Action sheet](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2030860737)
-- [Floating footer](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2051281967)
-- [Menu](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2061501144)
+- Action sheet
+- Floating footer
+- Menu
 
 **Columns (external_only)**
 Content shadow level 1 is used by the following
@@ -445,7 +440,7 @@ components:
 ### Content Shadow Level 3
 
 
-The example below shows the **level 3 shadow styling for a [dialog](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2033847432)**.
+The example below shows the **level 3 shadow styling for a dialog**.
 
 **Default (external_only)**
 
@@ -457,8 +452,6 @@ The example below shows the **level 3 shadow styling for a dialog**.
 (In order: Morning Horizon, Evening Horizon, High-Contrast Black, High-Contrast White)
 
 
-### Learn More
-For more detailed best practices, check the full [shadow concept specification](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2697902969).
 
 ---
 

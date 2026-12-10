@@ -1553,7 +1553,7 @@ For all objects, follow the standard conventions for action buttons, the object 
 ## Resources
 
 #### Elements and Controls                                                                                                                                                                                        | #### Implementation                                                                                                                                                        | #### Visual Design
-- [Dynamic Page – Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) (guidelines)                                                              | - [Object Page Floorplan](https://ui5.sap.com/#/entity/sap.uxap.HeaderFacetPattern) (SAPUI5 samples)                                                                       | - [Visual Design](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2697896853) (visual design specification)
+- [Dynamic Page – Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) (guidelines)                                                              | - [Object Page Floorplan](https://ui5.sap.com/#/entity/sap.uxap.HeaderFacetPattern) (SAPUI5 samples)                                                                       |                                                                                                                       
 - [Action Placement](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement) (guidelines)                                                                 | - List Report and Object Page (developer guide)
 - [Form / Simple Form](https://www.sap.com/design-system/fiori-design-web/ui-elements/form/) (guidelines)                                                                                                         | - SAP Fiori Elements Feature Map (internal)
 - [SAP Fiori Elements – Object Page Header](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-header-sap-fiori-elements) (guidelines)             |
@@ -1998,7 +1998,7 @@ The following special case applies for pages containing desktop-centric tables, 
 
 Because these tables use up all of the available screen space, there should not be a vertical scroll function, and hence no [snap on scroll](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#snap-on-scroll). In this special case, an explicit interaction via the expand/collapse header button is required to expand or collapse the content area. The [pin feature](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content) is obsolete and is not provided.
 
-This exceptional case also applies to [chart containers](https://sapui5nightly.int.sap.eu2.hana.ondemand.com/#/sample/sap.suite.ui.commons.sample.ChartContainerCustomIconsOneChart/preview) that use up all the available screen space in a similar way to desktop-centric tables.
+This exceptional case also applies to chart containers that use up all the available screen space in a similar way to desktop-centric tables.
 
 #### Keyboard Interaction
 
@@ -2041,7 +2041,7 @@ The **title** (`sap.m.Title`) and **subtitle** (`sap.m.Text`) on the left trunca
 
 **Key information,** such as a **KPI** (middle area, left aligned), stays as long as possible before it moves into the overflow.
 
-**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the [overflow menu](https://sapui5nightly.int.sap.eu2.hana.ondemand.com/#/entity/sap.m.OverflowToolbar/samples) from right to left.
+**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the overflow menu from right to left.
 
 **Layout actions:** The dynamic page offers a specific area for layout actions, which reacts to the predefined breakpoint of 1280 px:
 
