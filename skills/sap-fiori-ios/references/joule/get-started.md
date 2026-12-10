@@ -31,7 +31,6 @@ These guidelines are exploratory — a foundation based on current research and 
 
 **Roadmap contributions:**
 - In-App AI consultations / feature requests → Fiori Mobile Design Consultation Sign Up
-- Joule-specific consultations / feature requests → Joule User Experience SharePoint
 
 ---
 

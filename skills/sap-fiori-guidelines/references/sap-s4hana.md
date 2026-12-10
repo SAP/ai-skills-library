@@ -149,7 +149,7 @@ My Home in SAP S/4HANA Cloud Public Edition is based on launchpad [spaces](https
 
 Components in My Home in SAP S/4HANA Cloud Public Edition
 
-My Home in SAP S/4HANA Cloud Public Edition is the leftmost option in the top-level [shell bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/) navigation and provides the following sections and content:
+My Home in SAP S/4HANA Cloud Public Edition is the leftmost option in the top-level [shell bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/) navigation and provides the following sections and content:
 
 1. The salutation bar with specific actions
 2. *[To Dos](https://www.sap.com/design-system/fiori-design-web/discover/sap-products/sap-s4hana-only/s4hana-product-home-page-my-home#to-dos)* for tasks and situations

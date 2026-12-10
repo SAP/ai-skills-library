@@ -29,12 +29,12 @@ The main target group are users who work on transactional content. They benefit 
 ### Do not use the analytical list page if:
 
 - Drilldown is rarely used, not used at all, or is only needed after navigating to another page, rather than as free or flexible drilldown within the page itself. In this case, a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/) might be sufficient for your use case.
-- Users need different visualizations for the entire dataset (for example, as a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-chart/)), but don’t need to work with both visualizations on the same page (for example, in a reporting scenario). In this case, a list report might be sufficient.
+- Users need different visualizations for the entire dataset (for example, as a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/)), but don’t need to work with both visualizations on the same page (for example, in a reporting scenario). In this case, a list report might be sufficient.
 - Users need to find and act on relevant items from within a large set of items by searching, filtering, sorting, and grouping, without using drilldown or “slice and dice”. In this case, consider using a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/).
 - Users need to work with multiple views of the same content, for example on items that are “Open”, “In Process”, or “Completed”. They want to be able to switch views using tabs, segmented buttons, or a select control. In this case, consider using a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/).
-- Users need to see or edit a single item with all its details. Use the [object page floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) instead.
-- Users need to find a specific item, and the item or an identifying data point is known to the user (such as a code). In this case, use the [initial page floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/).
-- Users need to work through a comparably small set of items, one by one. In this case, use the [worklist floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/).
+- Users need to see or edit a single item with all its details. Use the [object page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) instead.
+- Users need to find a specific item, and the item or an identifying data point is known to the user (such as a code). In this case, use the [initial page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/).
+- Users need to work through a comparably small set of items, one by one. In this case, use the [worklist floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/).
 - Users have a trivial use case that does require the use of a chart, but that do not involve identifying a root cause, analyzing data, or drilldown. Instead, use a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/) with a table/chart switch.
 
 ## Structure
@@ -43,49 +43,49 @@ This section describes the basic layout of the analytical list page, as well as 
 
 ### Basic Layout
 
-The [shell bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/) is above the analytical list page. The page itself uses the [dynamic page layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/) and has two main areas:
-1. **[Analytical list page header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-header)**:
-The page header is the filter area. Users can expand and collapse the header using the [expand/collapse header icon](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature).
-2. **[Analytical list page content area](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-content-area)**:
+The [shell bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/) is above the analytical list page. The page itself uses the [dynamic page layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/) and has two main areas:
+1. **[Analytical list page header](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-header)**:
+The page header is the filter area. Users can expand and collapse the header using the [expand/collapse header icon](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature).
+2. **[Analytical list page content area](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-content-area)**:
 The content area shows the content for the chosen filters.
-All elements are described in more detail in the [Components](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#components) section below.
+All elements are described in more detail in the [Components](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#components) section below.
 ### Layout Variants
 
 The layout of the analytical list page is quite flexible. The display is determined by the header and content views chosen by the user.
 
-- In the expanded page header, users can switch between the [visual filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) using the [filter type switch](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/floorplans/analytical-list-page/#filter-type-switch).
-- In the content area, users can switch between a [hybrid view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#hybrid-view) (chart and table), a [chart-only view](#chart-only-view), or a [table-only view](#table-only-view) using the view switch.
+- In the expanded page header, users can switch between the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) using the [filter type switch](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/floorplans/analytical-list-page/#filter-type-switch).
+- In the content area, users can switch between a [hybrid view](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#hybrid-view) (chart and table), a [chart-only view](#chart-only-view), or a [table-only view](#table-only-view) using the view switch.
 
 **The analytical list page always offers all of the above layout options.** You cannot restrict the available views at app level. For example, you can’t offer only a visual filter (with no option to show the standard filter bar). Likewise, you can’t show only a table view (with no option to display the hybrid or chart views).
 
-> **Information:** SAP Fiori elements for OData V4 uses the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and SAP Fiori elements for OData V2 uses the [smart filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-filter-bar-annotations/).
+> **Information:** SAP Fiori elements for OData V4 uses the [filter bar](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and SAP Fiori elements for OData V2 uses the [smart filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-filter-bar-annotations/).
 
 ## Responsiveness
 
-The analytical list page is responsive, except for the [KPIs](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-tags-and-cards). Apps with one or more KPIs are not supported on screen sizes smaller than size L (desktop).
+The analytical list page is responsive, except for the KPIs. Apps with one or more KPIs are not supported on screen sizes smaller than size L (desktop).
 
 Likewise, the analytical list page is only fully supported in the flexible column layout if no KPIs are used. If you use the analytical list page with KPIs within the flexible column layout, the column should have at least size M.
 
 ### Size S
-On size S, the analytical list page supports both the chart-only and table-only views. The table-only view supports only the [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/). If no responsive table is available, the chart-only view is displayed without a view switch toggle.
+On size S, the analytical list page supports both the chart-only and table-only views. The table-only view supports only the [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/). If no responsive table is available, the chart-only view is displayed without a view switch toggle.
 KPIs are not supported on size S.
 *Chart-only view - Size S*          | *Table-only view - Size S*          | *Chart-only view - Size M*          | *Table-only view - Size M*
 ## Components
 
 ### Analytical List Page Header
 
-The page header can be expanded and collapsed on click. Different content is shown in the expanded and collapsed states. For more information about the basic behavior of the header, see [Dynamic Page Header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header).
+The page header can be expanded and collapsed on click. Different content is shown in the expanded and collapsed states. For more information about the basic behavior of the header, see [Dynamic Page Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header).
 
 #### Collapsed Header
 
 *Collapsed analytical list page header*
 
 The collapsed page header contains the following elements:
-- [Variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#variant-management) (serves as page variant) (mandatory)
-- [Key performance indicator tags](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-tags-and-cards) (=KPI tags) (optional)
-- [Key performance indicator cards](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-tags-and-cards) (=KPI cards) (optional)
-- [Filter dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-dialog) via the *Adapt Filters* *(x)* link. Visible only in live mode. (mandatory)
-- [Header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/) with global actions (optional)
+- [Variant management](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#variant-management) (serves as page variant) (mandatory)
+- Key performance indicator tags (=KPI tags) (optional)
+- Key performance indicator cards (=KPI cards) (optional)
+- [Filter dialog](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-dialog) via the *Adapt Filters* *(x)* link. Visible only in live mode. (mandatory)
+- [Header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) with global actions (optional)
 - Summary of applied filters as follows:
 - Either *1 filter active:* or *\<n> filters active:*, where “n” stands for the number of applied filters.
 - A comma-separated list of the currently applied filters for up to five filters. If there are more, an ellipsis (…) shows at the end of the string.
@@ -93,19 +93,19 @@ Or, if no filters have been applied, the summary text is: *No filters active*
 #### Expanded Header
 
 Initially when the app is launched the header is expanded by default. The expanded page header contains the following elements:
-- [Variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#variant-management) (serves as page variant) (mandatory)
-- [Key performance indicator tags](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-tags-and-cards) (=KPI tags) (optional)
-- [Key performance indicator cards](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-tags-and-cards) (=KPI cards) (optional)
-- [Filter dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-dialog) via the *Adapt Filters* *(x)* link (mandatory)
-- [Header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/) with global actions (optional)
-- [Filter area](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-area-visual-filter-bar-and-filter-bar), including the [visual filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#visual-filter-bar) and [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) (mandatory)
-- [Filter type switch](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-type-switch) ( :filter-fields: \| :filter-analytics: ) (mandatory)
+- [Variant management](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#variant-management) (serves as page variant) (mandatory)
+- Key performance indicator tags (=KPI tags) (optional)
+- Key performance indicator cards (=KPI cards) (optional)
+- [Filter dialog](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-dialog) via the *Adapt Filters* *(x)* link (mandatory)
+- [Header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) with global actions (optional)
+- [Filter area](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-area-visual-filter-bar-and-filter-bar), including the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#visual-filter-bar) and [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) (mandatory)
+- [Filter type switch](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-type-switch) ( :filter-fields: \| :filter-analytics: ) (mandatory)                             
 ### Analytical List Page Content Area
 
-The [analytical list page content area](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-content-area) contains the following elements:
+The [analytical list page content area](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-content-area) contains the following elements:
 - View switch ( :chart-table-view: \| :vertical-bar-chart: \| :table-view: )
 
-- [Hybrid view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#hybrid-view): View with one chart, chart toolbar, one table, and a table toolbar
+- [Hybrid view](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#hybrid-view): View with one chart, chart toolbar, one table, and a table toolbar
 *Hybrid view*
 
 - [Chart-only view](#chart-only-view): View with one chart and a chart toolbar
@@ -119,7 +119,7 @@ The [analytical list page content area](https://main--builder-prospect--sapudex.
 ### Variant Management
 
 Variant management in the analytical list page allows users to save a page variant whenever there are changes in the underlying structures
-of the filter/content area. Variant management for the page is handled by the standard SAPUI5 page [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/).
+of the filter/content area. Variant management for the page is handled by the standard SAPUI5 page [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/).
 Currently, the page variant captures the following states across the page:
 - Filter view switch state: Visual filter bar or filter bar
 - Filter set: The filters set in the visual filter bar and filter bar
@@ -134,7 +134,7 @@ Currently, the page variant captures the following states across the page:
 Use a KPI tag (=key performance indicator tag) if you would like to show a KPI related to the task in hand. The KPI value changes only if an action is executed on the transactional content. For example, the user needs to know the effect of releasing sales orders on a related
 KPI, or the effect of posting an accounting document on certain financial KPIs.
 *4 KPI tags including KPI labels, KPI values, KPI color, and criticality indicator*
-You can display **a maximum of three** KPIs. Clicking a KPI tag opens a [KPI card](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/v1-136/page-types/floorplans/analytical-list-page/usage-edited#kpi-card) that displays more details on the KPI.
+You can display **a maximum of three** KPIs. Clicking a KPI tag opens a KPI card that displays more details on the KPI.
 The KPI tags and corresponding KPI cards are **independent of the filter area**. This means that KPI tags do not react to filters set in the visual filter bar and filter bar.
 A KPI tag has four components:
 - KPI label
@@ -161,18 +161,18 @@ tag also uses a line to indicate the criticality. The
 color of the line is the same as that of the KPI value.
 #### KPI Card
 
-Clicking the KPI tag opens the [analytical card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-card/), which displays more information about the current value of the KPI, the KPI target, the deviation from the target, and how the KPI has evolved over time.
+Clicking the KPI tag opens the [analytical card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/), which displays more information about the current value of the KPI, the KPI target, the deviation from the target, and how the KPI has evolved over time.
 *KPI card*
 
 ### Filter Area: Visual Filter Bar and Filter Bar
 
 Default (col-1)
 
-The filter area allows users to filter the result set, which feeds the main content area. The analytical list page comes with two filter types: compact filters in the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/), and the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/). Always **design both** visual filters and compact filters ([filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/)) for your app. **We recommend setting the visual filter bar as the default,** but this is no longer mandatory. You can opt to use the (compact) [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) as the default if your app has the required parameter values, if your main use case involves date ranges, or if your users often need to combine multiple filters in different ways.
-Currently, any visual filter configured in the visual filter bar must always be displayed as a compact filter in the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) as well. By contrast, a filter configured as a compact filter in the filter bar may or may not be configured for display as a visual filter. This means that it’s possible to have a smaller set of visual filters and a larger set of compact filters.
-Both filter types supports two different modes: **live update** and **manual update**. Use the **live update mode** for both filter types **as the default** whenever possible. Apply the same mode to both filter types: the [visual filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/). For example, if you use the live update mode in the visual filter bar, you should also use the live update mode for the filter bar.
+The filter area allows users to filter the result set, which feeds the main content area. The analytical list page comes with two filter types: compact filters in the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/), and the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/). Always **design both** visual filters and compact filters ([filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/)) for your app. **We recommend setting the visual filter bar as the default,** but this is no longer mandatory. You can opt to use the (compact) [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) as the default if your app has the required parameter values, if your main use case involves date ranges, or if your users often need to combine multiple filters in different ways.
+Currently, any visual filter configured in the visual filter bar must always be displayed as a compact filter in the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) as well. By contrast, a filter configured as a compact filter in the filter bar may or may not be configured for display as a visual filter. This means that it’s possible to have a smaller set of visual filters and a larger set of compact filters.
+Both filter types supports two different modes: **live update** and **manual update**. Use the **live update mode** for both filter types **as the default** whenever possible. Apply the same mode to both filter types: the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/). For example, if you use the live update mode in the visual filter bar, you should also use the live update mode for the filter bar.
 
-> **Information, Col-1:** SAP Fiori elements for OData V4 uses the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and SAP Fiori elements for OData V2 uses the [smart filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-filter-bar-annotations/).
+> **Information, Col-1:** SAP Fiori elements for OData V4 uses the [filter bar](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and SAP Fiori elements for OData V2 uses the [smart filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-filter-bar-annotations/).
 
 Default (col-2)
 
@@ -185,7 +185,7 @@ style
 
 ### Filter Type Switch
 
-Users can toggle between the compact filters :filter-fields: ([filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/)) and :filter-analytics: ([visual filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/)) in the upper-right area of the page header. The filter type switch is a core feature of the analytical list page and is **mandatory**. The switch is only displayed when the page header is expanded. Once the header collapses, it disappears.
+Users can toggle between the compact filters :filter-fields: ([filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/)) and :filter-analytics: ([visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/)) in the upper-right area of the page header. The filter type switch is a core feature of the analytical list page and is **mandatory**. The switch is only displayed when the page header is expanded. Once the header collapses, it disappears.
 *Filter type switch*
 
 #### Carrying Forward Filter Selections
@@ -208,23 +208,23 @@ The visual filter bar combines measures or item counts with filter values. The v
 
 #### Chart Types in the Visual Filter Bar
 
-Currently, the visual filter bar supports three [interactive chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-chart/) types:
+Currently, the visual filter bar supports three [interactive chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) types:
 
-- [Interactive donut chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-donut-chart/)
-- [Interactive line chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-line-chart/)
-- [Interactive bar chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-bar-chart/)
+- [Interactive donut chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/)
+- [Interactive line chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/)
+- [Interactive bar chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/)
 
 These interactive charts are also referred to as *visual filters.*
 
 #### Interactive Donut Chart                                                                                                                        |
-The [interactive donut chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) | *Interactive donut chart*           | *Interactive donut chart with semantic colors*
+The [interactive donut chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) | *Interactive donut chart*           | *Interactive donut chart with semantic colors*                             
 in the visual filter bar is used for non-time-related data (for example, categories) and displays only the top or bottom two values. The rest are   |
 aggregated into the “Other” section.                                                                                                                |
 #### Interactive Line Chart                                                                                                                                                                                                                                                                                                                                                       |
-The [interactive line chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-line-chart/) is used **exclusively** for displaying **time series data**, and can show a maximum of six data points. Always show the first or last six data points (for example, last six days, last six months, first six days, and so on). | *Interactive line chart*           | *Interactive line chart with semantic colors*
+The [interactive line chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) is used **exclusively** for displaying **time series data**, and can show a maximum of six data points. Always show the first or last six data points (for example, last six days, last six months, first six days, and so on). | *Interactive line chart*           | *Interactive line chart with semantic colors*                             
 
 #### Interactive Bar Chart                                                                                                                      |
-The [interactive bar chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) | *Interactive bar chart*           | *Interactive bar chart with semantic colors*
+The [interactive bar chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) | *Interactive bar chart*           | *Interactive bar chart with semantic colors*                             
 can be used for non-time-related data (for example, categories) and has a maximum of three filter values. These filter values show the top      |
 three or bottom three entries.                                                                                                                  |
 #### Using Interactive Charts
@@ -248,14 +248,14 @@ Number of Products
 
 - **Filter-to-filter dependencies:** Ideally, the filters depend on each other. By selecting one or several chart data points, users can perform a quick analysis of the dataset.
   Examples: Supplier with the lowest supplier performance this year, product with the highest sales volume in March in the EMEA region
-- **Adding additional filter values:** All charts have a maximum number of filter values that can be displayed within the chart itself. More filter values can be selected using the [value help](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/value-help-dialog/) or the select popover.
+- **Adding additional filter values:** All charts have a maximum number of filter values that can be displayed within the chart itself. More filter values can be selected using the [value help](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) or the select popover.
 - **Selected values:** Any data point or segment that is selected in the visual filter’s interactive charts will remain selected even when the user changes the measure, chart type, or sort order in any of the charts. If a selected record falls outside the top/bottom three records being displayed, the number of selected records is shown in parentheses at the top right of the chart.
 - **Semantic colouring**: All interactive charts support semantic colors to indicate the criticality of filter values.
-- **How to design a visual filter:** To design a visual filter, choose a meaningful measure out of the dataset and match it to a filter dimension. If no measures or no meaningful measures are available, use an item count instead. Have a look at the [visual filter bar article](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/) for more information.
+- **How to design a visual filter:** To design a visual filter, choose a meaningful measure out of the dataset and match it to a filter dimension. If no measures or no meaningful measures are available, use an item count instead. Have a look at the [visual filter bar article](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) for more information.
 
 ### Filter Dialog
 
-In the filter dialog, the user can switch between the visual filter bar and the compact filters using a toggle button, and also manage the filters. For more about the standard filter dialog, see [Filter Bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/#filter-dialog). Visual filters are explained in more detail below.
+In the filter dialog, the user can switch between the visual filter bar and the compact filters using a toggle button, and also manage the filters. For more about the standard filter dialog, see [Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#filter-dialog). Visual filters are explained in more detail below.
 
 #### Filter Dialog for Visual Filters
 
@@ -278,7 +278,7 @@ Check out the following sections for more details on the hybrid view, chart-only
 #### Hybrid View
 
 The hybrid view uses both chart and table visualizations at the same time. It enables users to analyze data step by step from
-different perspectives. Users can interact with both the chart and the table, and drill down through either the [smart chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-chart/)
+different perspectives. Users can interact with both the chart and the table, and drill down through either the [smart chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/)
 or table entries to investigate a root cause. They can also act directly on transactional content. In the initial view of the
 chart, **visualize the most important aspects of the whole dataset** in the chart.
 **Example:** The view shows all the suppliers the user is responsible for, organized by value. By drilling down the material to
@@ -288,7 +288,7 @@ the material.
 #### Chart-Only View
 
 The chart-only view enables users to analyze data step by step from different perspectives, and to investigate a root cause through drilldown,
-without direct access to transactional content. The [smart chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-chart/)
+without direct access to transactional content. The [smart chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/)
 control provides the chart visualization in the chart-only and hybrid views: it is used to display the dataset as a chart. The smart chart
 drilldown functionality provides a convenient way to analyze the dataset. In addition, the smart chart offers detailed information on the chart
 data and a breadcrumb that shows the drilldown path. Ensure that you **show the most important aspects of the dataset** in the chart.
@@ -297,12 +297,12 @@ the transactional dataset.
 #### Table-Only View
 
 The table view provides access to transactional content. The user can act on single or multiple objects, and navigate to the object details or to other applications.
-Depending on the use case, you can opt to use either the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or the [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/).
-Snapping or scrolling is not available for desktop-focused tables, such as the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/). Scrolling is only available when the responsive table is used. The pin is enabled by default. The table entries are loaded using lazy loading.
-Users can apply filters at table level using the *Settings* button (:action-settings: ). For analytical tables, filtering is also available at column level. For more information, see [Analytical Table (ALV) – Filter](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/#filter).
+Depending on the use case, you can opt to use either the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or the [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/).
+Snapping or scrolling is not available for desktop-focused tables, such as the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/). Scrolling is only available when the responsive table is used. The pin is enabled by default. The table entries are loaded using lazy loading.
+Users can apply filters at table level using the *Settings* button (:action-settings: ). For analytical tables, filtering is also available at column level. For more information, see [Analytical Table (ALV) – Filter](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/#filter).
 ## Behavior and Interaction
 
-The expand/collapse header and pin/unpin header features work as in the [dynamic page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#behavior-and-interaction).
+The expand/collapse header and pin/unpin header features work as in the [dynamic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#behavior-and-interaction).
 
 ### Initial Focus
 
@@ -319,9 +319,9 @@ Clicking a KPI tag opens the KPI card, which shows the details for the particula
 
 ### Select Filters in the Visual Filter
 
-Unlike [micro charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/micro-chart/), the visual filter charts are interactive. In live search mode, selecting a filter value triggers data filtering in the content area. Both single and multiple selection are supported.
+Unlike [micro charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/micro-chart/), the visual filter charts are interactive. In live search mode, selecting a filter value triggers data filtering in the content area. Both single and multiple selection are supported.
 
-To select a filter value, the user clicks on a value in the chart. The filter can be removed by either clicking on the value help link, or by clicking on the same value in the chart again. The user can [select](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/#selecting-filters) more filter values using the [value help](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/value-help-dialog/) or select popover.
+To select a filter value, the user clicks on a value in the chart. The filter can be removed by either clicking on the value help link, or by clicking on the same value in the chart again. The user can [select](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/#selecting-filters) more filter values using the [value help](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) or select popover.
 
 Any data point that is selected in a chart still remains selected when the user selects a data point in another chart. Filter values react on each other. If a selected record falls outside the top/bottom three records being displayed, the number of selected records is shown in parentheses at the top right of the chart.
 
@@ -357,10 +357,10 @@ For example, if the user selects *SAP’s Sales Revenue for 2012* as *Customer* 
 
 #### Show the filter dimension with one measure in the visual filter, not multiple measures
 
-Filter dimensions in the compact filters ([filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/)) have **exactly one** representation in the visual filter bar.
+Filter dimensions in the compact filters ([filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/)) have **exactly one** representation in the visual filter bar.
 Do not show the same filter dimension with two or more different measures at the same time in the visual filter bar. The example shows the filter Dimension *Year* with two different measures *Revenue* and *Quantity*. Showing the filter dimension *Year* twice is not in sync with the compact filter, where it is shown only once. Furthermore, matching between the two filter types will not work.
 
-If the use case requires you to show a dimension with different measures, consider using an [overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/) instead.
+If the use case requires you to show a dimension with different measures, consider using an [overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/) instead.
 
 Do
 *For each dimension display exactly one representation in the visual filter bar.*
@@ -400,31 +400,31 @@ Do
 
 
 #### Elements and Controls                                                                                                                                     | #### Implementation
-- [Visual Filter Bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)
-- [Analytical Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)
-- [Interactive Charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |
-- [Interactive Bar Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |
-- [Interactive Donut Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |
+- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)                             
+- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)                             
+- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |                             
+- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |                             
+- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |                             
 - [Interactive Line Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) (guidelines)                                |
 - [Value Help Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) (guidelines)                                          |
-- [Smart Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |
-- [Smart Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |
-- [Analytical Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |
-- [Responsive Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |
+- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |                             
+- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |                             
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |                             
+- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |                             
 **Columns (external_only)**
 
 #### Elements and Controls                                                                                                                                     | #### Implementation
-- [Visual Filter Bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)
-- [Analytical Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)
-- [Interactive Charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |
-- [Interactive Bar Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |
-- [Interactive Donut Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |
+- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)                             
+- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)                             
+- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |                             
+- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |                             
+- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |                             
 - [Interactive Line Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) (guidelines)                                |
 - [Value Help Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) (guidelines)                                          |
-- [Smart Chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |
-- [Smart Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |
-- [Analytical Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |
-- [Responsive Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |
+- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |                             
+- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |                             
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |                             
+- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |                             
 
 ---
 
@@ -436,7 +436,7 @@ To explore the design capabilities of SAP Fiori elements for OData V4 and experi
 
 ## Intro
 
-With a list report, users can view and work with a large set of items. This floorplan offers powerful features for finding and acting on relevant items. It is often used as an entry point for navigating to the item details, which are usually shown on an [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/).
+With a list report, users can view and work with a large set of items. This floorplan offers powerful features for finding and acting on relevant items. It is often used as an entry point for navigating to the item details, which are usually shown on an [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/).
 
 *List report*
 
@@ -452,31 +452,31 @@ With a list report, users can view and work with a large set of items. This floo
 
 ### Do not use the list report floorplan if:
 
-- Users need to see or edit one item with all its details. Use the [object page floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) instead.
-- Users need to find one specific item, and the item or an identifying data point is known to the user (such as a code). Use the [initial page floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/) instead.
-- Users need to work through a comparably small set of items, one by one. Use the [worklist floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/) instead.
-- Users need to extract knowledge or insights from data, either to better understand the current situation, or to identify the root cause for a certain value. Use the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
-- Charts are not only used for visualization. Users need to switch between integrated chart and table views (hybrid view). Use the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
-- Users need to see the impact of their action on a KPI. Use the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
-- Users need to see not only the result, but also the impact of their filter settings directly in a chart representation. Use the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
+- Users need to see or edit one item with all its details. Use the [object page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) instead.
+- Users need to find one specific item, and the item or an identifying data point is known to the user (such as a code). Use the [initial page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/) instead.
+- Users need to work through a comparably small set of items, one by one. Use the [worklist floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/) instead.
+- Users need to extract knowledge or insights from data, either to better understand the current situation, or to identify the root cause for a certain value. Use the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
+- Charts are not only used for visualization. Users need to switch between integrated chart and table views (hybrid view). Use the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
+- Users need to see the impact of their action on a KPI. Use the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
+- Users need to see not only the result, but also the impact of their filter settings directly in a chart representation. Use the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) instead.
 
 ## Components
 
-The list report is a full screen floorplan. It can also be used in [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), where it is usually displayed in the first column.
+The list report is a full screen floorplan. It can also be used in [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), where it is usually displayed in the first column.
 
-The list report page is based on the [dynamic page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/), and is divided into a header area and a content area, as defined by the dynamic page layout.
+The list report page is based on the [dynamic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/), and is divided into a header area and a content area, as defined by the dynamic page layout.
 
 *Schematic visualization of a list report*
 
 - The **dynamic page header (1)** contains the header title **(2)** and the expandable/collapsible header content (5).
-  - The **header title (2)** is part of the header area and should display a **[title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/)** or **[variant](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) (3)** for the whole page (mandatory), filter information (if the header is collapsed), and a [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/) **(4)** with global actions, such as *Share* (optional).
-  - The **header content (5)** is used to display the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) or the smart filter bar (mandatory).
-  - The **[header features](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-features) (6)** allow users to expand/collapse the header **(6a)** (mandatory) and pin/unpin the header area **(6b)**.
+  - The **header title (2)** is part of the header area and should display a **[title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/)** or **[variant](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) (3)** for the whole page (mandatory), filter information (if the header is collapsed), and a [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) **(4)** with global actions, such as *Share* (optional).
+  - The **header content (5)** is used to display the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) or the smart filter bar (mandatory).
+  - The **[header features](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-features) (6)** allow users to expand/collapse the header **(6a)** (mandatory) and pin/unpin the header area **(6b)**.
 - The **content area (7)** is used to display:
-  - A table/chart title, textual [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/#text-only), or select **(8)** (optional)
-  - One [table/chart toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) **(9)** per tab
-  - One or multiple [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and/or [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) **(10)**. You can use any kind of table. If you use a chart, you can display the chart on its own (without a table) or as an additional view for an existing table (switchable).
-- The **footer toolbar (11)**: If needed, use a [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) to display the [messaging button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-popover/) and finalizing actions.
+  - A table/chart title, textual [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/#text-only), or select **(8)** (optional)
+  - One [table/chart toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) **(9)** per tab
+  - One or multiple [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and/or [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) **(10)**. You can use any kind of table. If you use a chart, you can display the chart on its own (without a table) or as an additional view for an existing table (switchable).
+- The **footer toolbar (11)**: If needed, use a [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) to display the [messaging button](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-popover/) and finalizing actions.
 
 ## Behavior and Interaction
 
@@ -492,18 +492,18 @@ When the list report is loaded, set the initial focus as follows:
 
 For all objects, follow the standard conventions for action buttons, the object name, and the title in the shell bar. For more information see:
 
-- [Object Handling – Naming Guidelines](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects#naming-guidelines)
-- [Launchpad Shell Bar – Page Title and Navigation Menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/#page-title-and-navigation-menu)
+- [Object Handling – Naming Guidelines](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects#naming-guidelines)
+- [Launchpad Shell Bar – Page Title and Navigation Menu](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/#page-title-and-navigation-menu)
 
 ### Header Title
 
 #### Variant Management
 
-[Variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) is optional. If you use variants, we recommend using one variant management control for the whole page. Use the variants to save and restore all settings for [filters](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/), selected [tabs](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/), all [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), and all [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/).
+[Variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) is optional. If you use variants, we recommend using one variant management control for the whole page. Use the variants to save and restore all settings for [filters](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/), selected [tabs](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/), all [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), and all [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/).
 In some specific cases, you might need to add a second variant at control level. This can be the case when the user needs to change the view settings of a list independently of the page filters. However, the default is to use a single variant management control for the entire page.
 Users can choose a default variant, which is selected every time the app is started.
-Allow users to choose whether a variant should be executed automatically as soon as it has been selected. Not executing a variant automatically allows the user to add or remove [filters](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) before the dataset is updated. Provide this option only if the filter bar is in manual update mode. For live updates, this option is not required.
-If [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) is not needed, show a [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) that describes the current view instead.
+Allow users to choose whether a variant should be executed automatically as soon as it has been selected. Not executing a variant automatically allows the user to add or remove [filters](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) before the dataset is updated. Provide this option only if the filter bar is in manual update mode. For live updates, this option is not required.
+If [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) is not needed, show a [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) that describes the current view instead.
 #### Filter Information
 
 Display the summary of filters currently applied only if the header content is collapsed. Use the
@@ -514,32 +514,32 @@ ellipsis (…) shows at the end of the string.
 If no filters have been applied, the summary text is: *No filters active*
 #### Header Toolbar
 
-Use the header toolbar for non-finalizing global actions, such as *Share*. *Share* opens an [action sheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/action-sheet/), which features *Save as Tile* (if the [SAP Fiori launchpad](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad) is available), *Send Email*, and *Share in SAP Jam* (if SAP Jam is available). Show the *Share* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) only if it makes sense for your application.
-If the content area contains a [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), an [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), a [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/), or any other content with its own scrollbar, display a *Show Filters* / *Hide Filters* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) for expanding and collapsing the header content.
-In addition, offer any other global, non-finalizing actions needed. Hide actions that cannot be used at all (for example, because of access rights). To save space on the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/), group similar actions using a [menu button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#menu-button1).
-For more information on global actions, see the guidelines for the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/).
+Use the header toolbar for non-finalizing global actions, such as *Share*. *Share* opens an [action sheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/action-sheet/), which features *Save as Tile* (if the [SAP Fiori launchpad](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad) is available), *Send Email*, and *Share in SAP Jam* (if SAP Jam is available). Show the *Share* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) only if it makes sense for your application.
+If the content area contains a [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), an [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), a [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/), or any other content with its own scrollbar, display a *Show Filters* / *Hide Filters* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) for expanding and collapsing the header content.
+In addition, offer any other global, non-finalizing actions needed. Hide actions that cannot be used at all (for example, because of access rights). To save space on the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1).
+For more information on global actions, see the guidelines for the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/).
 ### Header Content
 
 #### Search
 
-The [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) can contain a [search field](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/search/) (optional). If you use the search field, the content shows only items that match both the search terms and the filter criteria.
+The [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) can contain a [search field](https://www.sap.com/design-system/fiori-design-web/ui-elements/search/) (optional). If you use the search field, the content shows only items that match both the search terms and the filter criteria.
 The search generally searches across all available columns of the table, regardless of whether or not they are visible. In rare cases, some columns might not be included due to technical constraints. If the search does not apply to multiple columns, do not offer the search field.
 #### Filters
-Filters are applied to all content, including all [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/). To improve performance, consider providing mandatory filter fields and/or default settings for filters.
+Filters are applied to all content, including all [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/). To improve performance, consider providing mandatory filter fields and/or default settings for filters.
 If the list report loads automatically when the page loads, **ensure that mandatory filter fields always have default values** to avoid error messages.
-The [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) offers two different update modes:
-- The live update mode (recommended) triggers filtering immediately whenever a filter setting is changed. If the [search field](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/search/) is used, the search is triggered together with all filter settings with every letter typed.
-- The manual update mode displays a *Go* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/), which triggers the filtering. If the [search field](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/search/) is used, the search is executed together with all filters as soon as the *Go* button is pressed.
-Make sure that all [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) in the content area are in a busy state until the new data is available. Also ensure that the content is grayed out as soon as the filter settings do not correspond to the content shown (any table, property: showOverlay). This is usually the case if the content is not yet updated and the *Go* button needs to be triggered.
-Use the manual update mode only if you run into performance problems while loading the [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) data.
-Regardless of the update mode, make sure that the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) and the visible content match: The [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) must always describe the items that are shown in the content area.
+The [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) offers two different update modes:
+- The live update mode (recommended) triggers filtering immediately whenever a filter setting is changed. If the [search field](https://www.sap.com/design-system/fiori-design-web/ui-elements/search/) is used, the search is triggered together with all filter settings with every letter typed.
+- The manual update mode displays a *Go* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/), which triggers the filtering. If the [search field](https://www.sap.com/design-system/fiori-design-web/ui-elements/search/) is used, the search is executed together with all filters as soon as the *Go* button is pressed.
+Make sure that all [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) in the content area are in a busy state until the new data is available. Also ensure that the content is grayed out as soon as the filter settings do not correspond to the content shown (any table, property: showOverlay). This is usually the case if the content is not yet updated and the *Go* button needs to be triggered.
+Use the manual update mode only if you run into performance problems while loading the [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) data.
+Regardless of the update mode, make sure that the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) and the visible content match: The [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) must always describe the items that are shown in the content area.
 #### Header Content - Expand / Collapse Behavior
 
 Carousel (full-width)
 
-The header content collapses when the user scrolls down the page (except for desktop-centric tables), and expands again when the user scrolls back up (“snap on scroll”). Users can pin the header content to keep it visible. For more information, see [Dynamic Page – Expand/Collapse Header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature).
+The header content collapses when the user scrolls down the page (except for desktop-centric tables), and expands again when the user scrolls back up (“snap on scroll”). Users can pin the header content to keep it visible. For more information, see [Dynamic Page – Expand/Collapse Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature).
 
-Exception: The “Snap on scroll” and “pin header” features are not provided if the main content area contains desktop-centric tables ([grid tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), [analytical tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), [tree tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/)) or any other content with its own scrollbar. In these [cases](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#special-case-no-page-scrolling-possible), users need to expand and collapse the header content manually using the *Show Filters / Hide Filters* button.
+Exception: The “Snap on scroll” and “pin header” features are not provided if the main content area contains desktop-centric tables ([grid tables](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), [analytical tables](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), [tree tables](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/)) or any other content with its own scrollbar. In these [cases](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#special-case-no-page-scrolling-possible), users need to expand and collapse the header content manually using the *Show Filters / Hide Filters* button.
 
 When starting the application, expand the header content if no query was fired (and the table is therefore empty). Otherwise, collapse the header content.
 
@@ -551,46 +551,46 @@ There are three basic list report layouts: *simple content*, *multiple views*, a
 
 *Simple Content*
 
-In most cases, the content consists of just a [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) and a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview). If needed, provide an option to switch between the [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and a corresponding [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) view.
+In most cases, the content consists of just a [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) and a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview). If needed, provide an option to switch between the [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and a corresponding [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) view.
 
 *Multiple Views*
 For more complex scenarios, provide multiple views of the same content. Multiple views involve one or more of the following:
-- Showing the same [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), but with different columns.
-- Showing the same [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) in different pre-filtered states. These states are usually based on a status column, for example, items that are *Open*, *In Process*, or *Closed*. Make sure that the corresponding filter is not offered on the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/).
+- Showing the same [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), but with different columns.
+- Showing the same [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) in different pre-filtered states. These states are usually based on a status column, for example, items that are *Open*, *In Process*, or *Closed*. Make sure that the corresponding filter is not offered on the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/).
 - Differentiating between the items displayed in the content in some other fundamental way.
 There are two options for switching between different views:
-The first option is to replace the table [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) with a content switch. Use this approach if all views share the same sort and group states, as well as the same actions.
+The first option is to replace the table [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) with a content switch. Use this approach if all views share the same sort and group states, as well as the same actions.
 The content switch can be:
-- A [segmented button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) for up to three views
-- A [select control](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/select/) for more than three views, or if the number of views changes dynamically
-If you have both a [table title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) and a content switch, display the [table title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) first, then the content switch. Place both on the left side of the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Since the content switch is placed on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), the same actions are shown for all views.
-If you are using the content switch together with [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/), ensure that the [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) also reacts to the content switch. This can be done by:
-- Filtering the data that influences the display of the [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/)
+- A [segmented button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) for up to three views
+- A [select control](https://www.sap.com/design-system/fiori-design-web/ui-elements/select/) for more than three views, or if the number of views changes dynamically
+If you have both a [table title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) and a content switch, display the [table title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) first, then the content switch. Place both on the left side of the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Since the content switch is placed on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), the same actions are shown for all views.
+If you are using the content switch together with [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/), ensure that the [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) also reacts to the content switch. This can be done by:
+- Filtering the data that influences the display of the [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/)
 - Changing the measures and/or dimensions (for example, *View by Country/Region*, *View by Customer*, …)
-The second option for switching views is to show each view in a tab container of the [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/). Use this approach if all views show different states of the same data (sort states, group states, as well as item selection). Using tabs also allows you to offer different actions on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) for each view.
+The second option for switching views is to show each view in a tab container of the [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/). Use this approach if all views show different states of the same data (sort states, group states, as well as item selection). Using tabs also allows you to offer different actions on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) for each view.
 *Multiple Content*
-To support even more complex use cases, a list report floorplan can also contain multiple [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) that display different kinds of objects. The [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) settings are applied to all of these [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) in parallel. For example, a customer overview list report might display different [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) for invoices, deliveries, and overdue payments. All of these [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) can be filtered for a specific customer and a specific date.
-Display each [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) inside a tab container of an [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/). This also allows you to offer different actions on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) for each [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview).
+To support even more complex use cases, a list report floorplan can also contain multiple [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) that display different kinds of objects. The [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) settings are applied to all of these [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) in parallel. For example, a customer overview list report might display different [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) for invoices, deliveries, and overdue payments. All of these [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) can be filtered for a specific customer and a specific date.
+Display each [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) inside a tab container of an [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/). This also allows you to offer different actions on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) for each [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview).
 #### Icon Tab Bar
-Use the text-only version of the [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/). Display the number of items shown in the respective [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) on each tab (sap.m.IconTabFilter, property: count).
+Use the text-only version of the [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/). Display the number of items shown in the respective [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) on each tab (sap.m.IconTabFilter, property: count).
 
 #### Table Toolbar
-Display at least a table [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) (ideally with an item count) and icon-only [buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) for sorting, grouping, and column settings. Do not offer additional filter settings on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). For sort and group, show a [view settings dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/view-settings-dialog/) with just the corresponding features enabled. For column settings, show the [table personalization dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). If you need more extensive functionality (for example, grouping or sorting on several levels, tables with more than 20 columns), use the [P13n-Dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/) with just the corresponding feature enabled.
-If alternative visualizations are provided (such as [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/)), offer an additional view switch on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Triggering the switch replaces the current visualization with another one. If a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) need to be shown in parallel, offer a switch for the combined view.
-In rare cases, you can offer an additional layout [variant](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). The layout variant stores view settings like the column order and the sort and group settings. If you use a layout variant, do not store the [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) settings in the filter variant. Offer this additional layout [variant](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) only if there is a strong use case for switching filter and layout variants independently. If there is no strong use case, or you are unsure, do not use a layout [variant](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) at all.
+Display at least a table [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) (ideally with an item count) and icon-only [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) for sorting, grouping, and column settings. Do not offer additional filter settings on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). For sort and group, show a [view settings dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) with just the corresponding features enabled. For column settings, show the [table personalization dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). If you need more extensive functionality (for example, grouping or sorting on several levels, tables with more than 20 columns), use the [P13n-Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/) with just the corresponding feature enabled.
+If alternative visualizations are provided (such as [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/)), offer an additional view switch on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Triggering the switch replaces the current visualization with another one. If a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) and [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) need to be shown in parallel, offer a switch for the combined view.
+In rare cases, you can offer an additional layout [variant](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). The layout variant stores view settings like the column order and the sort and group settings. If you use a layout variant, do not store the [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) settings in the filter variant. Offer this additional layout [variant](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) only if there is a strong use case for switching filter and layout variants independently. If there is no strong use case, or you are unsure, do not use a layout [variant](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) at all.
 *Toolbar with a table title and layout variant*
 *Toolbar with additional actions*
 
-In addition, offer any other actions needed. Disable selection-dependent actions (such as *Delete*) if no items are selected, or if the action cannot be applied to the selected items. Always enable selection-independent actions (such as *Add*). To save space on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), group similar actions using a [menu button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#menu-button1). For example: | Do
+In addition, offer any other actions needed. Disable selection-dependent actions (such as *Delete*) if no items are selected, or if the action cannot be applied to the selected items. Always enable selection-independent actions (such as *Add*). To save space on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1). For example: | Do                                                          
 - *Release* and *Release with Conditions*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | ---
 - *Add Contact* and *Replace Contact*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 - *Edit Account* and *Edit Title*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-For more information on table/chart actions, see the guidelines for the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), the [chart toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).                                                       | *Table without the filter icon*
+For more information on table/chart actions, see the guidelines for the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), the [chart toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).                                                       | *Table without the filter icon*                                                                                       
 Don't
 *Table with a filter option*
 #### Table
 
-If there are no items to display, use the “no data” text of the corresponding [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview). Explain why the table is empty, and what the user needs to do to display items.
+If there are no items to display, use the “no data” text of the corresponding [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview). Explain why the table is empty, and what the user needs to do to display items.
 
 Examples:
 
@@ -599,7 +599,7 @@ Examples:
 - The filter was executed, but no items were found. This can also happen if the list report was opened by a related app, and the filter criteria were transferred automatically:
   *No data found. Try adjusting the filter settings.*
 
-If you are using a responsive table, always enable “[scroll](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#scroll) to load” behavior.
+If you are using a responsive table, always enable “[scroll](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#scroll) to load” behavior.
 
 #### Sticky Behavior
 
@@ -609,15 +609,15 @@ The icon tab bar, table/chart toolbar, and column headers of all table types mus
 
 There are three types of navigation at item level in the list report floorplan:
 
-- **Line item navigation**: If applicable, allow navigation to a detail view (usually an [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/)) at line item level. Show a navigation indicator (chevron icon) for each line item that provides a detail view. In a [list](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/), [tree](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree/), or [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/), clicking the line item triggers the navigation.
-  In a [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/), clicking the navigation indicator triggers the navigation.
-  Another option is to use a [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) as the identifier for the line item. This [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) triggers the navigation. Use this only if the navigation indicator is being used for a different target.
+- **Line item navigation**: If applicable, allow navigation to a detail view (usually an [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/)) at line item level. Show a navigation indicator (chevron icon) for each line item that provides a detail view. In a [list](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/), [tree](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree/), or [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/), clicking the line item triggers the navigation.
+  In a [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/), clicking the navigation indicator triggers the navigation.
+  Another option is to use a [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) as the identifier for the line item. This [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) triggers the navigation. Use this only if the navigation indicator is being used for a different target.
   Only show navigation indicators for target pages the user is authorized to access.
-- **Drilldown navigation**: If a line item contains aggregated data, allow navigation to a view that contains details for the aggregated amount. This is usually another list report. In this case, use a [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) to display the aggregated amount. If the [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) contains many columns with [links](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/), use the [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) options to provide different levels of highlighting.
-  In [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/), offer the drilldown navigation [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) in the popover for the chart element. In this case, also navigate to the corresponding list report to show the details.
-- **Cross navigation**: If a line item contains cross-references to other entities, such as people or business objects, use a [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) to display the corresponding data point in the [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization). Triggering the [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) opens a [quick view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/). Typically, the [quick view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/) displays basic details of the referenced object and a navigation [link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) to another page (usually an [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/)) or another app that shows the object details.
+- **Drilldown navigation**: If a line item contains aggregated data, allow navigation to a view that contains details for the aggregated amount. This is usually another list report. In this case, use a [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) to display the aggregated amount. If the [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) contains many columns with [links](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/), use the [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) options to provide different levels of highlighting.
+  In [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/), offer the drilldown navigation [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) in the popover for the chart element. In this case, also navigate to the corresponding list report to show the details.
+- **Cross navigation**: If a line item contains cross-references to other entities, such as people or business objects, use a [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) to display the corresponding data point in the [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization). Triggering the [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) opens a [quick view](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/). Typically, the [quick view](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/) displays basic details of the referenced object and a navigation [link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) to another page (usually an [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/)) or another app that shows the object details.
 
-> **Information:** **SAP Fiori Elements – Navigation to Classic UIs** If you need to navigate to classic UIs for create, display, or edit actions, see [Integration of Classic SAP UIs (SAP Fiori Elements List Report)](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/sap-products/sap-s/4hana-only/integration-of-classic-sap-uis-sap-fiori-elements-list-report). This article describes which UI elements and navigation flows to use in different scenarios.
+> **Information:** **SAP Fiori Elements – Navigation to Classic UIs** If you need to navigate to classic UIs for create, display, or edit actions, see [Integration of Classic SAP UIs (SAP Fiori Elements List Report)](https://www.sap.com/design-system/fiori-design-web/discover/sap-products/sap-s/4hana-only/integration-of-classic-sap-uis-sap-fiori-elements-list-report). This article describes which UI elements and navigation flows to use in different scenarios.
 
 #### Working Modes
 
@@ -632,10 +632,10 @@ When the user edits a list item in a filtered list, the changed item might no lo
 The app developer can choose the appropriate working mode for the app use case.
 
 #### Footer Toolbar
-Use the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) to display the [messaging button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-popover/) and finalizing actions. Only use the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) if finalizing actions for the whole page and/or the [message popover](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-popover/) are available.
-Always show the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) in edit mode.
-Hide actions that cannot be used at all (for example, if the user doesn’t have authorization). To save space on the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/), group similar actions using a [menu button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#menu-button1).
-For more information on finalizing actions, see the guidelines for the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/).
+Use the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) to display the [messaging button](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-popover/) and finalizing actions. Only use the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) if finalizing actions for the whole page and/or the [message popover](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-popover/) are available.
+Always show the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) in edit mode.
+Hide actions that cannot be used at all (for example, if the user doesn’t have authorization). To save space on the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1).
+For more information on finalizing actions, see the guidelines for the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/).
 ## Actions
 
 *Places for actions in the list report*
@@ -647,24 +647,24 @@ For more information on finalizing actions, see the guidelines for the [footer t
 
 ### 1. Global Actions
 
-Place actions that affect the entire page in the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/) in the header title (1). These include the following standard actions:
+Place actions that affect the entire page in the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) in the header title (1). These include the following standard actions:
 
-- *Show Filters* / *Hide Filters*: This [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) expands and collapses the header content. Show this [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) only if the list report contains a [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/).
-- *Share*: This [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) opens an [action sheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/action-sheet/) that contains actions like *Save as Tile* (if the [SAP Fiori Launchpad](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad) is available), *Send Email*, and *Share in SAP Jam* (if SAP Jam is available). Show the *Share* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) only if it makes sense for your application.
+- *Show Filters* / *Hide Filters*: This [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) expands and collapses the header content. Show this [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) only if the list report contains a [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/).
+- *Share*: This [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) opens an [action sheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/action-sheet/) that contains actions like *Save as Tile* (if the [SAP Fiori Launchpad](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad) is available), *Send Email*, and *Share in SAP Jam* (if SAP Jam is available). Show the *Share* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) only if it makes sense for your application.
 
-Hide actions that cannot be used at all (for example, because the user has no authorization). To save space on the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/), group similar actions using a [menu button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#menu-button1).
+Hide actions that cannot be used at all (for example, because the user has no authorization). To save space on the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1).
 
-Do not place actions that finalize the current process (“finalizing actions”) on the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/) of the header title, even if they affect the entire page.
+Do not place actions that finalize the current process (“finalizing actions”) on the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) of the header title, even if they affect the entire page.
 
-For more information on global actions, see the guidelines for the [header toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/).
+For more information on global actions, see the guidelines for the [header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/).
 
 ### 2. Table/Chart Actions
 
-Place actions that affect the content of a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) in the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) (2).
+Place actions that affect the content of a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) in the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) (2).
 
-> **Information:** When you use the [list](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/), [tree](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree/), or [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/), actions on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) move up out of the visible screen area when the user scrolls down.
+> **Information:** When you use the [list](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/), [tree](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree/), or [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/), actions on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) move up out of the visible screen area when the user scrolls down.
 
-If you are using an [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/), be aware that each tab contains its own table toolbar.
+If you are using an [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/), be aware that each tab contains its own table toolbar.
 
 #### When to Enable, Disable, or Hide Actions
 
@@ -674,7 +674,7 @@ Indicate whether an action is available. Some actions are always available (such
 
 - All *Add/Create* actions, unless the user needs to specify where in the table the new item should be added.
 - *Edit* actions that switch the entire table to edit mode (independent of the selected items).
-  If the user triggers the *Edit* button, replace it with *Save* and *Cancel* buttons (see [Editing the Whole Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/#option-2-editing-the-whole-table)).
+  If the user triggers the *Edit* button, replace it with *Save* and *Cancel* buttons (see [Editing the Whole Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#option-2-editing-the-whole-table)).
 - Item-dependent actions that can be applied to some or all of the selected items.
 
 *Disable* the following actions:
@@ -684,7 +684,7 @@ Indicate whether an action is available. Some actions are always available (such
 
 *Hide* actions that cannot be used at all (for example, because the user has no authorization).
 
-For more information, also see [UI Element States – Control States](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/ui-element-states#control-states).
+For more information, also see [UI Element States – Control States](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/ui-element-states#control-states).
 
 **Partial Processing**
 
@@ -696,13 +696,13 @@ If an action can’t be applied to all selected items, show a warning message **
 - Give a reason why the action can’t be applied to these items.
 - Let the user choose whether to apply the action to the remaining items anyway or cancel the action.
 
-[See an example here](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/#guidelines).
+[See an example here](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#guidelines).
 
 Note: In some scenarios, you might not be able to identify whether an action can be applied to all selected items before executing it. If the system is unable to apply the action to all items, show a message after executing the action.
 
 ##### Sort, Group, Personalization
 
-Decide if you need to provide a sorting, grouping or personalization for your use case. If you offer more than one of these actions, offer them as single actions. We recommend keeping them in the following order: *[Sort](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Group](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Personalization](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-46/ui-elements/table-bar/#personalization-generic).*
+Decide if you need to provide a sorting, grouping or personalization for your use case. If you offer more than one of these actions, offer them as single actions. We recommend keeping them in the following order: *[Sort](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Group](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Personalization](https://www.sap.com/design-system/fiori-design-web/v1-46/ui-elements/table-bar/#personalization-generic).*
 
 ##### Add/Create Items Using a Dialog
 
@@ -712,11 +712,11 @@ You can use this option for both draft and non-draft scenarios.
 
 ##### More Information
 
-For more information on table and chart actions, see the guidelines for the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), [chart toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).
+For more information on table and chart actions, see the guidelines for the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), [chart toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).
 
 ### 3. Line Item Actions
 
-In rare cases, actions that affect a single item can be placed directly inside the line item. Use this only for specific, frequently used tasks (3). If the same action can also be applied to several items at once, feel free to also place it on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Nevertheless, if you do so, reconsider whether you really need to offer the action at line item level. Examples of line item actions include:
+In rare cases, actions that affect a single item can be placed directly inside the line item. Use this only for specific, frequently used tasks (3). If the same action can also be applied to several items at once, feel free to also place it on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Nevertheless, if you do so, reconsider whether you really need to offer the action at line item level. Examples of line item actions include:
 
 - *Start/Stop* (a batch job)
 - *Approve* (an item)
@@ -726,7 +726,7 @@ Do not disable line item actions. If an action cannot be used, hide it. This can
 
 ### 4. Finalizing Actions
 
-Place actions that trigger the end of a process and affect the entire page in the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) (4).
+Place actions that trigger the end of a process and affect the entire page in the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) (4).
 
 Examples:
 
@@ -734,23 +734,23 @@ Examples:
 - *Cancel*
 - *Submit*
 
-Please be aware: Even if you are using the [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/), there is only one [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) for all tabs.
+Please be aware: Even if you are using the [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/), there is only one [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) for all tabs.
 
 Hide actions that cannot be used at all (for example, because the user has no authorization).
 
-For more information on finalizing actions, see the guidelines for the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/).
+For more information on finalizing actions, see the guidelines for the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/).
 
 ## Responsiveness
 
 In general, the list report floorplan is responsive. However, there are exceptions if the following controls are used:
 
-- [Grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), and [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/) are supported on **desktop and tablet devices only** so you cannot use them for mobile use cases.
+- [Grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), and [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/) are supported on **desktop and tablet devices only** so you cannot use them for mobile use cases.
 
-Instead, take an [adaptive approach](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/sap-design-system/vision-and-mission/responsiveness-adaptiveness#adaptive-approach):
+Instead, take an [adaptive approach](https://www.sap.com/design-system/fiori-design-web/discover/sap-design-system/vision-and-mission/responsiveness-adaptiveness#adaptive-approach):
 
 - - Create a new Fiori application with reduced complexity, not an exact match of the desktop application.
-  - With the new application, address the most important use cases for users in a mobile context. The responsive controls ([responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/), [list](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/) or [tree](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree/),) or a relevant control for your use case (for example a [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/) or the [category navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/) pattern) may suffice.
-- [Smart table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-table/): The smart table is a wrapper around the different existing [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) controls. If a [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/) is used inside the smart table, you will run into the limitation mentioned above.
+  - With the new application, address the most important use cases for users in a mobile context. The responsive controls ([responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/), [list](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/) or [tree](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree/),) or a relevant control for your use case (for example a [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/) or the [category navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/) pattern) may suffice.
+- [Smart table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/): The smart table is a wrapper around the different existing [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) controls. If a [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), or [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/) is used inside the smart table, you will run into the limitation mentioned above.
 
 For more details, see the respective guideline articles.
 
@@ -765,14 +765,14 @@ Carousel (full-width)
 ## Top Tips
 
 - Avoid loading list report page without any data, even if there are no mandatory filters.
-- Use only one [key identifier](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/#object-identifier) in the table.
-- If you are using the [icon tab bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/), place it beneath the filters.
+- Use only one [key identifier](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/#object-identifier) in the table.
+- If you are using the [icon tab bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/), place it beneath the filters.
 - In the icon tab bar, use text labels only (without icons).
-- Choose [selection controls](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/which-selection-control-to-use) that best fit your use case.
-- Make sure that columns in the table are [aligned correctly](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/).
-- Ensure that mandatory [filter](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#filters) fields always have default values.
+- Choose [selection controls](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/which-selection-control-to-use) that best fit your use case.
+- Make sure that columns in the table are [aligned correctly](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/).
+- Ensure that mandatory [filter](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#filters) fields always have default values.
 - Avoid using variant management for tables. Use the page variant instead.
-- Always enable [actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#when-to-enable-disable-or-hide-actions) like *Add, Create* or *Edit*. Once *Edit* is triggered, replace it with *Save* and *Cancel*.
+- Always enable [actions](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#when-to-enable-disable-or-hide-actions) like *Add, Create* or *Edit*. Once *Edit* is triggered, replace it with *Save* and *Cancel*.
 - Never place finalizing actions in the header toolbar, even if they affect the whole page.
 - When using the icon tab bar, be aware that each tab contains its own table toolbar.
 
@@ -1582,7 +1582,7 @@ allows the user to focus on the most important tasks, and view, filter, and reac
 - Content from different sources shows side by side – no
 Each task or topic is represented by a card (or content container). The overview page acts as a UI framework for organizing multiple cards on a single page.
 - Information can be visualized on cards in different
-The overview page is based on [SAP Fiori elements](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates)
+The overview page is based on [SAP Fiori elements](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates)
 technology, and uses annotated views of app data, meaning that the app content can be tailored to the domain or role. Different types of card allow you to visualize information in an
 attractive and efficient way.
 *Overview page*
@@ -1598,7 +1598,7 @@ attractive and efficient way.
 Default (col-1)
 
 #### SAP Fiori Launchpad Home Page, Overview Page, and Object Page
-The [launchpad home page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/home-page) contains **all of a user’s favorite apps** and offers access to them via [tiles](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tile/). This covers all the roles that a user might have, such as employee, manager, production worker, or quality manager.
+The [launchpad home page](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/home-page) contains **all of a user’s favorite apps** and offers access to them via [tiles](https://www.sap.com/design-system/fiori-design-web/ui-elements/tile/). This covers all the roles that a user might have, such as employee, manager, production worker, or quality manager.
 An overview page focuses on the **key tasks for a specific role**, and contains only the most frequently-used apps for that role. The overview page uses cards, which display more (preview) information than tiles because of their size, properties, and interaction areas. One card type also allows users to perform simple actions. Cards represent an entry-level view of application content.
 
 Default (col-2)
@@ -1629,7 +1629,7 @@ style
 
 Default (col-1)
 
-The overview page is always role-based. The user sees a heterogeneous set of information related to a specific business context and the tasks associated with a specific role. This is not the case with the [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/), which contains homogenous, object-based information.
+The overview page is always role-based. The user sees a heterogeneous set of information related to a specific business context and the tasks associated with a specific role. This is not the case with the [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/), which contains homogenous, object-based information.
 
 Default (col-2)
 
@@ -1667,19 +1667,19 @@ to the machines that the user is responsible for in the
 role of quality manager.
 ## Components
 
-The basic structure and appearance of the overview page is governed by the [dynamic page layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#components), and is divided into a header area and a content area.
-This enables you to use variant management, text, and a smart filter bar in the upper part of the screen (dynamic page header). The content of the overview page is presented using [cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/).
-Two different [layouts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/#overview-page-layout) are available, which determine the size and position of the cards: [fixed card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/) and [resizable card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/).
+The basic structure and appearance of the overview page is governed by the [dynamic page layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#components), and is divided into a header area and a content area.
+This enables you to use variant management, text, and a smart filter bar in the upper part of the screen (dynamic page header). The content of the overview page is presented using [cards](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/).
+Two different [layouts](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/#overview-page-layout) are available, which determine the size and position of the cards: [fixed card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/) and [resizable card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/).
 ### Dynamic Page
 
-The [dynamic page header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header) comprises the header title and expandable/collapsible header content. Three different header variants are available for overview pages.
+The [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header) comprises the header title and expandable/collapsible header content. Three different header variants are available for overview pages.
 
-In the overview page, the header content is used for the [smart filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) with the live update mode (variant 1 and variant 2): the results are updated immediately whenever the user changes a filter field. As a result, there is no *Go* button for the filter bar.
+In the overview page, the header content is used for the [smart filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) with the live update mode (variant 1 and variant 2): the results are updated immediately whenever the user changes a filter field. As a result, there is no *Go* button for the filter bar.
 
 Users can expand/collapse and pin the header content with the two icon buttons below the smart filter bar:
 
-1. [Expand/collapse header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature): :slim-arrow-down: or :slim-arrow-up:
-2. [Pin/unpin header content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content): :pushpin-off:
+1. [Expand/collapse header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#expandcollapse-header-feature): :slim-arrow-down: or :slim-arrow-up:
+2. [Pin/unpin header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content): :pushpin-off:
 
 #### Filter Summary
 
@@ -1718,10 +1718,10 @@ The overview page layout describes the position, size, and characteristics of ca
 
 There are two layout variants:
 
-- [Fixed card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/)
-- [Resizable card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/)
+- [Fixed card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/)
+- [Resizable card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/)
 
-Only place [cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/) on the overview page. Never add [tiles](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tile/).
+Only place [cards](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/) on the overview page. Never add [tiles](https://www.sap.com/design-system/fiori-design-web/ui-elements/tile/).
 
 #### Fixed Card Layout vs. Resizable Card Layout
 
@@ -1748,14 +1748,14 @@ Maximum of 5 card columns (letterboxing)
 
 ### Personalized Selection of Cards
 
-Users can also hide cards. The corresponding setting is in the [user actions menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu) under *Manage Cards*. A dialog appears on the overview page, and lists the different card names. Users can opt to show or hide the cards using a [switch control](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/switch/). *Restore* reinstates the default setup. The personalized setup stays until the user next changes it.
+Users can also hide cards. The corresponding setting is in the [user actions menu](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu) under *Manage Cards*. A dialog appears on the overview page, and lists the different card names. Users can opt to show or hide the cards using a [switch control](https://www.sap.com/design-system/fiori-design-web/ui-elements/switch/). *Restore* reinstates the default setup. The personalized setup stays until the user next changes it.
 
 Each overview page app has its own *Manage Cards* setting. Users who work with several overview pages can personalize the cards shown for each one.
 
 *Overview page – 'Manage Cards' dialog after initial loading*          |
 ## Behavior and Interaction
 
-As for any other SAP Fiori app, users open overview page apps by selecting a tile on the [SAP Fiori launchpad home page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/home-page), or by bookmarking the direct link in a browser. From the overview page the user decides which issues need attention, and navigates via cards to the relevant SAP Fiori apps. In addition, users can also access the [navigation menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/#navigation-menu) in the shell bar, which allows fast and easy navigation to other apps. The overview page supports navigation to both SAP Fiori and non-SAP Fiori apps. For SAP Fiori apps, it uses intent-based navigation. Non-SAP Fiori apps open in a new browser window.
+As for any other SAP Fiori app, users open overview page apps by selecting a tile on the [SAP Fiori launchpad home page](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/home-page), or by bookmarking the direct link in a browser. From the overview page the user decides which issues need attention, and navigates via cards to the relevant SAP Fiori apps. In addition, users can also access the [navigation menu](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/#navigation-menu) in the shell bar, which allows fast and easy navigation to other apps. The overview page supports navigation to both SAP Fiori and non-SAP Fiori apps. For SAP Fiori apps, it uses intent-based navigation. Non-SAP Fiori apps open in a new browser window.
 
 In the screen flow, always position the overview page app between the SAP Fiori launchpad home page and the SAP Fiori app. The overview page doesn’t replace the SAP Fiori launchpad home page. Never start overview page apps from another SAP Fiori app.
 
@@ -1784,23 +1784,23 @@ Cards are containers for app content, and represent an entry-level view of the m
 
 Cards can display different types of content. They can show a chart, a list, a table, informative text, or a combination of two elements. Cards can also vary in size, depending on the selected [layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/#overview-page-layout). However, cards never have editable fields.
 
-When designing cards, make sure that you define and format the texts on all the cards consistently. Check the [UI text guidelines for the overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/overview-page-ui-text-guidelines) for details.
+When designing cards, make sure that you define and format the texts on all the cards consistently. Check the [UI text guidelines for the overview page](https://www.sap.com/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/overview-page-ui-text-guidelines) for details.
 
-For more information about the [cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/) and [card types](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/#card-types) available for the overview page, see the dedicated topics:
+For more information about the [cards](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/) and [card types](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-card/#card-types) available for the overview page, see the dedicated topics:
 
-- [Analytical Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-card/)
-- [List Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/)
-- [Bar Chart List Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/#bar-chart-list-card)
-- [Link List Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/#link-list-card)
-- [Table Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-table-card/)
-- [Stack Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-stack-card-quick-view-card/)
-- [Custom Card](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-custom-cards/)
+- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/)
+- [List Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/)
+- [Bar Chart List Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/#bar-chart-list-card)
+- [Link List Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-list-cards/#link-list-card)
+- [Table Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-table-card/)
+- [Stack Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-stack-card-quick-view-card/)
+- [Custom Card](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/cards/overview-page-custom-cards/)
 
-> **Information:** Please note that the [integration cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/cards/) cannot be consumed by the overview page.
+> **Information:** Please note that the [integration cards](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/) cannot be consumed by the overview page.
 
 ## Responsiveness
 
-The overview page is fully responsive and can accommodate typical laptop screens as well as larger desktop monitors. The responsive behavior differs for the two layout types – [fixed card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/#responsiveness) and the [resizable card layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/#responsiveness).
+The overview page is fully responsive and can accommodate typical laptop screens as well as larger desktop monitors. The responsive behavior differs for the two layout types – [fixed card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/overview-page-fixed-card-layout/#responsiveness) and the [resizable card layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page-ovp/resizable-card-layout-overview-page/#responsiveness).
 
 Both feature responsive (collapsible) “columns” of cards that can scale all the way down to tablet or phone screen sizes. For more information on each card type, follow the respective links.
 
@@ -1830,25 +1830,25 @@ Carousel (full-width)
 
 All SAP Fiori floorplans use the dynamic page, or are visually aligned to look the same. For detailed guidance, see the corresponding floorplan articles.
 The following floorplans use the dynamic page:
-- [Object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#components)
-- [Analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#basic-layout)
-- [List report](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#components)
-- [Overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/#dynamic-page)
-- [Wizard](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/wizard/)
-- [Worklist](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/#components)
+- [Object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#components)
+- [Analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#basic-layout)
+- [List report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#components)
+- [Overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/#dynamic-page)
+- [Wizard](https://www.sap.com/design-system/fiori-design-web/ui-elements/wizard/)
+- [Worklist](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/#components)
 ## When to Use
 
 ### Use the dynamic page if:
 
-- You want to build a freestyle application that uses the foundation layout components for SAP Fiori pages, such as the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header) and the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#footer-toolbar). Also see the related [semantic page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/semantic-page/).
-- You want to build a simple [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#navigation-bar-optional) with only one section.
-- You want to represent your application in full screen. Also the combination within the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#Combining) is possible.
+- You want to build a freestyle application that uses the foundation layout components for SAP Fiori pages, such as the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header) and the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#footer-toolbar). Also see the related [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/).
+- You want to build a simple [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#navigation-bar-optional) with only one section.
+- You want to represent your application in full screen. Also the combination within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#Combining) is possible.
 
 ### Do not use the dynamic page if:
 
-- You are planning to use [SAP Fiori elements](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates), such as the [list report](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), [overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/), or [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/). These floorplans already incorporate the dynamic page.
-- You want to implement an [initial page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/) or an [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#navigation-bar-optional) floorplan with complex content and several sections. These floorplans only use the dynamic page header.
-- You only need to display a small amount of information. In this case, use a [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/) instead. If you can’t avoid using the dynamic page, use [letterboxing](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/letter-boxing/) to mitigate the issue.
+- You are planning to use [SAP Fiori elements](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates), such as the [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), [overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/), or [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/). These floorplans already incorporate the dynamic page.
+- You want to implement an [initial page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/) or an [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#navigation-bar-optional) floorplan with complex content and several sections. These floorplans only use the dynamic page header.
+- You only need to display a small amount of information. In this case, use a [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/) instead. If you can’t avoid using the dynamic page, use [letterboxing](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/letter-boxing/) to mitigate the issue.
 
 ### Dynamic Page vs. Semantic Page
 
@@ -1856,14 +1856,14 @@ The dynamic page is a skeleton structure that comes with empty content container
 
 This basic structure can be “filled” with content elements in three ways:
 
-- **Automatically**: If you are using an [SAP Fiori element floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates), the content of the dynamic page is provided out of the box.
-- **Via the semantic page (recommended for freestyle apps)**: If you are creating a floorplan from scratch, you can use the [semantic page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/semantic-page/) (`sap.f.semanticPage`) to create a freestyle page. The semantic page is a separate control that comes with built-in logic for adding predefined content elements to the page, such as a title, global actions, and a footer toolbar. Using the semantic page significantly reduces the development effort for app teams, and ensures that the header and footer content is structured consistently.
+- **Automatically**: If you are using an [SAP Fiori element floorplan](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/smart-templates), the content of the dynamic page is provided out of the box.
+- **Via the semantic page (recommended for freestyle apps)**: If you are creating a floorplan from scratch, you can use the [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/) (`sap.f.semanticPage`) to create a freestyle page. The semantic page is a separate control that comes with built-in logic for adding predefined content elements to the page, such as a title, global actions, and a footer toolbar. Using the semantic page significantly reduces the development effort for app teams, and ensures that the header and footer content is structured consistently.
   Note that in this case, the app developer uses only the semantic page control (which already embeds the dynamic page), and not the dynamic page control itself.
 - **Manually**: Technically, it’s possible to build the dynamic page from scratch. However, implementing the dynamic page manually is a significant development effort! Only consider this option in exceptional cases (for example, if you have special requirements for a freestyle app that cannot be implemented using the preconfigured semantic page control).
 
 ## Components
 
-Like all layouts, the dynamic page is below the [shell bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/) of the SAP Fiori launchpad, which is always at the very top. The dynamic page consists of the following areas:
+Like all layouts, the dynamic page is below the [shell bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/) of the SAP Fiori launchpad, which is always at the very top. The dynamic page consists of the following areas:
 
 1. [Dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header), comprising the header title (1a) and the expandable/collapsible header content (1b)
 2. Title
@@ -1878,7 +1878,7 @@ Carousel (full-width)
 
 ### Dynamic Page Header
 
-The dynamic [page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/page-header/) contains the [header title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) (mandatory) and the [header content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) (optional).
+The dynamic [page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/page-header/) contains the [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) (mandatory) and the [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) (optional).
 
 #### Header Title
 
@@ -1889,28 +1889,28 @@ The header title bar (`sap.f.DynamicPageTitle`) always contains one of the follo
 *Mandatory Elements*
 
 - **Title** (1): The title is located on the left of the header title bar, and is always visible. The title can contain one of the following components:
-  - [Title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) (text)
-  - [Link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/)
-  - [Variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/)
-  - [Input field](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/which-selection-control-to-use) (for the [initial page)](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/)
+  - [Title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) (text)
+  - [Link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/)
+  - [Variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/)
+  - [Input field](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/which-selection-control-to-use) (for the [initial page)](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/)
 
 *Optional Elements*
 
 - **Subtitle/summary** (2)
-  Placement: Always below the title. The subtitle is often used to summarize the most important information in the collapsed header content. For example, if the header area contains a filter (as in a [list report](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), or [overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/)), the subtitle can be used to display the “Filtered By” information.
+  Placement: Always below the title. The subtitle is often used to summarize the most important information in the collapsed header content. For example, if the header area contains a filter (as in a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), or [overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/)), the subtitle can be used to display the “Filtered By” information.
 - **Breadcrumb** (3)
-  Placement: Above the title. Depending on the floorplan and use case, you can add [breadcrumb](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/breadcrumb/) navigation. The breadcrumb is located above the header title, and is primarily used to display the hierarchy of subpages within an object page.
-  Note that in the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), the breadcrumb is only available in full screen mode, and only if just one column is visible.
+  Placement: Above the title. Depending on the floorplan and use case, you can add [breadcrumb](https://www.sap.com/design-system/fiori-design-web/ui-elements/breadcrumb/) navigation. The breadcrumb is located above the header title, and is primarily used to display the hierarchy of subpages within an object page.
+  Note that in the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), the breadcrumb is only available in full screen mode, and only if just one column is visible.
 - **Key information** (4)
   Placement: In the middle area, but left-aligned. Floorplans can also contain key information, such as text, mini facets, and KPI tags.
-  Note that currently, KPI tags are only used within the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and [worklist](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/) floorplans.
+  Note that currently, KPI tags are only used within the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and [worklist](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/) floorplans.
 - **Global actions** (5)
-  Placement: Global actions for the entire floorplan appear on the right-hand side of the header title bar. Always offer the actions as [buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/), visualized either as text or icons. For more information, see [Header Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/#business-actions). In the collapsed mode, the header title offers the same actions as in the expanded mode and keeps them actionable.
+  Placement: Global actions for the entire floorplan appear on the right-hand side of the header title bar. Always offer the actions as [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/), visualized either as text or icons. For more information, see [Header Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/#business-actions). In the collapsed mode, the header title offers the same actions as in the expanded mode and keeps them actionable.
 - **Layout actions** (6)
-  Placement: Typical layout actions are the *Close*, *Full Screen*, or *Exit Full Screen* icons, which are mainly offered by the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Depending on the screen size, the layout actions are placed either on the very right of the global actions toolbar, separated by a divider line, or above the global actions (see more in the [Responsiveness](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#responsiveness) section). Note that the dynamic page only provides the area for the layout actions. The **navigation actions themselves are defined separately** (for example, using the [semantic page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/semantic-page/)).
+  Placement: Typical layout actions are the *Close*, *Full Screen*, or *Exit Full Screen* icons, which are mainly offered by the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Depending on the screen size, the layout actions are placed either on the very right of the global actions toolbar, separated by a divider line, or above the global actions (see more in the [Responsiveness](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#responsiveness) section). Note that the dynamic page only provides the area for the layout actions. The **navigation actions themselves are defined separately** (for example, using the [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/)).
 
 > **Guideline:** - Do not remove or disable the actions within the global action toolbar when the header content is collapsed.
-- In the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), ensure that the icons for the *Close* or *Full Screen* / *Exit Full Screen* actions always stay on the very right. Their position then remains stable, even if other actions are added (such as the [paging buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/header-toolbar/#paging-layout) :slim-arrow-up: and :slim-arrow-down: ). The *Close* and *Full Screen* / *Exit Full Screen* actions must never move into the overflow.
+- In the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), ensure that the icons for the *Close* or *Full Screen* / *Exit Full Screen* actions always stay on the very right. Their position then remains stable, even if other actions are added (such as the [paging buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/#paging-layout) :slim-arrow-up: and :slim-arrow-down: ). The *Close* and *Full Screen* / *Exit Full Screen* actions must never move into the overflow.
 
 #### Header Content
 
@@ -1924,7 +1924,7 @@ When the dynamic page header collapses, the header content area is hidden. If th
 
 *Dynamic page - Header features*
 
-The header features (3) allow users to control the visibility of [header content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-content) using two icon buttons at bottom of the header content area:
+The header features (3) allow users to control the visibility of [header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-content) using two icon buttons at bottom of the header content area:
 
 1. [Expand/collapse header](#clicking-the-expandcollapse-header-button): :slim-arrow-down: or :slim-arrow-up:
 2. [Pin/unpin header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content): :pushpin-off:
@@ -1933,11 +1933,11 @@ The header features (3) allow users to control the visibility of [header content
 
 *Dynamic page - Footer toolbar*
 
-The [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) (`sap.m.Toolbar`) is an optional part of the dynamic page. You can use it to offer closing or finalizing actions.
+The [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) (`sap.m.Toolbar`) is an optional part of the dynamic page. You can use it to offer closing or finalizing actions.
 
 ### Combining the Dynamic Page with the Flexible Column Layout
 
-The layout of the dynamic page is responsive and optimized for use within a [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Each column (1, 2, 3) can contain its own dynamic page with a different floorplan, depending on the use case.
+The layout of the dynamic page is responsive and optimized for use within a [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Each column (1, 2, 3) can contain its own dynamic page with a different floorplan, depending on the use case.
 
 *Dynamic page inside the flexible column layout*
 
@@ -1964,7 +1964,7 @@ Carousel (full-width)
 
 #### Snap on Click
 
-The snap on click pattern is another way of expanding and collapsing the [header content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content). The user can collapse the header without scrolling, and expand it again even when it has been collapsed by scrolling down. Two interaction variants are offered, which always appear in combination: clicking the header title and clicking the *Expand Header / Collapse Header* icon button in the header features area.
+The snap on click pattern is another way of expanding and collapsing the [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content). The user can collapse the header without scrolling, and expand it again even when it has been collapsed by scrolling down. Two interaction variants are offered, which always appear in combination: clicking the header title and clicking the *Expand Header / Collapse Header* icon button in the header features area.
 
 Again, the interaction pattern works only in combination with expandable/collapsible header content. It can be combined with [snap on scroll](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#snap-on-scroll), but does not have to be.
 
@@ -1994,7 +1994,7 @@ Carousel (full-width)
 
 #### Special Case: No Page Scrolling Possible
 
-The following special case applies for pages containing desktop-centric tables, such as the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/), [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/), or [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/).
+The following special case applies for pages containing desktop-centric tables, such as the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/), [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/), or [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/).
 
 Because these tables use up all of the available screen space, there should not be a vertical scroll function, and hence no [snap on scroll](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#snap-on-scroll). In this special case, an explicit interaction via the expand/collapse header button is required to expand or collapse the content area. The [pin feature](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content) is obsolete and is not provided.
 
@@ -2037,20 +2037,20 @@ style
 
 The dynamic page offers considerable freedom and flexibility. In addition, the dynamic page header and the footer toolbar are designed to adapt automatically to small, medium, and large screen sizes.
 
-The **title** (`sap.m.Title`) and **subtitle** (`sap.m.Text`) on the left truncate in collapsed mode to save vertical space, and wrap in expanded mode to offer the full text. This behavior needs to come from the respective controls for the [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) and [subtitle](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/text/). Overall, we recommend showing a maximum of 2 lines of text in collapsed mode. This prevents a disproportionate header height, especially on mobile devices if no [summary line](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#summary-line) is used. The 2 lines can either be a combined title and subtitle, or a longer wrapping title. For more information, see [wrapping and truncating text](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/wrapping-and-truncating-text).
+The **title** (`sap.m.Title`) and **subtitle** (`sap.m.Text`) on the left truncate in collapsed mode to save vertical space, and wrap in expanded mode to offer the full text. This behavior needs to come from the respective controls for the [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) and [subtitle](https://www.sap.com/design-system/fiori-design-web/ui-elements/text/). Overall, we recommend showing a maximum of 2 lines of text in collapsed mode. This prevents a disproportionate header height, especially on mobile devices if no [summary line](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#summary-line) is used. The 2 lines can either be a combined title and subtitle, or a longer wrapping title. For more information, see [wrapping and truncating text](https://www.sap.com/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/wrapping-and-truncating-text).
 
 **Key information,** such as a **KPI** (middle area, left aligned), stays as long as possible before it moves into the overflow.
 
-**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the overflow menu from right to left.
+**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://www.sap.com/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the overflow menu from right to left.
 
 **Layout actions:** The dynamic page offers a specific area for layout actions, which reacts to the predefined breakpoint of 1280 px:
 
 - Less than 1280 px: Navigation actions are placed in a separate row above the global actions.
 - 1280 px or more: Navigation actions are placed to the right of the global actions on the same line.
 
-This breakpoint corresponds to the page width and not to the window width. Therefore it doesn’t matter whether the page is used in the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), on a desktop device, or on a mobile device.
+This breakpoint corresponds to the page width and not to the window width. Therefore it doesn’t matter whether the page is used in the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), on a desktop device, or on a mobile device.
 
-[Letterboxing](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/letter-boxing/) limits the width of the content area to 1280 px. This prevents the app content from becoming too “stretched” on wide screens, and optimizes readability. Letterboxing can be used together with the dynamic page if the use case requires it. However, most business apps offer so much content that the page is typically shown across the entire screen, without letterboxing.
+[Letterboxing](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/letter-boxing/) limits the width of the content area to 1280 px. This prevents the app content from becoming too “stretched” on wide screens, and optimizes readability. Letterboxing can be used together with the dynamic page if the use case requires it. However, most business apps offer so much content that the page is typically shown across the entire screen, without letterboxing.
 
 #### Size L
 
@@ -2088,7 +2088,7 @@ style
 
 ## Examples
 
-The dynamic page is a generic control. The content of both the header and the page differs from floorplan to floorplan. Here are some examples showing the most frequently-used variants for each type of floorplan. For detailed guidance, see the corresponding floorplan guidelines ([analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), [overview page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/overview-page/), [list report](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [worklist](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/#dpiwlf), [initial page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/), [wizard](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/wizard/)).
+The dynamic page is a generic control. The content of both the header and the page differs from floorplan to floorplan. Here are some examples showing the most frequently-used variants for each type of floorplan. For detailed guidance, see the corresponding floorplan guidelines ([analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/), [overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/), [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [worklist](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/#dpiwlf), [initial page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/), [wizard](https://www.sap.com/design-system/fiori-design-web/ui-elements/wizard/)).
 
 #### Floorplan Examples
 
@@ -2096,11 +2096,11 @@ Carousel (full-width)
 
 ## Top Tips
 
-- Always use a [header title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) – either as a text or link, or by including variant management. For the [initial page floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), use an input field.
-- Use the [header title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) and [header content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) to provide the most relevant information and actions for your use case.
-- Only use KPI tags within the [analytical list page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and [worklist](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/) floorplans.
-- Do not remove or disable the [actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) within the global action toolbar when the header content is collapsed.
-- Make sure that the [layout actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) in the flexible column layout are displayed correctly and never get hidden in the overflow.
+- Always use a [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) – either as a text or link, or by including variant management. For the [initial page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), use an input field.
+- Use the [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) and [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) to provide the most relevant information and actions for your use case.
+- Only use KPI tags within the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and [worklist](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/) floorplans.
+- Do not remove or disable the [actions](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) within the global action toolbar when the header content is collapsed.
+- Make sure that the [layout actions](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) in the flexible column layout are displayed correctly and never get hidden in the overflow.
 - Start your application in [expanded mode](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#starting-in-expanded-or-collapsed-mode) if users need further content or adjustment options to get started.
 - Offer the [pin feature](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content) whenever users may need to fix the header content while scrolling through the page content.
 - Activate the [summary line](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#summary-line) on smartphones to help users focus on the page content.

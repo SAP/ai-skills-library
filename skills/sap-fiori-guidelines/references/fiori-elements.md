@@ -194,7 +194,7 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 The SAP Fiori elements list report template supports the three content area layouts detailed below.
 
-For design information, see [General Layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#general-layout) and the links below.
+For design information, see [General Layout](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/#general-layout) and the links below.
 
 ## Simple Content Layout
 
@@ -515,7 +515,7 @@ With SAP Fiori elements, the worklist is a simplified list report without a filt
 
 The worklist features and settings that differ from those in the list report are detailed below.
 
-For design information, see the [Worklist Floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/work-list/) guidelines and the links below.
+For design information, see the [Worklist Floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/) guidelines and the links below.
 
 ## Feature Availability
 
@@ -564,10 +564,10 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 The SAP Fiori elements object page template supports the features and settings for the object page content area detailed below.
 
-For design information, see the [Object Page Floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
+For design information, see the [Object Page Floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
 
-> **Warning:** **Always** build the object page using the [dynamic page header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
-Set the [shellbar page title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
+> **Warning:** **Always** build the object page using the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
+Set the [shellbar page title](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
 **Do not** use the current implementation of the “page view management” feature in SAP Fiori elements. This feature is technically available for object pages, but we are still working on the final design.
 
 ## Feature Availability
@@ -576,32 +576,32 @@ Table
 
 #### Content Area
 
-[Draft Object Validation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#draft-object-validation)
+[Draft Object Validation](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#draft-object-validation)
 Users can trigger the validation by pressing the Enter key while their cursor is in a field on the object or subobject page.
 
-[Navigation Bar: Anchor Bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
+[Navigation Bar: Anchor Bar](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
 
-[Navigation Bar: Tab Bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
+[Navigation Bar: Tab Bar](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
 
-[Sections and Subsections](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-and-subsections)
+[Sections and Subsections](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-and-subsections)
 
-[Reuse Components as Sections](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#reuse-components-as-sections)
+[Reuse Components as Sections](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#reuse-components-as-sections)
 
 #### Subsections
 
 Link
-With SAP Fiori elements for OData V4, you can display an [icon or image with the link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/#link-with-icon).
+With SAP Fiori elements for OData V4, you can display an [icon or image with the link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/#link-with-icon).
 With SAP Fiori elements for OData V2, the default link shows the text and ID. You can remove the text or the ID.
 
 [Contact Facets](https://sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#contact-facets)
 
-[Tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#tables)
+[Tables](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#tables)
 
-[Charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#charts)
+[Charts](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#charts)
 
-[Views for Tables and Charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#views-for-tables-and-charts)
+[Views for Tables and Charts](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#views-for-tables-and-charts)
 
-[Address](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#address)
+[Address](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#address)
 
 Display of Related Properties Together
 The properties can also display as links.
@@ -609,31 +609,31 @@ The properties can also display as links.
 [Forms](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#forms)
 The number of columns in a form depends on the screen size. With SAP Fiori elements for OData V2 you can change the number of columns for an extra large screen size.
 
-[Text Control](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#text-control)
+[Text Control](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#text-control)
 You can:
 - Change the maximum
 - Enable growing mode
 - Show users the number of characters allowed in the text area
 
-[File Upload](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#file-upload)
+[File Upload](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#file-upload)
 
-[Dynamic Side Content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#dynamic-side-content)
+[Dynamic Side Content](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#dynamic-side-content)
 
 #### Subsection Behavior
 
-[Subsection Starts Loading After the Object Page Elements Are Loaded](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#subsection-loading-behavior)
+[Subsection Starts Loading After the Object Page Elements Are Loaded](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#subsection-loading-behavior)
 
-[Adjustment of the Width for Content Display in a Subsection](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#width-for-content-display-in-a-subsection)
+[Adjustment of the Width for Content Display in a Subsection](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#width-for-content-display-in-a-subsection)
 
 #### Content Visibility
 
-[Visible Sections, Subsections, Quickviews, and Tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
+[Visible Sections, Subsections, Quickviews, and Tables](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
 
-[Hiding Section, Subsection, Quickview and Table Content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
+[Hiding Section, Subsection, Quickview and Table Content](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
 
-[User-Controlled Visibility with *Show More/Show Less*](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#usercontrolled-visibility)
+[User-Controlled Visibility with *Show More/Show Less*](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#usercontrolled-visibility)
 
-[Visible Smart Form Fields](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#visibility-of-smart-form-fields)
+[Visible Smart Form Fields](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#visibility-of-smart-form-fields)
 
 \
 ## Content Area
@@ -644,7 +644,7 @@ By default, data validation for the object page happens only when the users save
 
 They can trigger data validation by pressing the **Enter** key while their cursor is in a field on the object or subobject page.
 
-For more information, see: [Form Field Validation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/form-field-validation/)
+For more information, see: [Form Field Validation](https://www.sap.com/design-system/fiori-design-web/ui-elements/form-field-validation/)
 
 ### Navigation Bar
 
@@ -688,7 +688,7 @@ To minimize both the number of titles displayed and redundancies among the title
 - When a section or subsection contains a single table or chart control, only the control title is displayed, but its value is replaced by the section or subsection title.
 - For sections or subsections that contain a single text area, with SAP Fiori elements for OData V4, application teams can enable an option to display the section or subsection title instead of the text area label when the object page is in display mode. With the option enabled, the label is only displayed in edit mode if the field is mandatory.
 
-For more information, see: [Sections and Subsections](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#sections).
+For more information, see: [Sections and Subsections](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#sections).
 
 ### Reuse Components as Sections
 
@@ -707,9 +707,9 @@ For applications with Microsoft Team integration, the contact card and the quick
 
 For more information, see:
 
-- [Smart Link](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-link/)
-- [Quick View](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/)
-- [Quick View Examples](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/#quick-view-examples)
+- [Smart Link](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-link/)
+- [Quick View](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/)
+- [Quick View Examples](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/#quick-view-examples)
 
 ### Tables
 
@@ -717,7 +717,7 @@ You can include a table in a subsection.
 
 When a table is the only content in a subsection, the subsection title is not displayed. Instead, the title of the table shows the value assigned to the subsection title.
 
-For more information on SAP Fiori elements capabilities for tables, see the articles under SAP Fiori Elements: Table, starting with [Table Types](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements).
+For more information on SAP Fiori elements capabilities for tables, see the articles under SAP Fiori Elements: Table, starting with [Table Types](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements).
 
 ### Charts
 
@@ -739,7 +739,7 @@ Charts are only supported for business objects or services that are **not draft 
 
 You can define a chart for a draft-enabled business object. The chart only displays active data, not data entered into an unsaved draft record.
 
-For more information, see [Chart (VizFrame)](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/).
+For more information, see [Chart (VizFrame)](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/).
 
 For more information on chart options, see Chart.
 
@@ -752,7 +752,7 @@ You can turn on views for:
 - All the tables and charts on the page
 - Individual tables and charts
 
-For more information, see [Views (Variant Management)](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/).
+For more information, see [Views (Variant Management)](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/).
 
 ### Address
 
@@ -764,8 +764,8 @@ You can add one or more address fields:
 
 For more information, see:
 
-- [Quick View](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/)
-- [Quick View Examples](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/#quick-view-examples)
+- [Quick View](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/)
+- [Quick View Examples](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/#quick-view-examples)
 
 ### Display of Related Properties Together
 
@@ -866,8 +866,8 @@ With this feature, the subsection toolbar contains a *Show Details/Hide Details*
 
 For more information, see:
 
-- [Dynamic Side Content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dynamic-side-content/)
-- Object Page: [Dynamic Side Content](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-side-content)
+- [Dynamic Side Content](https://www.sap.com/design-system/fiori-design-web/ui-elements/dynamic-side-content/)
+- Object Page: [Dynamic Side Content](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-side-content)
 
 > **Hint:** For more information, see [Adding Dynamic Side Content to Object Page Sections](https://ui5.sap.com/#/topic/8e01a463d3984bfa8b23c2270d40e38c).
 
@@ -914,7 +914,7 @@ According to the importance assigned to the field, it is displayed as follows:
 - Medium: On large and medium screens only.
 - Low: On large screens only
 
-For more information, see [Responsiveness](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#responsiveness2).
+For more information, see [Responsiveness](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#responsiveness2).
 
 ---
 
@@ -939,10 +939,10 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 The SAP Fiori elements object page template supports the features and settings for the object page footer detailed below.
 
-For design information, see the [Object Page Floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
+For design information, see the [Object Page Floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
 
-> **Warning:** **Always** build the object page using the [dynamic page header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
-Set the [shellbar page title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
+> **Warning:** **Always** build the object page using the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
+Set the [shellbar page title](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
 **Do not** use the current implementation of the “page view management” feature in SAP Fiori elements. This feature is technically available for object pages, but we are still working on the final design.
 
 ## Feature Availability
@@ -951,32 +951,32 @@ Table
 
 #### Footer Bar Actions
 
-[Finalizing Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#finalizing-actions)
+[Finalizing Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#finalizing-actions)
 
 Create
 
-[Save](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
+[Save](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
 
-[Close on Save](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
+[Close on Save](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
 
-[Save and Edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-edit)
+[Save and Edit](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-edit)
 elements for OData V2 only
 
-[Save and Next](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-next)
+[Save and Next](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-next)
 
-[Apply](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#apply)
+[Apply](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#apply)
 applications only
 
-[Message Popover Button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button)
+[Message Popover Button](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button)
 
-[Discard Draft](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#discard-draft)
+[Discard Draft](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#discard-draft)
 
-[Cancel](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#cancel)
+[Cancel](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#cancel)
 handling
 
-[Enabling / Disabling of Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#enabling-disabling-of-actions)
+[Enabling / Disabling of Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#enabling-disabling-of-actions)
 
-[Keyboard Shortcuts for Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#keyboard-shortcuts-for-actions)
+[Keyboard Shortcuts for Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#keyboard-shortcuts-for-actions)
 
 ## Footer Bar Actions
 
@@ -997,8 +997,8 @@ Note that developers may call these actions determining actions.
 For more information, see:
 
 - Footer Toolbar
-- [Action Placement: Guidelines for the Footer Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#guidelines-for-the-footer-toolbar)
-- [Footer Toolbar Examples of Action Placement](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#footer-toolbar-examples-of-action-placement)
+- [Action Placement: Guidelines for the Footer Toolbar](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#guidelines-for-the-footer-toolbar)
+- [Footer Toolbar Examples of Action Placement](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#footer-toolbar-examples-of-action-placement)
 
 ### Save
 
@@ -1016,7 +1016,7 @@ With the *Save and Edit* action, users save current changes and stay on the obje
 
 ### Save and Next
 
-This action is enabled with SAP Fiori elements for OData V2 when the [direct edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-rows-sap-fiori-elements-2#direct-edit) feature is enabled in the corresponding list report.
+This action is enabled with SAP Fiori elements for OData V2 when the [direct edit](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-rows-sap-fiori-elements-2#direct-edit) feature is enabled in the corresponding list report.
 
 With the *Save and Next* action, users save current changes and navigate to the next editable object in the list report.
 
@@ -1042,7 +1042,7 @@ With SAP Fiori elements for OData V2, the messages in the message popover are gr
 
 For more information, see:
 
-- [Message Popover Button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-popover/#message-button)
+- [Message Popover Button](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-popover/#message-button)
 - Message Popover
 
 ### Discard Draft
@@ -1057,7 +1057,7 @@ Displayed by default in edit mode for applications **without** draft-handling th
 
 You can enable or disable footer bar actions according to certain conditions. For example, to prevent users from archiving a sales order that is still being processed, you can enable the *Archive* action only for sales orders with the status Delivered or Cancelled.
 
-Note that even if you disable all footer bar actions, the footer bar still appears onscreen for the display of the [message popover](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button), described above.
+Note that even if you disable all footer bar actions, the footer bar still appears onscreen for the display of the [message popover](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button), described above.
 
 ### Keyboard Shortcuts for Actions
 
@@ -1179,7 +1179,7 @@ V2
 [Order of Toolbar Actions](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-header-sap-fiori-elements#order-of-toolbar-actions)
 You can change the default order.
 
-[Grouping Actions in a Menu Button](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-header-sap-fiori-elements#grouping-actions-in-a-menu-button)
+[Grouping Actions in a Menu Button](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-header-sap-fiori-elements#grouping-actions-in-a-menu-button)
 
 #### Additional Content (Optional)
 
@@ -1615,10 +1615,10 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 The SAP Fiori elements object page template supports the features and settings for the overall object page behavior detailed below.
 
-For design information, see the [Object Page Floorplan](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
+For design information, see the [Object Page Floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) guidelines and the links below.
 
-> **Warning:** **Always** build the object page using the [dynamic page header](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
-Set the [shellbar page title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
+> **Warning:** **Always** build the object page using the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#dynamic-page-header-mandatory).
+Set the [shellbar page title](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/#page-title) to the name of the business object shown in the object page to indicate the user’s position in the system.
 **Do not** use the current implementation of the “page view management” feature in SAP Fiori elements. This feature is technically available for object pages, but we are still working on the final design.
 
 ## Feature Availability
@@ -1628,13 +1628,13 @@ Table (col-width-30-70)
 #### Features
 
 Illustrated Message for Unfound Page
-See [Illustrated Message](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/illustrated-message/).
+See [Illustrated Message](https://www.sap.com/design-system/fiori-design-web/ui-elements/illustrated-message/).
 
-[Unsaved Changes Warning](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#unsaved-changes-warning)
+[Unsaved Changes Warning](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#unsaved-changes-warning)
 - Another application without saving changes. You can turn it off.
 - The previous page without saving changes.
 
-[Message Toast on Discard](https://main--builder-prospect--sapudex.aem.page/design-system/fiori-design-web/v1-139/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#message-toast-on-discard)
+[Message Toast on Discard](https://www.sap.com/design-system/fiori-design-web/v1-139/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#message-toast-on-discard)
 
 ## Feature Details
 
@@ -1792,8 +1792,8 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 With SAP Fiori elements for OData V2, you can enable the display of a list in the list report with:
 
-- [Standard list items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/standard-list-item/)
-- [Object list items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-list-item/)
+- [Standard list items](https://www.sap.com/design-system/fiori-design-web/ui-elements/standard-list-item/)
+- [Object list items](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-list-item/)
 
 With both list item types:
 
@@ -1907,7 +1907,7 @@ severity is displayed.
 object page, and analytical list report. It cannot be
 deactivated.
 
-[Tree Table Context Menu](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-features-sap-fiori-elements#tree-table-context-menu)
+[Tree Table Context Menu](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-features-sap-fiori-elements#tree-table-context-menu)
 
 [Order of Nodes in the Tree Table](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-features-sap-fiori-elements#order-of-nodes-in-the-tree-table)
 always displays a newly created node as the first in the table
@@ -2664,7 +2664,7 @@ when used in standard floorplans or custom pages, see: the [SAP Fiori Developmen
 
 The SAP Fiori elements templates support the features and settings for the different table types detailed below.
 
-For design information, see the guidelines starting with [Table Overview](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), and see the links below.
+For design information, see the guidelines starting with [Table Overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), and see the links below.
 
 ## Feature Availability
 
@@ -2685,8 +2685,8 @@ Phone                                                                           
 
 **Responsive**\                                                                                                                         | **:accept:**                   | **:decline:**                                                                                                                                                                                                                                      | **:decline:**                                                                                                                                                                                                                                      | **:decline:**
 (hide column, popin support)                                                                                                            |                                |                                                                                                                                                                                                                                                    |
-**Density Mode**                                                                                                                        |                                | See [Analytical Table: Compact, Cozy, Condensed](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/#compact-cozy-and-condensed).                                                    | See [Grid Table: Compact, Cozy, Condensed](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/#compact-cozy-and-condensed).                                                                    | See [Tree Table: Types.](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/#types)
-See [Content Density](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/cozy-compact). |                                |                                                                                                                                                                                                                                                    |
+**Density Mode**                                                                                                                        |                                | See [Analytical Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/#compact-cozy-and-condensed).                                                    | See [Grid Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/#compact-cozy-and-condensed).                                                                    | See [Tree Table: Types.](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/#types)                                                                                       
+See [Content Density](https://www.sap.com/design-system/fiori-design-web/foundations/visual/cozy-compact). |                                |                                                                                                                                                                                                                                                    |                             
 Compact density                                                                                                                         | **:accept:**                   | **:accept:**                                                                                                                                                                                                                                       | **:accept:**                                                                                                                                                                                                                                       | **:accept:**
 
 Condensed density                                                                                                                       | **:decline:**                  | **:accept:**                                                                                                                                                                                                                                       | **:accept:**                                                                                                                                                                                                                                       | **:accept:**
@@ -2798,7 +2798,7 @@ With SAP Fiori elements for OData V2, *Export to Excel* is enabled by default in
 [Conditional Enablement of Navigation Buttons](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/tables-toolbar#conditional-enablement-of-navigation-buttons)
 Requires an extension with SAP Fiori elements for OData V2
 
-[Grouping Actions in a Menu Button](https://main--builder-prospect-prod--sapudex.aem.page/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/tables-toolbar#grouping-actions-in-a-menu-button)
+[Grouping Actions in a Menu Button](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/tables-toolbar#grouping-actions-in-a-menu-button)
 
 [Messages for Critical Actions](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/tables-toolbar#messages-for-critical-actions)
 
