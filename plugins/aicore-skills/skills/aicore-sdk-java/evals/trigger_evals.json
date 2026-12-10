@@ -1,6 +1,6 @@
 {
-  "skill_name": "ai-core-sdk-java",
-  "description": "Trigger evals for ai-core-sdk-java. should_trigger=true means Claude should select this skill; false means a neighboring skill (named in `belongs_to`) should fire instead. Near-miss negatives share SAP AI Core vocabulary but belong elsewhere.",
+  "skill_name": "aicore-sdk-java",
+  "description": "Trigger evals for aicore-sdk-java. should_trigger=true means Claude should select this skill; false means a neighboring skill (named in `belongs_to`) should fire instead. Near-miss negatives share SAP AI Core vocabulary but belong elsewhere.",
   "queries": [
     {
       "query": "Give me Java code to chat with a GenAI Hub model using OrchestrationClient",

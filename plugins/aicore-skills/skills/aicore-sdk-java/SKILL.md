@@ -1,5 +1,5 @@
 ---
-name: ai-core-sdk-java
+name: aicore-sdk-java
 description: >
   Generate working Java boilerplate for SAP GenAI Hub using the SAP AI SDK for Java
   (com.sap.ai.sdk). Covers chat completion, streaming, multi-turn conversations,
