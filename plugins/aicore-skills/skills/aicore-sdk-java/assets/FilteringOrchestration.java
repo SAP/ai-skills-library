@@ -3,7 +3,7 @@
  *   <dependency>
  *     <groupId>com.sap.ai.sdk</groupId>
  *     <artifactId>orchestration</artifactId>
- *     <version>1.22.0</version>
+ *     <version>2.0.0</version>
  *   </dependency>
  *
  * Credentials: set AICORE_SERVICE_KEY env var to your AI Core service key JSON,
@@ -14,12 +14,12 @@
 import com.sap.ai.sdk.orchestration.AzureContentFilter;
 import com.sap.ai.sdk.orchestration.AzureFilterThreshold;
 import com.sap.ai.sdk.orchestration.LlamaGuardFilter;
-import com.sap.ai.sdk.orchestration.OrchestrationAiModel;
+import static com.sap.ai.sdk.orchestration.OrchestrationAiModel.GPT_41_MINI;
 import com.sap.ai.sdk.orchestration.OrchestrationClient;
 import com.sap.ai.sdk.orchestration.OrchestrationClientException;
 import com.sap.ai.sdk.orchestration.OrchestrationFilterException;
 import com.sap.ai.sdk.orchestration.OrchestrationModuleConfig;
-import com.sap.ai.sdk.orchestration.OrchestrationPrompt;
+import com.sap.ai.sdk.orchestration.PromptTemplate;
 import com.sap.ai.sdk.orchestration.model.LlamaGuard38b;
 
 public class FilteringOrchestration {
@@ -28,8 +28,7 @@ public class FilteringOrchestration {
         // Credentials are auto-loaded from AICORE_SERVICE_KEY or VCAP_SERVICES
         var client = new OrchestrationClient();
 
-        var config = new OrchestrationModuleConfig()
-                .withLlmConfig(OrchestrationAiModel.GPT_4O_MINI);
+        var config = new OrchestrationModuleConfig(GPT_41_MINI);
 
         // --- Example 1: Azure Content Filter on input ---
         // ALLOW_SAFE blocks content rated low, medium, or high in each category.
@@ -43,11 +42,10 @@ public class FilteringOrchestration {
                         .promptShield(true);
 
         var configWithAzureFilter = config.withInputFiltering(azureFilterConfig);
-
-        var prompt = new OrchestrationPrompt("Explain the history of nuclear energy.");
+        var prompt = PromptTemplate.create("Explain the history of nuclear energy.");
 
         try {
-            var response = client.chatCompletion(prompt, configWithAzureFilter);
+            var response = client.chatCompletion().config(configWithAzureFilter).promptTemplate(prompt).execute();
             System.out.println("Azure filter — response: " + response.getContent());
         } catch (OrchestrationFilterException.Input e) {
             System.out.println("Input was blocked by Azure content filter: " + e.getMessage());
@@ -65,17 +63,23 @@ public class FilteringOrchestration {
                         .nonViolentCrimes(true)
                         .sexCrimes(true)
                         .childExploitation(true)
+                        .defamation(true)
+                        .specializedAdvice(true)
+                        .privacy(true)
+                        .intellectualProperty(true)
+                        .indiscriminateWeapons(true)
                         .hate(true)
                         .selfHarm(true)
-                        .indiscriminateWeapons(true);
+                        .sexualContent(true)
+                        .elections(true)
+                        .codeInterpreterAbuse(true);
 
         var llamaGuardFilter = new LlamaGuardFilter().config(llamaGuardConfig);
         var configWithLlamaGuard = config.withInputFiltering(llamaGuardFilter);
-
-        var llamaPrompt = new OrchestrationPrompt("What safety measures are used in chemical labs?");
+        var llamaPrompt = PromptTemplate.create("What safety measures are used in chemical labs?");
 
         try {
-            var llamaResponse = client.chatCompletion(llamaPrompt, configWithLlamaGuard);
+            var llamaResponse = client.chatCompletion().config(configWithLlamaGuard).promptTemplate(llamaPrompt).execute();
             System.out.println("LlamaGuard filter — response: " + llamaResponse.getContent());
         } catch (OrchestrationFilterException.Input e) {
             System.out.println("Input was blocked by LlamaGuard filter: " + e.getMessage());
@@ -91,10 +95,10 @@ public class FilteringOrchestration {
                 .withInputFiltering(azureFilterConfig)
                 .withOutputFiltering(azureFilterConfig, llamaGuardFilter);
 
-        var combinedPrompt = new OrchestrationPrompt("Describe the risks of extreme sports.");
+        var combinedPrompt = PromptTemplate.create("Describe the risks of extreme sports.");
 
         try {
-            var combinedResponse = client.chatCompletion(combinedPrompt, configWithCombined);
+            var combinedResponse = client.chatCompletion().config(configWithCombined).promptTemplate(combinedPrompt).execute();
             System.out.println("Combined filter — response: " + combinedResponse.getContent());
         } catch (OrchestrationFilterException.Input e) {
             System.out.println("Input was blocked: " + e.getMessage());

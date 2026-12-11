@@ -3,7 +3,7 @@
  *   <dependency>
  *     <groupId>com.sap.ai.sdk</groupId>
  *     <artifactId>orchestration</artifactId>
- *     <version>1.22.0</version>
+ *     <version>2.0.0</version>
  *   </dependency>
  *
  * Credentials: set AICORE_SERVICE_KEY env var to your AI Core service key JSON,
@@ -11,14 +11,12 @@
  * See: https://sap.github.io/ai-sdk/docs/java/connecting-to-ai-core
  */
 
-import com.sap.ai.sdk.orchestration.OrchestrationAiModel;
+import com.sap.ai.sdk.orchestration.DpiMasking;
 import com.sap.ai.sdk.orchestration.OrchestrationClient;
 import com.sap.ai.sdk.orchestration.OrchestrationEmbeddingRequest;
-import com.sap.ai.sdk.orchestration.OrchestrationEmbeddingResponse;
-
-import java.util.List;
-
 import static com.sap.ai.sdk.orchestration.OrchestrationEmbeddingModel.TEXT_EMBEDDING_3_SMALL;
+import com.sap.ai.sdk.orchestration.model.DPIEntities;
+import java.util.List;
 
 public class EmbeddingsOrchestration {
 
@@ -26,13 +24,17 @@ public class EmbeddingsOrchestration {
         // Credentials are auto-loaded from AICORE_SERVICE_KEY or VCAP_SERVICES
         var client = new OrchestrationClient();
 
-        var request = OrchestrationEmbeddingRequest.forModel(TEXT_EMBEDDING_3_SMALL)
-                .forInputs(List.of(
-                        "SAP AI Core enables enterprise AI deployments.",
-                        "The SAP AI SDK simplifies calling GenAI Hub from Java."
-                ));
+        // Optional: anonymize PII before sending text to the embedding model
+        // var masking = DpiMasking.anonymization()
+        //         .withEntities(DPIEntities.PERSON)
+        //         .withAllowList(List.of("SAP", "Joule"));
 
-        OrchestrationEmbeddingResponse response = client.embed(request);
+        var request = OrchestrationEmbeddingRequest
+                .forModel(TEXT_EMBEDDING_3_SMALL)
+                .forInputs(List.of("SAP AI Core introduction", "Machine learning basics"));
+                // .withMasking(masking);  // uncomment to enable masking
+
+        var response = client.embeddings().request(request).execute();
 
         // getEmbeddingVectors() returns List<float[]> — one vector per input
         List<float[]> vectors = response.getEmbeddingVectors();
