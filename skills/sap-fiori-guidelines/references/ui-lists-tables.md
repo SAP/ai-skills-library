@@ -426,7 +426,7 @@ Be cautious when mixing columns with pixel-based and percentage-based widths. Wh
 
 Optimize the column width for its     | Don't                                                                           | Don't
 initial visible content, including    |
-the column header texts. If this is   | \ | 
+the column header texts. If this is   | \ |
 not possible (for example, if showing | *Don't truncate the initial visible content In the default delivery*            | *Never wrap texts*
 the full texts would result in        |
 extremely wide columns), let the      |
@@ -703,7 +703,7 @@ identifies the row, which is usually the first column in
 default delivery. Use a meaningful sort order, such as
 alphabetical order for text, numeric order for numbers,
 or chronological order for dates.
-The descending sort order         | \ | 
+The descending sort order         | \ |
 must always be the exact          | *Object status sorted ascending, with neutral status last*            | *Object status sorted descending, with neutral status first*
 reverse of the ascending sort     |                                                                       |
 order.                            |                                                                       |
@@ -720,7 +720,7 @@ negative, with neutral last.  |                                                 
 - Descending: Sort status       |                                                                       |
 information from negative to  |                                                                       |
 positive, with neutral first. |                                                                       |
-- - Ascending with different        | \ | 
+- - Ascending with different        | \ |
 values per severity level: Sort | *Object status sorted ascending and alphabetically, from positive to negative with neutral last*            | *Object status sorted descending and alphabetically, from negative to positive with neutral first*
 status information from         |                                                                                                             |
 positive to negative, with      |                                                                                                             |
@@ -922,9 +922,9 @@ The following additional properties are available for the analytical column:
 
 ## Resources
 
-#### Elements and Controls                                                                                                                  | #### Implementation                                                                                            | #### Visual Design
-- [Bullet Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/bullet-micro-chart/) (guidelines)                     | - [Analytical Table](https://ui5.sap.com/#/api/sap.ui.table.AnalyticalTable) (SAPUI5 API reference)            | - [Analytical Table](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2698915566) (visual design specification)
-- [Comparison Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/comparison-micro-chart/) (guidelines)             | - [Analytical Column](https://ui5.sap.com/#/api/sap.ui.table.AnalyticalColumn) (SAPUI5 API reference)          | - [Table](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2848852795) (visual design specification)
+#### Elements and Controls                                                                                                                  | #### Implementation
+- [Bullet Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/bullet-micro-chart/) (guidelines)                     | - [Analytical Table](https://ui5.sap.com/#/api/sap.ui.table.AnalyticalTable) (SAPUI5 API reference)
+- [Comparison Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/comparison-micro-chart/) (guidelines)             | - [Analytical Column](https://ui5.sap.com/#/api/sap.ui.table.AnalyticalColumn) (SAPUI5 API reference)          |
 - Feed List Item (guidelines)                                                | - [Analytical Column Menu](https://ui5.sap.com/#/api/sap.ui.table.AnalyticalColumnMenu) (SAPUI5 API reference)
 - [Grid Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) (guidelines)                                     |
 - [Link](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) (guidelines)                                                 |
@@ -957,7 +957,7 @@ The following additional properties are available for the analytical column:
 
 ## grid-list
 
-The grid list displays a set of items. Whereas the [list](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/) and the [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/) display the items in rows, the grid list displays the items as rectangular boxes on a grid. This makes it ideal for displaying visual content, such as [images](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/image/), [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/), or [object cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/cards/#object-card).
+The grid list displays a set of items. Whereas the [list](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/) and the [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) display the items in rows, the grid list displays the items as rectangular boxes on a grid. This makes it ideal for displaying visual content, such as [images](https://www.sap.com/design-system/fiori-design-web/ui-elements/image/), [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/), or [object cards](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#object-card).
 
 *Grid list*
 
@@ -966,43 +966,43 @@ The grid list displays a set of items. Whereas the [list](https://main--builder-
 ### Use the grid list if:
 
 - You want to display a set of homogeneous items.
-- The rectangular format of the items is better suited to your content than [tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [lists](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/).
+- The rectangular format of the items is better suited to your content than [tables](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) or [lists](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/).
 - The focus is on complete items, not cells.
 - Your items mimic the format of existing objects (such as business cards).
 - Users need to sort, group, or filter the items.
 
 ### Don’t use the grid list if:
 
-- Your content isn’t suitable for a card-like format. If you need to display a lot of detail or if your content is very text-heavy, use a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) instead.
-- You expect to show more than 1.000 items. For better performance, use the [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) or [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) instead.
-- You need an overview of a large amount of data. In this case, consider using a [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/).
-- You only need the grid-style layout. In this case, use a layout container, such as the [flexible grid](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-grid/).
+- Your content isn’t suitable for a card-like format. If you need to display a lot of detail or if your content is very text-heavy, use a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) instead.
+- You expect to show more than 1.000 items. For better performance, use the [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) or [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) instead.
+- You need an overview of a large amount of data. In this case, consider using a [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/).
+- You only need the grid-style layout. In this case, use a layout container, such as the [flexible grid](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-grid/).
 
 ## Components
 
 *Grid list components*
-1. [Title bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#1-title-bar) or toolbar
-2. [Filter infobar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#2-filter-infobar-optional) (optional)
-3. [Items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#3-items)
-4. [*More* button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#more-button-optional) (optional)
-5. [Footer](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#footer-optional) (optional)
+1. [Title bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#1-title-bar) or toolbar
+2. [Filter infobar](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#2-filter-infobar-optional) (optional)
+3. [Items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#3-items)
+4. [*More* button](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#more-button-optional) (optional)
+5. [Footer](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#footer-optional) (optional)
 ### 1. Title Bar
 
 Default (col-1)
 
-The title bar contains the [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) of the grid list and an item counter.
-Instead of a a title bar, you can use a [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). The toolbar can have the following elements:
-- [Title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) and an [item counter](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#title) or [a selection and item counter](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#title)
-- [Variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/)
-- [Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement), such as *Add* or *Edit*.
-- A [segmented button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#segmented-button) for switching views
-- A button to open a [view settings dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/view-settings-dialog/)
+The title bar contains the [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) of the grid list and an item counter.
+Instead of a a title bar, you can use a [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). The toolbar can have the following elements:
+- [Title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) and an [item counter](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#title) or [a selection and item counter](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#title)
+- [Variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/)
+- [Actions](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement), such as *Add* or *Edit*.
+- A [segmented button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#segmented-button) for switching views
+- A button to open a [view settings dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/)
 *Title bar*
 *Toolbar instead of title bar*
 
-> **Guideline, Col-2:** - Use a [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) if you need a counter, [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) actions, or [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/). To avoid repeating text, you can also use a generic title text, such as *Items*.
-- Don’t show the title bar at all if all these elements are already available nearby ([title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/), counter, [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/), [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/)).
-Example: An [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/) section contains only one grid list. In this case, add the item count and the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) to the section header.
+> **Guideline, Col-2:** - Use a [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) if you need a counter, [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) actions, or [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/). To avoid repeating text, you can also use a generic title text, such as *Items*.
+- Don’t show the title bar at all if all these elements are already available nearby ([title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/), counter, [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/), [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/)).
+Example: An [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/) section contains only one grid list. In this case, add the item count and the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) to the section header.
 - For the item count, apply the following:
 - Use the format: [Title] ([count])
 Example: *Items (234)*
@@ -1029,7 +1029,7 @@ style
 
 Default (col-1)
 
-The filter [infobar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/infobar/) shows information on the filter settings.
+The filter [infobar](https://www.sap.com/design-system/fiori-design-web/ui-elements/infobar/) shows information on the filter settings.
 *Filter infobar*
 
 > **Guideline, Col-2:** Display the filter infobar when the grid list is filtered.
@@ -1046,13 +1046,13 @@ A grid list item can contain any content. This can include single controls or a 
 A grid list can contain different item types. For example:
 - Sales orders and purchase orders
 - Items in display mode and single items in edit mode
-You can [highlight items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#highlighting-items) and show an [item state](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#item-states) (such as “unread” or “locked”).
+You can [highlight items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#highlighting-items) and show an [item state](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#item-states) (such as “unread” or “locked”).
 *Example of a grid list item*
 
 > **Guideline, Col-2:** - Ensure that items can be identified. For example, add a title and subtitle.
 - If the item has an ID and a description, use the title for the description and the subtitle for the ID.
 - Avoid truncation. Use wrapping instead.
-- Since no specific item templates are available, we recommend following the guidelines for [object cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/cards/#object-card).
+- Since no specific item templates are available, we recommend following the guidelines for [object cards](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#object-card).
 
 Section Metadata
 
@@ -1068,11 +1068,11 @@ To show that an item needs attention, you can display a highlight indicator to t
 *Highlighted item*
 
 > **Guideline, Col-2:** - Use highlighting to indicate:
-- A  value state, such as red for an error or orange for a warning. In this case, use [semantic colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
-- Additional information, such as blue to highlight newly added items. In this case, use [semantic colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
-- Industry- / process-specific states, such as “Out of Stock” or “Excess of Inventory”. In this case, use [indication colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#indication-colors).
+- A  value state, such as red for an error or orange for a warning. In this case, use [semantic colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
+- Additional information, such as blue to highlight newly added items. In this case, use [semantic colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
+- Industry- / process-specific states, such as “Out of Stock” or “Excess of Inventory”. In this case, use [indication colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#indication-colors).
 - Provide information within the item to explain why it is highlighted, ideally in the same color. The highlight is just a visual cue. It doesn’t tell users *why* the item has been highlighted.
-- For more details on the usage of highlight colors, see [How To Use Semantic Colors / Industry-Specific Colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/how-to-use-semantic-colors).
+- For more details on the usage of highlight colors, see [How To Use Semantic Colors / Industry-Specific Colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/how-to-use-semantic-colors).
 
 Section Metadata
 
@@ -1091,9 +1091,9 @@ sap.f.GridListItem
 property: `unread`
 *Unread item next to a read item*
 > **Guideline:** - Show only one state at a time.
-- For detailed guidelines on the different states, see the [item state guidelines for the responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#item-states).
+- For detailed guidelines on the different states, see the [item state guidelines for the responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#item-states).
 
-[Modified](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects-with-the-global-flow) | Add the string *(Modified)* near the item identifier.
+[Modified](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects-with-the-global-flow) | Add the string *(Modified)* near the item identifier.
 *A modified item*
 Error | Add the string *(Contains errors)* near the item identifier.
 ```                                                          | *An item with an error*
@@ -1106,15 +1106,15 @@ Highlight the item accordingly
 sap.f.GridListItem
 ```
 property: `highlight`
-Locked | Add a transparent [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) with the corresponding icon and the text *Locked by [Name]* near the item identifier.
-Clicking the [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) opens a [quick view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/) of the person. | *A locked item*
+Locked | Add a transparent [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) with the corresponding icon and the text *Locked by [Name]* near the item identifier.
+Clicking the [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) opens a [quick view](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/) of the person. | *A locked item*
 
-[Draft](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) | Add a transparent [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) with the text *Draft* near the item identifier.
-Clicking the [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) opens a [popover](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/popover/) showing the timestamp of the last change. | *An item in a draft state*
+[Draft](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) | Add a transparent [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) with the text *Draft* near the item identifier.
+Clicking the [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) opens a [popover](https://www.sap.com/design-system/fiori-design-web/ui-elements/popover/) showing the timestamp of the last change. | *An item in a draft state*
 
 ### “More” Button (Optional)
 
-The [*More* button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#more-button) loads more items. The count below the button indicates the items displayed and the total number of items.
+The [*More* button](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#more-button) loads more items. The count below the button indicates the items displayed and the total number of items.
 *'More' button*
 ### Footer (Optional)
 
@@ -1125,27 +1125,27 @@ You can use the footer to display additional static information relating to the 
 
 This section covers the following topics:
 
-*Grid List:*                                                                                                                                               | *Grid List Items:*                                                                                                                                         | - [Add Items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#add-items)
-| - [Busy State](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#loading-data)
-- [Loading Items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#loading-items)             | - [Selecting Items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#selecting-items)         | - [Context Menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#context-menu)
-- [Drag and Drop](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#drag-and-drop)             | - [Clickable Items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#clickable-items)         | - [Empty Grid Lists](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#empty-tables)
-- [Keyboard Navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#keyboard-navigation) | - [Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#actions)                         | - [Enabling/Disabling Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions)
-- [Errors and Warnings](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#errors-and-warnings) | - [Export to Spreadsheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#export-to-spreadsheet)
-| - [Grid List in Object Pages](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#tables-in-object-pages)
-| - [Paste](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#paste)
-| - [View Settings](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#view-settings-sort-filter-and-group)
+*Grid List:*                                                                                                                                               | *Grid List Items:*                                                                                                                                         | - [Add Items](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#add-items)
+| - [Busy State](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#loading-data)
+- [Loading Items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#loading-items)             | - [Selecting Items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#selecting-items)         | - [Context Menu](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#context-menu)
+- [Drag and Drop](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#drag-and-drop)             | - [Clickable Items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#clickable-items)         | - [Empty Grid Lists](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#empty-tables)
+- [Keyboard Navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#keyboard-navigation) | - [Actions](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#actions)                         | - [Enabling/Disabling Actions](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions)
+- [Errors and Warnings](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#errors-and-warnings) | - [Export to Spreadsheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#export-to-spreadsheet)
+| - [Grid List in Object Pages](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#tables-in-object-pages)
+| - [Paste](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#paste)
+| - [View Settings](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#view-settings-sort-filter-and-group)
 
 ### Loading Items
 
 Default (col-1)
 
 You can load the grid list in “growing” mode.
-In “growing” mode, only a limited number of items are loaded when the grid list is initially displayed. Additional items are only loaded (and rendered) on request. This request can be triggered either by [scrolling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#scroll) (preferred) or by clicking the [*More* button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#more-button).
+In “growing” mode, only a limited number of items are loaded when the grid list is initially displayed. Additional items are only loaded (and rendered) on request. This request can be triggered either by [scrolling](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#scroll) (preferred) or by clicking the [*More* button](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#more-button).
 
 > **Guideline, Col-2:** - To optimize performance, we recommend showing no more than 200 items at once in the grid list.
 - For larger datasets (200 to 1,000 items), use the “growing” mechanism to limit the number of displayed items (property: `growing`), and make sure that users can filter the data.
-- Ideally, use [scrolling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#scroll) to load more items instead of the *More* button (property: `growingScrollToLoad`).
-- Use the [*More* button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#more-button) only if content is shown below the grid list.
+- Ideally, use [scrolling](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#scroll) to load more items instead of the *More* button (property: `growingScrollToLoad`).
+- Use the [*More* button](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#more-button) only if content is shown below the grid list.
 
 > **Warning, Col-2:** The 200 and 1,000 item limits given here are only recommendations. For a specific app context, the number of
 manageable items might be far higher or lower.
@@ -1198,7 +1198,7 @@ style
 ### Drag and Drop
 Default (col-1)
 
-The grid list offers the same drag and drop features as the [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#drag-and-drop1).
+The grid list offers the same drag and drop features as the [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#drag-and-drop1).
 However, because the items in the grid list are rearranged after an item is dropped, it isn’t always clear where the item will finally be placed.
 
 > **Guideline, Col-2:** When dropping items from outside the grid list, adapt the size of the drop indicator to match the target layout of the item.
@@ -1206,7 +1206,7 @@ However, because the items in the grid list are rearranged after an item is drop
 sap.f.dnd.GridDropInfo
 ```
 Property: `dropIndicatorSize`
-In addition, see the corresponding guidelines for the [responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#drag-and-drop1).
+In addition, see the corresponding guidelines for the [responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#drag-and-drop1).
 
 Section Metadata
 
@@ -1225,17 +1225,17 @@ The grid list supports the following keyboard navigation options:
 
 Default (col-1)
 
-A grid list offers the same [selection modes as the responsive table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#select)
+A grid list offers the same [selection modes as the responsive table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#select)
 (`sap.f.GridList` / `sap.m.ListBase`, property: `mode`).
 Exception: A *Select All* checkbox isn’t provided. Users can only select/deselect all items with the keyboard shortcut (**CTRL\+A**).
 *An unselected and a selected item in "multi-selection" mode*
 *A selected item in "single select master" mode*
 
 > **Guideline, Col-2:** - For all single selection modes, make sure that one item is initially selected. Otherwise, the user can’t return to the initial state. A selected item can only be deselected by selecting another item.
-- For single-selection list-detail scenarios within the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), use the mode “single select master”. Don’t show an additional “navigated” indicator.
+- For single-selection list-detail scenarios within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), use the mode “single select master”. Don’t show an additional “navigated” indicator.
 - Avoid the mode “single select left”. It removes the option to click somewhere on the item to select it. Use “single select left” only if you really need two different click areas; a small selection area, and the rest of the item for something else.
-- Never disable the selection checkbox (multiple selection) or radio button (single selection). If an action can’t be performed on a specific item, inform the user after the corresponding action has been triggered. For more information, see [Enabling/Disabling Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions).
-- If selecting/deselecting all items is important for your app, add a *Select All* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) to the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Change the [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) text to *Deselect All* if all items are selected.
+- Never disable the selection checkbox (multiple selection) or radio button (single selection). If an action can’t be performed on a specific item, inform the user after the corresponding action has been triggered. For more information, see [Enabling/Disabling Actions](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions).
+- If selecting/deselecting all items is important for your app, add a *Select All* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) to the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Change the [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) text to *Deselect All* if all items are selected.
 
 Section Metadata
 
@@ -1245,12 +1245,12 @@ style
 
 Default (col-1)
 
-The whole item can be clickable. You can define the action triggered by the click, such as opening a [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/) (`sap.f.GridListItem`, property: `type`, value: `sap.m.ListType.Active` or s`ap.m.ListType.DetailAndActive`).
+The whole item can be clickable. You can define the action triggered by the click, such as opening a [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/) (`sap.f.GridListItem`, property: `type`, value: `sap.m.ListType.Active` or s`ap.m.ListType.DetailAndActive`).
 Active elements don’t have a visual indicator and therefore can’t be differentiated from non-active elements.
 Clicks on interactive controls within the item are handled by the interactive control and don’t trigger the event for the item as a whole.
 
 > **Guideline, Col-2:** - Don’t use the “Active” list item type for navigation, to switch the item to an edit state, or to delete the item.
-- You can combine clickable items with [edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-edit) and [delete](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-delete) actions, but not with [navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-navigation).
+- You can combine clickable items with [edit](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-edit) and [delete](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-delete) actions, but not with [navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-navigation).
 - Don’t combine clickable items with single selection. “Active” uses the whole item as a clickable area and therefore can’t be used together with a grid list in “single select master” mode.
 
 Section Metadata
@@ -1261,10 +1261,10 @@ style
 
 Default (col-1)
 
-You can offer actions for the entire grid list, [single items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#actions-on-single-items), and [multiple items](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#actions-on-multiple-items).
+You can offer actions for the entire grid list, [single items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#actions-on-single-items), and [multiple items](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#actions-on-multiple-items).
 
-> **Guideline, Col-2:** If an action is independent of the selection, show it on the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) of the grid list. Examples of such actions are *Add* or *Edit* (in the sense of changing all items to edit mode), *Sort*, *Filter*, and *Group*.
-To indicate if an action is available, follow the guidelines for [enabling/disabling actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions).
+> **Guideline, Col-2:** If an action is independent of the selection, show it on the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) of the grid list. Examples of such actions are *Add* or *Edit* (in the sense of changing all items to edit mode), *Sort*, *Filter*, and *Group*.
+To indicate if an action is available, follow the guidelines for [enabling/disabling actions](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/processing-multiple-items#enablingdisabling-actions).
 
 Section Metadata
 
@@ -1274,11 +1274,11 @@ Default (col-1)
 
 #### Actions on Single Items
 You can offer actions for single items either on the toolbar or within the item.
-[Delete](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-delete), [navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-navigation), and [edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-edit) actions for single items are supported by the grid list control (see below).
+[Delete](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-delete), [navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-navigation), and [edit](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-edit) actions for single items are supported by the grid list control (see below).
 
 > **Guideline, Col-2:** - Offer only one or two actions within the item. In this case, show the action trigger near the content to which it belongs.
 - Use a button, unless the action trigger belongs to a link. Hide the action if it doesn’t apply to an item.
-- If you offer [delete](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-delete), [navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-navigation), or [edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-edit) actions for single items, always offer them at item level.
+- If you offer [delete](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-delete), [navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-navigation), or [edit](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-edit) actions for single items, always offer them at item level.
 
 Section Metadata
 
@@ -1310,8 +1310,8 @@ By contrast, clicking an interactive control within an item doesn’t trigger th
 corresponding control handles the click event.
 *Navigation indicator*
 
-> **Guideline, Col-2:** - Use the navigation action to navigate to a new page containing item details. In rare cases, you can also use the navigation action for the [category navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/) pattern without navigating to another page.
-- You can’t use the navigation action together with “[edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-edit)” or in combination with [click events for the entire item](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#clickable-items) (“Active”).
+> **Guideline, Col-2:** - Use the navigation action to navigate to a new page containing item details. In rare cases, you can also use the navigation action for the [category navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/) pattern without navigating to another page.
+- You can’t use the navigation action together with “[edit](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-edit)” or in combination with [click events for the entire item](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#clickable-items) (“Active”).
 
 Section Metadata
 
@@ -1326,8 +1326,8 @@ This places an *Edit* icon ( :edit: ) in the top right area of the item. Clickin
 Use this event to switch the corresponding item to edit mode.
 *Edit button*
 
-> **Guideline, Col-2:** If an edit mode is needed, change your text controls ([labels](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/label/), [text](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/text/), and [links](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/)) to [input fields](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/input-field/) or other appropriate editable controls as soon as you switch to edit mode, but not before. You can do this by changing the control or, in more complex cases, by exchanging the whole item.
-You can’t use the “Edit” list item type together with the “[navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#action-navigation)” list item type or in combination with click events for the entire item (“Active”).
+> **Guideline, Col-2:** If an edit mode is needed, change your text controls ([labels](https://www.sap.com/design-system/fiori-design-web/ui-elements/label/), [text](https://www.sap.com/design-system/fiori-design-web/ui-elements/text/), and [links](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/)) to [input fields](https://www.sap.com/design-system/fiori-design-web/ui-elements/input-field/) or other appropriate editable controls as soon as you switch to edit mode, but not before. You can do this by changing the control or, in more complex cases, by exchanging the whole item.
+You can’t use the “Edit” list item type together with the “[navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#action-navigation)” list item type or in combination with click events for the entire item (“Active”).
 
 Section Metadata
 
@@ -1340,13 +1340,13 @@ Default (col-1)
 To trigger actions for multiple items:
 - Use a multi-selection grid list.
 (`sap.f.GridList`, property: `mode`, value: `sap.m.ListMode.MultiSelect`)
-- Offer the corresponding actions on the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) of the grid list.
-- Keep the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) sticky.
+- Offer the corresponding actions on the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) of the grid list.
+- Keep the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) sticky.
 (`sap.f.GridList, property: sticky`)
 
 > **Guideline, Col-2:** - Don’t offer actions for multiple items if you expect the grid list to usually have fewer than 10 items.
-- For mass editing scenarios, provide an *Edit* button. When the user clicks this button, open a dialog for editing the corresponding fields for all selected items. For more information, see [Mass Edit](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/mass-editing).
-- In rare cases, you can also offer the corresponding actions in the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/). Do this only for [finalizing actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#workflow) and if the grid list is the only area on the screen to which actions can be applied.
+- For mass editing scenarios, provide an *Edit* button. When the user clicks this button, open a dialog for editing the corresponding fields for all selected items. For more information, see [Mass Edit](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/mass-editing).
+- In rare cases, you can also offer the corresponding actions in the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/). Do this only for [finalizing actions](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement#workflow) and if the grid list is the only area on the screen to which actions can be applied.
 
 Section Metadata
 
@@ -1357,13 +1357,13 @@ style
 Default (col-1)
 
 Error handling must be implemented by the app team.
-For details on displaying errors, warnings, and other messages, see [Message Handling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging).
+For details on displaying errors, warnings, and other messages, see [Message Handling](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging).
 *Grid list with errors*
 
-> **Guideline, Col-2:** If the **grid list** contains items with errors or warnings, show a corresponding [message strip](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-strip/) above the grid list:
+> **Guideline, Col-2:** If the **grid list** contains items with errors or warnings, show a corresponding [message strip](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-strip/) above the grid list:
 - On the message strip, provide information about errors or warnings.
 - When issues are solved or when new issues appear, update the message strip accordingly.
-Use [item states](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/grid-list/#item-states) to indicate errors and warnings for **single items**.
+Use [item states](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-list/#item-states) to indicate errors and warnings for **single items**.
 
 > **Hint, Col-2:** `sap.m.plugins.DataStateIndicator` displays a message strip above the table, which shows binding-related messages.
 
@@ -1401,7 +1401,7 @@ lengths/wrapping in different items).
 - Make sure that the item adapts to the resulting width/height. For example:
 - Re-layout the item content.
 - Hide less important information.
-- Re-size content, such as [images](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/image/) or [charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/).
+- Re-size content, such as [images](https://www.sap.com/design-system/fiori-design-web/ui-elements/image/) or [charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/).
 When designing an item,
 - Use the grid list item as starting point and make sure that the content adapts responsively to a changing item width / height.
 - Don’t use other list items. They aren’t responsive enough.
@@ -1456,7 +1456,7 @@ The following additional properties are available for `sap.m.ColumnListItem`:
 - Use the grid list only if the content is suitable for a rectangular format.
 - Ensure that items can be identified.
 - Keep your grid and your items responsive. Consider allowing cards of different sizes to avoid content truncation.
-- In your card design, either mimic existing objects like business cards or follow the guidelines for [object cards](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/cards/#object-card).
+- In your card design, either mimic existing objects like business cards or follow the guidelines for [object cards](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#object-card).
 
 ---
 
@@ -1712,7 +1712,7 @@ control also provides a context menu, the control context menu
 ### Cell Level
 
 A cell provides one data point and can contain one of the following controls:
-- [Button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-126/ui-elements/button/)
+- [Button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/)
 - [Checkbox](https://www.sap.com/design-system/fiori-design-web/ui-elements/checkbox/)
 - [Combo box](https://www.sap.com/design-system/fiori-design-web/ui-elements/combo-box/)
 - [Currency](https://www.sap.com/design-system/fiori-design-web/ui-elements/currency/)
@@ -2334,8 +2334,8 @@ The following additional properties are available for the column:
 
 Want to dive deeper? Follow the links below to find out more about related controls, the SAPUI5 implementation, and the visual design.
 
-#### Elements and Controls                                                                                                                                | #### Implementation                                                                       | #### Visual Design
-- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                                   | - [Column](https://ui5.sap.com/#/api/sap.ui.table.Column) (SAPUI5 API reference)          | - [Tables](https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2848852795) (visual design specification)
+#### Elements and Controls                                                                                                                                | #### Implementation
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                                   | - [Column](https://ui5.sap.com/#/api/sap.ui.table.Column) (SAPUI5 API reference)
 - [Bullet Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/bullet-micro-chart/) (guidelines)                                   | - [Column Menu](https://ui5.sap.com/#/api/sap.ui.table.ColumnMenu) (SAPUI5 API reference)
 - [Comparison Micro Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/comparison-micro-chart/) (guidelines)                           | - [Grid Table](https://ui5.sap.com/#/api/sap.ui.table.Table) (SAPUI5 API reference)
 - [Feed List Item](https://www.sap.com/design-system/fiori-design-web/ui-elements/feedinput/) (guidelines)                                                | - [Grid Table](https://ui5.sap.com/#/entity/sap.ui.table.Table) (SAPUI5 samples)
@@ -2371,7 +2371,7 @@ Want to dive deeper? Follow the links below to find out more about related contr
 
 The responsive table contains a set of line items and is fully responsive. Depending on the scenario, users can also navigate from the line items to further details.
 
-A line item contains several data points sorted into columns. A data point refers to a unit of information, such as a number, a text, a unit of measurement, and so on, which can be used to form the content of a [table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), [form](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/form/) or other control. One data point is usually displayed by a control, such as a [text](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/text/), [object status](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/#-object-status), or [input field](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/input-field/). A control can display more than one data point, for example, by concatenating text.
+A line item contains several data points sorted into columns. A data point refers to a unit of information, such as a number, a text, a unit of measurement, and so on, which can be used to form the content of a [table](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview), [form](https://www.sap.com/design-system/fiori-design-web/ui-elements/form/) or other control. One data point is usually displayed by a control, such as a [text](https://www.sap.com/design-system/fiori-design-web/ui-elements/text/), [object status](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/#-object-status), or [input field](https://www.sap.com/design-system/fiori-design-web/ui-elements/input-field/). A control can display more than one data point, for example, by concatenating text.
 
 In contrast to traditional tables, a “cell” of the responsive table is not limited to displaying only one control, and therefore a single cell can present far more than one data point.
 
@@ -2387,8 +2387,8 @@ In contrast to traditional tables, a “cell” of the responsive table is not l
   - The complexity of the cell content (for example, simple text vs. complex charts)
   - Other elements on the page (for example, multiple pages in a flexible column layout, or several tables/elements with more complex rendering on the page)
   - The browser used
-- For loading large amounts of complex data, use a [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) instead, as it can handle higher volumes more efficiently.
-- You need to use various controls inside a line item, such as [micro charts](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/micro-chart/). By contrast, the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) supports only a very limited set of controls.
+- For loading large amounts of complex data, use a [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) instead, as it can handle higher volumes more efficiently.
+- You need to use various controls inside a line item, such as [micro charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/micro-chart/). By contrast, the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) supports only a very limited set of controls.
 - The focus is on line items, not on cells. The responsive table is optimized for viewing complete items on all devices.
 - Selecting one or more items is a main use case and details are needed to choose the correct item.
 - Line items are independent of each other and no operation across columns is needed.
@@ -2396,20 +2396,20 @@ In contrast to traditional tables, a “cell” of the responsive table is not l
 
 ### Do not use the responsive table if:
 
-- The main use case is to select one item from a very small number of items, without viewing additional details. In this case, a [select](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/select/) or [combo box](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/combo-box/) might be more appropriate.
-- The main use case is to select one item from several items, with the possibility of viewing only a few details per item. In this case, a [list](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/) might be more appropriate. Pay attention to the layout of the [list item](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/list-overview/#list-item-variants) to ensure that it has a pleasant appearance.
-- The cell level and the spatial relationship between cells is more important than the line item. In this case, use the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/). Examples include spreadsheet analyses and waterfall charts. Note that neither the analytical table nor the grid table are fully responsive. Both are only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
-- You expect users to work with large amounts of complex data. Use the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) instead; they are optimized for those cases.
-  Note that the analytical table and the grid table are not fully responsive, but available only for desktops and tablets, so you will need to take an [adaptive approach](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/discover/sap-design-system/vision-and-mission/responsiveness-adaptiveness#adaptive-approach) by offering an additional UI for smartphones.
-- Comparing items is a major use case. In this case, the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) might be more appropriate because each cell contains only one data point. In contrast, the responsive table offers greater flexibility within line items, including the ability to add more data points per cell and the pop-in function. Both make comparisons more difficult. Note that neither the analytical table nor the grid table are fully responsive. Both are only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
-- Data needs to be structured in a hierarchical manner. In this case, a [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/) might be more appropriate. Although the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) can have several grouping levels, it is not as flexible when nodes at several levels contain child nodes. Note that the analytical table isn’t fully responsive and is only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
-- You need an overview of a large amount of data. In this case, use a [chart](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/chart/).
+- The main use case is to select one item from a very small number of items, without viewing additional details. In this case, a [select](https://www.sap.com/design-system/fiori-design-web/ui-elements/select/) or [combo box](https://www.sap.com/design-system/fiori-design-web/ui-elements/combo-box/) might be more appropriate.
+- The main use case is to select one item from several items, with the possibility of viewing only a few details per item. In this case, a [list](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/) might be more appropriate. Pay attention to the layout of the [list item](https://www.sap.com/design-system/fiori-design-web/ui-elements/list-overview/#list-item-variants) to ensure that it has a pleasant appearance.
+- The cell level and the spatial relationship between cells is more important than the line item. In this case, use the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/). Examples include spreadsheet analyses and waterfall charts. Note that neither the analytical table nor the grid table are fully responsive. Both are only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
+- You expect users to work with large amounts of complex data. Use the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) instead; they are optimized for those cases.
+  Note that the analytical table and the grid table are not fully responsive, but available only for desktops and tablets, so you will need to take an [adaptive approach](https://www.sap.com/design-system/fiori-design-web/discover/sap-design-system/vision-and-mission/responsiveness-adaptiveness#adaptive-approach) by offering an additional UI for smartphones.
+- Comparing items is a major use case. In this case, the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) might be more appropriate because each cell contains only one data point. In contrast, the responsive table offers greater flexibility within line items, including the ability to add more data points per cell and the pop-in function. Both make comparisons more difficult. Note that neither the analytical table nor the grid table are fully responsive. Both are only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
+- Data needs to be structured in a hierarchical manner. In this case, a [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/) might be more appropriate. Although the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) can have several grouping levels, it is not as flexible when nodes at several levels contain child nodes. Note that the analytical table isn’t fully responsive and is only available for desktops and tablets, so you will need to take an adaptive approach by offering an additional UI for smartphones.
+- You need an overview of a large amount of data. In this case, use a [chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart/).
 - You just need it for layout reasons. In this case, use a layout container such as a horizontal layout or a vertical layout instead.
-- You need read-only or editable field-value pairs. In this case, use a [form](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/form/) instead. The responsive table is not optimized for form-like input navigation.
+- You need read-only or editable field-value pairs. In this case, use a [form](https://www.sap.com/design-system/fiori-design-web/ui-elements/form/) instead. The responsive table is not optimized for form-like input navigation.
 
 Don't
 *Don't use a responsive table as a form*
-See the [table overview](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) to decide which SAP Fiori table is most suitable for your needs.
+See the [table overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/table-overview) to decide which SAP Fiori table is most suitable for your needs.
 
 ## Responsiveness
 
@@ -2436,7 +2436,7 @@ automatically changed to Block layout.
 
 *Responsive table displayed in compact mode on a desktop computer (size L)*
 
-The responsive behavior is optional. If it is not used, the responsive table minimizes all visible columns until they are no longer readable. The priority level assigned to columns also impacts the display of the responsive table. For more information on the priority levels, see: [Smart Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/smart-table/#show-details-hide-details)
+The responsive behavior is optional. If it is not used, the responsive table minimizes all visible columns until they are no longer readable. The priority level assigned to columns also impacts the display of the responsive table. For more information on the priority levels, see: [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/#show-details-hide-details)
 
 There are two ways to configure responsiveness: auto pop-in mode and manual pop-in mode (sap.m.Table, property: autoPopinMode).
 
@@ -2526,7 +2526,7 @@ column moves to the pop-in area. On this narrow screen,
 only one column fits into one pop-in row, so it looks
 exactly like the block layout.
 ## Layout
-The optional **title bar** consists of the title of the responsive table, an item counter, [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/), and the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/).
+The optional **title bar** consists of the title of the responsive table, an item counter, [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/), and the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/).
 The **filter infobar** appears when the responsive table is filtered, and shows information on the filter settings.
 The **column header** shows the label for each column. In addition, it allows the user to resize the column.
 The collection of **items**, or rows, occupies the main part of the responsive table.
@@ -2534,10 +2534,10 @@ You can add aggregation information (such as totals) on the **table footer**.
 A ***More*** **button** can be shown if you do not want all items to be loaded at the start (known as “lazy loading”). Ideally, you should use scrolling to load more items instead of choosing the *More* button.
 ## Components
 
-The title bar contains the title of the responsive table, an item counter, [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/), and the [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/).
-The toolbar can contain entry points for the view settings dialog and the [table personalization dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/), as well as view switches in the form of a [segmented button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/), and [buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) for *Add*, *Edit*, and other actions.
+The title bar contains the title of the responsive table, an item counter, [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/), and the [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/).
+The toolbar can contain entry points for the view settings dialog and the [table personalization dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/), as well as view switches in the form of a [segmented button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/), and [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) for *Add*, *Edit*, and other actions.
 Beneath the toolbar, display a filter infobar (which itself is a special toolbar) if the responsive table is filtered.
-To format within items, apply the guidelines for formatting data. Controls commonly used inside items are the object identifier and the object number. For more information about these controls, see [object display components](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/).
+To format within items, apply the guidelines for formatting data. Controls commonly used inside items are the object identifier and the object number. For more information about these controls, see [object display components](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/).
 You can use the table footer to display additional static information relating to the table content.
 The *More* button loads more items to the front end if not all items have yet been loaded.
 ## Behavior and Interaction
@@ -2547,15 +2547,15 @@ The responsive table is quite flexible with regard to its content.
 ### Table Level
 
 #### Scroll
-The height of the table is defined by the number of items it contains. It does not have a scroll container on its own, but is scrolled together with the app (in contrast to the [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) and the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/)).
-If the table works in [“growing” mode](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/responsive-table/#load-items), it only loads a few items at first. Additional items are only loaded (and rendered) on request. The “request” can either be triggered by scrolling (preferred), or by clicking the *More* button.
+The height of the table is defined by the number of items it contains. It does not have a scroll container on its own, but is scrolled together with the app (in contrast to the [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) and the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/)).
+If the table works in [“growing” mode](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#load-items), it only loads a few items at first. Additional items are only loaded (and rendered) on request. The “request” can either be triggered by scrolling (preferred), or by clicking the *More* button.
 Default (col-1)
 
-When the user scrolls, the [title bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), column headers, and filter infobar can stick to the top of the surrounding layout container (sap.m.Table, property: sticky).
+When the user scrolls, the [title bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), column headers, and filter infobar can stick to the top of the surrounding layout container (sap.m.Table, property: sticky).
 
 > **Information, Col-1:** The “sticky” feature comes with some limitations:
-- It is not available on all browsers. In non-supporting browsers, the corresponding areas ([title bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), column headers, filter infobar) are not fixed on top of the surrounding layout container while scrolling.
-- Certain layout containers suppress the sticky behavior, such as the grid layout. The same happens if the table is placed within the [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/).
+- It is not available on all browsers. In non-supporting browsers, the corresponding areas ([title bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), column headers, filter infobar) are not fixed on top of the surrounding layout container while scrolling.
+- Certain layout containers suppress the sticky behavior, such as the grid layout. The same happens if the table is placed within the [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/).
 - If focus is set to a fixed column header, the table is automatically scrolled to top.
 
 Default (col-2)
@@ -2598,17 +2598,17 @@ When items are grouped, a group header is displayed. The
 group header is not interactive.
 #### Show Aggregations
 Show aggregations (such as totals) on the table footer (`sap.m.Column`, aggregation: `footer`).                                                                                                                                                                                                                   | *Table footer displays aggregated total*
-Don’t show aggregations in [“growing” mode](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/responsive-table/#load-items). In “growing” mode it isn’t clear which values are being aggregated; only the items currently loaded in the front end, or all items.
+Don’t show aggregations in [“growing” mode](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#load-items). In “growing” mode it isn’t clear which values are being aggregated; only the items currently loaded in the front end, or all items.
 Default (col-1)
 
 #### Load Items
-When the responsive table fits the general requirements for your use case, always consider ways to reduce the amount of **data loaded** in the responsive table with, for example, filters, graphics, aggregation of information, and navigation. Keep in mind you should use it only to display [moderate amounts of data](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/responsive-table/#use-the-responsive-table-if), including factors like number of items and content complexity.
-To show more than 100 items, use the “growing” mode (`sap.m.Table`/ `sap.m.ListBase`, properties: `growing`, `growingThreshold`, `growingScrollToLoad`, `growingTriggerText`). The “growing” mode allows the user to load only the first few items. Additional items are only loaded (and rendered) on request, which improves [performance](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#design-for-performance). You decide whether the user triggers the request by scrolling (preferred) or by clicking the *More* button.
+When the responsive table fits the general requirements for your use case, always consider ways to reduce the amount of **data loaded** in the responsive table with, for example, filters, graphics, aggregation of information, and navigation. Keep in mind you should use it only to display [moderate amounts of data](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#use-the-responsive-table-if), including factors like number of items and content complexity.
+To show more than 100 items, use the “growing” mode (`sap.m.Table`/ `sap.m.ListBase`, properties: `growing`, `growingThreshold`, `growingScrollToLoad`, `growingTriggerText`). The “growing” mode allows the user to load only the first few items. Additional items are only loaded (and rendered) on request, which improves [performance](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#design-for-performance). You decide whether the user triggers the request by scrolling (preferred) or by clicking the *More* button.
 If you use the *More* button, show the number of items already loaded and the total number items below the *More* text, if possible.
-Do not show aggregations in “growing” mode. Also, do not display an item count on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) if “growing” mode is used. Use the count on the *More* button instead.
+Do not show aggregations in “growing” mode. Also, do not display an item count on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) if “growing” mode is used. Use the count on the *More* button instead.
 
-> **Guideline, Col-1:** If you expect users to work with large amounts of data, use the [grid table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) because it is optimized for handling large data sets.
-The growing mode will only help to reduce the amount of data loaded at once but the [limits to the overall amount of data](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-124/ui-elements/responsive-table/#use-the-responsive-table-if) still apply.
+> **Guideline, Col-1:** If you expect users to work with large amounts of data, use the [grid table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) because it is optimized for handling large data sets.
+The growing mode will only help to reduce the amount of data loaded at once but the [limits to the overall amount of data](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#use-the-responsive-table-if) still apply.
 
 Default (col-2)
 
@@ -2664,12 +2664,12 @@ To highlight an item, use the “highlight” indicator
 (sap.m.ColumnListItem, properties: highlight).
 #### Navigate
 To allow navigation from a line item, use an item with the type “navigation” (sap.m.ColumnListItem/ sap.m.ListItemBase, property: type, value: sap.m.ListType.Navigation). This creates an indicator at the end of the
-line (“>”) and the entire line item becomes clickable (keyboard: if the focus is on the row itself, the **Enter** key triggers navigation). If the user clicks on the line, navigate to a new page containing line item details. In rare cases, you can also use the navigation mode for [category navigation](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/), without navigating to another page.
+line (“>”) and the entire line item becomes clickable (keyboard: if the focus is on the row itself, the **Enter** key triggers navigation). If the user clicks on the line, navigate to a new page containing line item details. In rare cases, you can also use the navigation mode for [category navigation](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/category-navigation/), without navigating to another page.
 By contrast, clicking an interactive control within a line item does not trigger the navigation event. Instead, the corresponding control handles the click event.
 If no navigation is possible, set sap.m.ListType to “inactive”.
 “Navigation” is a list item type and therefore cannot be used together with “edit”, or in combination with click events for the entire item (“active”).
 #### Indicate Navigated Item
-When multi-selection is used in a list-detail scenario, it is not clear which item was last opened (for example, which item is currently shown in the second column of a [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/)). In this case only (multi-selection table with navigable items), you can display a **“navigated” indicator** to mark the item that is currently open (sap.m.ColumnListItem, property: navigated).
+When multi-selection is used in a list-detail scenario, it is not clear which item was last opened (for example, which item is currently shown in the second column of a [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/)). In this case only (multi-selection table with navigable items), you can display a **“navigated” indicator** to mark the item that is currently open (sap.m.ColumnListItem, property: navigated).
 
 #### Edit Line Items
 
@@ -2737,7 +2737,7 @@ menu “wins”.
 
 #### Showing Information
 
-In contrast to traditional tables (such as the [analytical table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or the [tree table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/)), a cell can contain more than just one line of text.
+In contrast to traditional tables (such as the [analytical table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) or the [tree table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/)), a cell can contain more than just one line of text.
 *Several lines of text within one cell*
 
 #### Add Controls
@@ -2778,14 +2778,14 @@ automatically changed to Block layout.
 
 ### Table Title
 
-Implement the table title by using a [title](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/title/) control in a [toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/).
+Implement the table title by using a [title](https://www.sap.com/design-system/fiori-design-web/ui-elements/title/) control in a [toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/).
 
 Use a table title only if the title of the table is not already shown nearby. Do not use a table title if it simply repeats text that is already above the table. For example:
 
 - A pricing conditions table is the only control on a tab labeled *Pricing Conditions*.
 - A section or subsection on an object page contains only one table.
 
-Use a table title if you need the item count, [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), or [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/). To avoid repeating text, feel free to use generic text as a table title, such as *Items*.
+Use a table title if you need the item count, [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), or [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/). To avoid repeating text, feel free to use generic text as a table title, such as *Items*.
 Exception: If the surrounding area contains the table title, and both the item count and toolbar can be added to the surrounding area, no additional table title is needed.
 Example: An object page (sub-)section contains only one table. In this case, add the item count and the table toolbar to the (sub-)section header.
 
@@ -2795,14 +2795,14 @@ If you don’t use a title (for example, to avoid repetition), make sure that th
 meaningful on-screen text that can be used as a label for assistive technologies. You can do this using the method
 addAriaLabelledBy.
 
-If you use a table title, show either a title for the table, with or without [variant management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/), or an item count in the following format:*Items (2,534)*
+If you use a table title, show either a title for the table, with or without [variant management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/), or an item count in the following format:*Items (2,534)*
 The item count in the table title includes all the visible items that a user can reach by scrolling. Group headers are not included.
 Remove the item count in the table title if there are zero items. Do not use an item count together with “growing” mode.
 If possible, keep the title bar sticky (sap.m.Table, property: sticky).
 
 ### Selection
 
-For single selection cases, use the selection mode “single select master”. This is the recommended single-selection mode for list-detail scenarios within the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-96/page-types/page-layouts/flexible-column-layout/). If you use it there, do not show a “navigated” indicator.
+For single selection cases, use the selection mode “single select master”. This is the recommended single-selection mode for list-detail scenarios within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). If you use it there, do not show a “navigated” indicator.
 In rare cases, you can also use the click area for the row for another purpose (for example, to open dialogs). As a result, the click area cannot be used for selecting the row. In these cases
 only, use the “single select left” selection mode to offer a radio button as an additional click area for each row. To avoid confusion, make sure that the first data column does not contain radio
 buttons in the default delivery.
@@ -2814,7 +2814,7 @@ In multiple selection mode:
 - Use *Clear All* only for tables with a large number of items (more than recommended above), where loading all items to select them would harm performance.
 - To avoid confusion, don’t show checkboxes in the first data column in the default delivery.
 - Make sure that the *Select All* checkbox (de)selects all items the user can reach by scrolling. This is only possible if all items are rendered.
-- Never disable the selection checkbox. If an action can’t be performed on a specific item, inform the user after the corresponding action has been triggered. For more information, see [Enabling/Disabling Actions](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/v1-96/ui-elements/responsive-table/#enablingdisabling-actions).
+- Never disable the selection checkbox. If an action can’t be performed on a specific item, inform the user after the corresponding action has been triggered. For more information, see [Enabling/Disabling Actions](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#enablingdisabling-actions).
 *Use the selection mode "single select left" if clicking the row is used for something else (such as
 navigation)*
 Do
@@ -2838,7 +2838,7 @@ Only for exceptional cases should you change this
 behavior by setting the flag to “true”.
 ### Loading Data
 
-To indicate that the table is currently loading items, use the [busy state](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/busy-state/).
+To indicate that the table is currently loading items, use the [busy state](https://www.sap.com/design-system/fiori-design-web/ui-elements/busy-state/).
 (sap.m.Table, property: busy). Do not show any items or text. As soon as the data is loaded, remove the busy state and show
 all items.
 
@@ -2846,9 +2846,9 @@ all items.
 
 Default (col-1)
 
-To indicate that the table contains items with errors or warnings, show a [message strip](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-strip/) above the table. On the [message strip](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-strip/), provide information on errors or warnings. When issues are solved or when new issues appear, update the [message strip](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/message-strip/) accordingly.
-To indicate an error in a single row, see [Item States](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/#item-states) below.
-For details on displaying errors, warnings, and other messages, see [Message Handling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging).
+To indicate that the table contains items with errors or warnings, show a [message strip](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-strip/) above the table. On the [message strip](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-strip/), provide information on errors or warnings. When issues are solved or when new issues appear, update the [message strip](https://www.sap.com/design-system/fiori-design-web/ui-elements/message-strip/) accordingly.
+To indicate an error in a single row, see [Item States](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#item-states) below.
+For details on displaying errors, warnings, and other messages, see [Message Handling](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging).
 
 > **Hint, Col-1:** The sap.m.plugins.DataStateIndicator displays a message strip above the table, which shows binding-related messages.
 
@@ -2864,7 +2864,7 @@ style
 
 Minimize the number of columns:
 - On a smartphone, use only one or two columns, depending on the content.
-- On a tablet or desktop, use three to five columns if the responsive table is shown within the [flexible column layout](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Use about eight columns if using the full screen width, depending on the content.
+- On a tablet or desktop, use three to five columns if the responsive table is shown within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Use about eight columns if using the full screen width, depending on the content.
 If the responsive table does not fit into the width provided:
 *Do not distribute just a few columns across the full width*
 - Hide columns to reduce the width of the table.
@@ -2885,7 +2885,7 @@ When defining the column width, consider the implications when a column is resiz
 - If you define the column width as a percentage, resizing one column affects the width of several or all columns. Text wraps more when the browser window size is reduced. This ensures that all columns together make use of the full table width.
 - If you define the column width as “auto”, the behavior is the same as for “percentage”. However, unlike “percentage”, “auto” distributes the columns equally.
 - Be cautious of mixing columns with pixel-based and percentage-based widths. While this can be helpful in some cases, it could also cause even more unexpected side effects when columns are resized. If you are using percentage-based widths for one or more columns, consider not allowing end users to resize columns at all.
-If you need more columns than those that fit on a tablet screen (usually five) to fulfill 80% of your main use cases, offer an option to add, remove, and rearrange columns via the [table personalization dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). Before doing so, try to reduce the number of columns, for example, by using several lines per column or by utilizing the pop-in function. See the [cheat sheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/) for an example.
+If you need more columns than those that fit on a tablet screen (usually five) to fulfill 80% of your main use cases, offer an option to add, remove, and rearrange columns via the [table personalization dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). Before doing so, try to reduce the number of columns, for example, by using several lines per column or by utilizing the pop-in function. See the [cheat sheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/) for an example.
 ### Column Headers – Best Practices
 
 Within the column header, provide a label for each column (sap.m.Column, aggregation: header). The column header label is reused as a label in the pop-in area.
@@ -2894,7 +2894,7 @@ Within the column header, provide a label for each column (sap.m.Column, aggrega
 
 To keep the column headers readable, wrap or truncate the texts as follows:
 
-- If columns are **not resizable**, use controls that **wrap** and support wrapping with hyphenation, such as [text](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/text/) (with wrapping and hyphenation enabled). Do not use controls that truncate.
+- If columns are **not resizable**, use controls that **wrap** and support wrapping with hyphenation, such as [text](https://www.sap.com/design-system/fiori-design-web/ui-elements/text/) (with wrapping and hyphenation enabled). Do not use controls that truncate.
 - If columns are **resizable**, use controls that **truncate**.
 
 Keep column headers sticky.
@@ -2902,7 +2902,7 @@ Keep column headers sticky.
 Do
 *Wrap column headers if columns are not resizable*
 
-Column headers (sap.m.Column, aggregation: header) usually contain [links](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/link/) or text-based controls.
+Column headers (sap.m.Column, aggregation: header) usually contain [links](https://www.sap.com/design-system/fiori-design-web/ui-elements/link/) or text-based controls.
 
 Column headers can also contain other kinds of SAP Fiori controls. However, the column header cannot be aligned vertically, making it difficult to use many controls in the column header. Using other kinds of controls also creates problems with pop-in behavior and could thus lead to accessibility issues. Therefore, exercise caution when using them in a column header.
 
@@ -2928,7 +2928,7 @@ Left-align: Text, IDs, phone numbers, URLs, passwords,
 and email addresses.
 *Left-align text*
 
-Left-align: [Status information](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/#-object-status)
+Left-align: [Status information](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/#-object-status)
 *Left-align status information*
 
 #### Right-Align
@@ -2943,7 +2943,7 @@ figures are comparable
 
 #### Center-Align
 
-Center-align: [Icons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/), [images,](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/image/) and [avatars](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/avatar/)
+Center-align: [Icons](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/), [images,](https://www.sap.com/design-system/fiori-design-web/ui-elements/image/) and [avatars](https://www.sap.com/design-system/fiori-design-web/ui-elements/avatar/)
 Keep the column name for center-aligned columns as short as possible to avoid excessive white space between columns. Alternatively, you can leave the column header empty on the visual UI, and use the invisible text control to provide information on the column content for screen reader listeners.
 Align buttons with the content hierarchically
 Always place buttons directly next to their content. Do
@@ -2968,7 +2968,7 @@ Do
 
 The responsive table provides flexibility, including multi-line cells, by enabling every control to be put into a cell.
 
-As a key identifier of an item, use an **object identifier**. Show the key identifier in the first column. For more information, see [object display components](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/).
+As a key identifier of an item, use an **object identifier**. Show the key identifier in the first column. For more information, see [object display components](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/).
 If the table width is small, do not hide this column or move it to the pop-in area.
 
 Strings with IDs: If the responsive table contains more
@@ -2977,7 +2977,7 @@ corresponding string.
 This minimizes the line height.
 *If displayed as a link, use the whole text as the link*
 
-Strings with IDs: If line height is already large, show the ID below the corresponding string. Use the [object identifier](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/object-display-elements/) to do so.
+Strings with IDs: If line height is already large, show the ID below the corresponding string. Use the [object identifier](https://www.sap.com/design-system/fiori-design-web/ui-elements/object-display-elements/) to do so.
 *For items with a large line height, place the ID below the corresponding string*
 *Is displayed as a link, use only the first line as the link*
 
@@ -2989,12 +2989,12 @@ For status information on text: If the status is actionable, add a transparent i
 
 Avoid truncation. Use controls that wrap the text and support hyphenation.
 
-For example, use [text](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/text/).
+For example, use [text](https://www.sap.com/design-system/fiori-design-web/ui-elements/text/).
 
 Do
 *Wrap text*
 
-For editable content, use [input fields](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/input-field/)
+For editable content, use [input fields](https://www.sap.com/design-system/fiori-design-web/ui-elements/input-field/)
 and other interactive controls within the table cells. If you need to offer edit mode, change your text controls (labels, text, and links, to
 input fields or other appropriate controls) as soon as you switch to edit mode, but not before.
 You can do this by changing the control or, in more complex cases, by exchanging the whole responsive table.
@@ -3014,7 +3014,7 @@ separate column for the item number.
 - If the item number is more like an ID in regards to its
 description, use ID formatting, like *Description (ID)*.
 #### Flag and Favorite
-Place the [flag or favorite](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/flag-and-favorite/) marker in the first column (in the default delivery). To change the settings, users need to drill down into the object itself.
+Place the [flag or favorite](https://www.sap.com/design-system/fiori-design-web/ui-elements/flag-and-favorite/) marker in the first column (in the default delivery). To change the settings, users need to drill down into the object itself.
 
 #### Empty Tables
 Try not to display an empty responsive table. If there is no way around this, provide instructions on how to fill the table with data (sap.m.Table/ sap.m.ListBase, properties: showNoData, noDataText).
@@ -3022,7 +3022,7 @@ Examples:
 - If a table is initially empty, provide at least a basic text:
 *No items available.*
 Overwrite this whenever a hint can be provided on how to fill the table with data.
-- If a table is used together with a [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) (as in the [list report](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/)), and is initially empty, use the following text:
+- If a table is used together with a [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) (as in the [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/)), and is initially empty, use the following text:
 *To start, set the relevant filters.*
 - If a table is used together with a filter bar and the filter does not return results, use the following text:
 *No data found. Try adjusting the filter settings.*
@@ -3056,21 +3056,21 @@ at the bottom of the column that identifies the line item. To do this, use an ob
 value: sap.ui.core.ValueState.Error).
 In addition, highlight the row accordingly (sap.m.ListItemBase, property: highlight). A row with errors should be highlighted in all use cases – for example when
 the field is visible in the row in edit mode.
-To show that an item is locked, use a transparent button with the corresponding icon and the text *Locked by [Name]* at the bottom of the identifying column. The user can click the button to open a [quick view](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/quickview/) of the person.
+To show that an item is locked, use a transparent button with the corresponding icon and the text *Locked by [Name]* at the bottom of the identifying column. The user can click the button to open a [quick view](https://www.sap.com/design-system/fiori-design-web/ui-elements/quickview/) of the person.
 *A locked item*
 
-To show that an item is in a [draft](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) state, use a transparent-style button with the text *Draft* at the bottom of the identifying column. The user can click the button to open a [popover](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/popover/) showing the timestamp of the last change.
+To show that an item is in a [draft](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) state, use a transparent-style button with the text *Draft* at the bottom of the identifying column. The user can click the button to open a [popover](https://www.sap.com/design-system/fiori-design-web/ui-elements/popover/) showing the timestamp of the last change.
 *Item in draft state*
 
 Show only one state at any one time.
 
 #### Highlight Items
 To show that an item needs attention, you can show a highlight indicator next to the item. The highlight indicator can indicate:
-- A  value state, such as red or orange for an error or warning. In this case, use [semantic colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
-- Additional information, such as blue to highlight newly added items. In this case, use [semantic colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
-- Industry-specific or process-specific states, such as “out of stock” or “excess of inventory”. In this case, use [indication colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/colors/colors#indication-colors).
+- A  value state, such as red or orange for an error or warning. In this case, use [semantic colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
+- Additional information, such as blue to highlight newly added items. In this case, use [semantic colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#semantic-colors).
+- Industry-specific or process-specific states, such as “out of stock” or “excess of inventory”. In this case, use [indication colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/colors/colors#indication-colors).
 Be aware that the highlight is just an indication. It doesn’t tell users exactly what is wrong. Make sure that you provide this information within the table row, ideally in the same color.
-For details on the use of highlight colors, see [How To Use Semantic Colors / Industry-Specific Colors](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/visual/how-to-use-semantic-colors).
+For details on the use of highlight colors, see [How To Use Semantic Colors / Industry-Specific Colors](https://www.sap.com/design-system/fiori-design-web/foundations/visual/how-to-use-semantic-colors).
 (sap.m.ListItemBase, property: highlight)
 ### Numbers and Units
 
@@ -3102,7 +3102,7 @@ containing the key attribute to the pop-in area.
 ### Drag and Drop
 
 Drag and drop is “invisible” on the UI: users can’t see where dragging is available and where it isn’t. In addition there is no generic keyboard interaction. Drag and drop is also not available on all browsers. For these reasons,
-provide it only in addition to existing (and visible) UI elements that fulfill the same purpose and provide the corresponding keyboard support. For example, offer ([toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/)) [buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) for moving or for copying and pasting items. These are keyboard operable and available on all browsers.
+provide it only in addition to existing (and visible) UI elements that fulfill the same purpose and provide the corresponding keyboard support. For example, offer ([toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/)) [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) for moving or for copying and pasting items. These are keyboard operable and available on all browsers.
 *Use drag and drop only in addition to existing visible UI elements*
 Currently, there is no keyboard support for drag and drop.
 If you offer drag and drop for rearranging items within
@@ -3165,7 +3165,7 @@ Place actions at row level in a **dedicated actions** column when:
 
 You can offer the same action at the row level in the actions column and in the toolbar as a selection-based action. This lets users work item by item or on the selected items.
 
-To trigger actions on **multiple items**, use a multi-selection table (sap.m.Table, property: mode, value: sap.m.ListMode.MultiSelect), and offer the corresponding actions on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Keep the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) sticky (sap.m.Table, property: sticky).
+To trigger actions on **multiple items**, use a multi-selection table (sap.m.Table, property: mode, value: sap.m.ListMode.MultiSelect), and offer the corresponding actions on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Keep the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) sticky (sap.m.Table, property: sticky).
 
 > **Information:** Header for "Actions" Column
 When you offer a dedicated column for row actions, you don’t need to show a visible column header label. According to
@@ -3175,7 +3175,7 @@ accessibility experts.
 
 The following actions on **single items** must always be in-line:
 
-Delete: Use “Delete” table mode (sap.m.Table/ sap.m.ListBase, property: mode, value: sap.m.ListMode.Delete). This places a *Delete* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) at the end of each row. |
+Delete: Use “Delete” table mode (sap.m.Table/ sap.m.ListBase, property: mode, value: sap.m.ListMode.Delete). This places a *Delete* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) at the end of each row. |
 *Delete button*
 Navigation: Use the “Navigation” column list item type (sap.m.ColumnListItem/ sap.m.ListItemBase,
 property: type, value: sap.m.ListType.Navigation). This places a *Navigation* indicator at the end of each row.
@@ -3202,9 +3202,9 @@ For information on enabling and disabling actions, see [Enabling/Disabling Actio
 
 #### Add Items
 
-For adding items, place an *Add* or *Create* text [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/).
+For adding items, place an *Add* or *Create* text [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/).
 
-- Use *Create* if the [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) adds a brand new item that doesn’t yet exist on the database.
+- Use *Create* if the [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) adds a brand new item that doesn’t yet exist on the database.
 - Use *Add* if the item already exists and is merely added or assigned to the current object.
 
 Show new items as the first item of the table, with a visual highlight at the beginning of the row.
@@ -3213,21 +3213,21 @@ Enable the shortcut **Ctrl+Enter** (and ideally **Enter** in addition) to trigge
 
 There are three options for adding an item. In order of priority (most recommended first), these are:
 
-1. **Add the item inline**. Create an empty, editable row as the first item of the table. Show the *Save* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). This option is recommended for simple scenarios with just a few columns and no option to hide columns.
-2. **Open a [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/)** for larger tables with up to 8 editable columns. Save the new item at the [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/) level.
-3. **Navigate to a new page**. This behavior should only be used for very complex scenarios that cannot be handled by a [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/) (for example, tables with more than 8 columns). When the user presses *Save* in the [footer toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) of the create page, navigate back to the table.
+1. **Add the item inline**. Create an empty, editable row as the first item of the table. Show the *Save* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). This option is recommended for simple scenarios with just a few columns and no option to hide columns.
+2. **Open a [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/)** for larger tables with up to 8 editable columns. Save the new item at the [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/) level.
+3. **Navigate to a new page**. This behavior should only be used for very complex scenarios that cannot be handled by a [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/) (for example, tables with more than 8 columns). When the user presses *Save* in the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) of the create page, navigate back to the table.
 
 Depending on the flow, an item can be in one of three different states:
 
-- **New**: The item was just created inline and is in edit mode (for example, after pressing the *Create* [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/)). It is highlighted with a visual indicator (information state).
-- **Recent**: The item was just created and is in read-only mode (for example, if *Create* leads to a [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/), and *Save* was triggered within the [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/)). In this case, keep the item highlighted and display it as the first item of the table. Ignore current sort, filter and grouping criteria to keep the item visible.
+- **New**: The item was just created inline and is in edit mode (for example, after pressing the *Create* [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/)). It is highlighted with a visual indicator (information state).
+- **Recent**: The item was just created and is in read-only mode (for example, if *Create* leads to a [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/), and *Save* was triggered within the [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/)). In this case, keep the item highlighted and display it as the first item of the table. Ignore current sort, filter and grouping criteria to keep the item visible.
 - **Added**: The item has been fully added. It follows the sort, filter, and grouping settings and also loses the visual highlight. This state is used after:
-  - Inline creation: After *Save* was triggered on the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) or at page level
-  - Create with [dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/dialog/): A table showing one or several items with the state “Recent” gets updated (for example, after sorting, filtering, or grouping, or when the browser is refreshed).
+  - Inline creation: After *Save* was triggered on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) or at page level
+  - Create with [dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/dialog/): A table showing one or several items with the state “Recent” gets updated (for example, after sorting, filtering, or grouping, or when the browser is refreshed).
 
-In the context of the [draft handling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) new items are not saved on table level, but rather with the entire draft.
+In the context of the [draft handling](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling) new items are not saved on table level, but rather with the entire draft.
 
-For more details, see the guidelines for [managing objects](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects) (including subarticles).
+For more details, see the guidelines for [managing objects](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects) (including subarticles).
 
 *Add button in table toolbar*           | *New item as first row in edit mode*           | *Saved new item, still highlighted, still the first item*
 
@@ -3247,15 +3247,15 @@ For mass editing items:
 - Provide an *Edit* button.
 - If several items are selected, choosing the *Edit* button opens a dialog in which the user edits the corresponding fields for all selected items.
 
-For details, see [mass editing](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/mass-editing).
+For details, see [mass editing](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/mass-editing).
 
 ### View Settings: Sort, Filter, Group
 
-Sort, filter, and/or group settings are handled in the [view settings dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/view-settings-dialog/). This dialog can provide any combination of these three settings, including just one setting, such as sort only.
+Sort, filter, and/or group settings are handled in the [view settings dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/). This dialog can provide any combination of these three settings, including just one setting, such as sort only.
 - If sorting, filtering, and/or grouping are a common use case in your app, offer one, two, or all three of the corresponding features in one or more view settings dialogs. Note: Do not offer
 these features if the table is expected to have only a small number of entries (up to 20 in most cases).
-- If filtering is a main use case, do not offer filtering in the view settings dialog. Use the [filter bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/filter-bar/) instead.
-To trigger the view settings dialog, provide several [buttons](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/), one for each of these view settings. Each button opens a view settings dialog that contains only the relevant page.
+- If filtering is a main use case, do not offer filtering in the view settings dialog. Use the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) instead.
+To trigger the view settings dialog, provide several [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/), one for each of these view settings. Each button opens a view settings dialog that contains only the relevant page.
 You should always use only the view settings you really need. For example, do not offer grouping if it does not support your use case well.
 Using the view settings dialog allows you to define several sort, filter, and/or group settings per column. Therefore, you can sort, filter, and/or group a column with several data points
 independently by each data point.
@@ -3314,12 +3314,12 @@ alphabetically.                 |                                               
 
 Default (col-1)
 
-To display the current filter state, use the [infobar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/infobar/) below the table title. Clicking the infobar opens the view settings dialog on the filter page.
-Show the infobar only if the filter settings are not shown somewhere else. For example, do not show the infobar for settings taken in the filter bar or in a [select](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/select/) placed in the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/).
+To display the current filter state, use the [infobar](https://www.sap.com/design-system/fiori-design-web/ui-elements/infobar/) below the table title. Clicking the infobar opens the view settings dialog on the filter page.
+Show the infobar only if the filter settings are not shown somewhere else. For example, do not show the infobar for settings taken in the filter bar or in a [select](https://www.sap.com/design-system/fiori-design-web/ui-elements/select/) placed in the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/).
 If the infobar is shown, provide an option to reset all corresponding filters on the infobar.
 Keep the infobar sticky (sap.m.Table, property: sticky).
 
-> **Hint, Col-1:** To display the current filter settings on the infobar, consider using the [list formatter](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/best-practices/ui-elements/formatting/formatting-data-overview#commaseparated-lists) (sap.ui.core.format.ListFormat).
+> **Hint, Col-1:** To display the current filter settings on the infobar, consider using the [list formatter](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/formatting/formatting-data-overview#commaseparated-lists) (sap.ui.core.format.ListFormat).
 
 Default (col-2)
 
@@ -3350,9 +3350,9 @@ In general:
 
 ### Personalization: Add, Remove, Rearrange Columns
 
-To enable users to add, remove, or rearrange columns, use the [table personalization dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). Trigger the dialog via a [button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/) in the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/). Add the shortcut **Ctrl+Comma**.
+To enable users to add, remove, or rearrange columns, use the [table personalization dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/). Trigger the dialog via a [button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/) in the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/). Add the shortcut **Ctrl+Comma**.
 
-Offer personalization if you need more columns than those that fit on a tablet screen, which is usually five, to fulfill 80% of your main use cases. Before doing so, try to reduce the number of columns, for example, by using several lines per column or by utilizing the pop-in function. See the [cheat sheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/) for an example.
+Offer personalization if you need more columns than those that fit on a tablet screen, which is usually five, to fulfill 80% of your main use cases. Before doing so, try to reduce the number of columns, for example, by using several lines per column or by utilizing the pop-in function. See the [cheat sheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/responsive-table-content-formatting-cheat-sheet/) for an example.
 
 If all columns are hidden, the table shows a corresponding “no data” text.
 
@@ -3362,11 +3362,11 @@ Persist the column layout settings. When a user reopens the app, show the respon
 
 ### Tables in Object Pages
 
-For more information on the use of tables within the object page, see the [Tables](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#tables) section of the *Object Page* article.
+For more information on the use of tables within the object page, see the [Tables](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#tables) section of the *Object Page* article.
 
 ### Export to Spreadsheet
 
-On the [table toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/), apps can provide a [menu button](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/button/#menu-button1) for exporting table data to a spreadsheet. For the export, use the [export to spreadsheet](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/export-to-spreadsheet/) function.
+On the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), apps can provide a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1) for exporting table data to a spreadsheet. For the export, use the [export to spreadsheet](https://www.sap.com/design-system/fiori-design-web/ui-elements/export-to-spreadsheet/) function.
 *'Export to Spreadsheet' menu button*
 
 ### Paste
@@ -3431,32 +3431,32 @@ The following additional properties are available for sap.m.ColumnListItem:
 ## Resources
 
 
-#### Elements and Controls                                                                                                                                               | #### Implementation                                                                         | #### Visual Design
-- [Analytical Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                     | - [Responsive Table](https://ui5.sap.com/#/entity/sap.m.Table) (SAPUI5 samples)             | - [Responsive Table](https://wiki.one.int.sap/wiki/display/visualcore/ResponsiveTable\+%28Horizon%29\+-\+Specification) (visual design specification)
+#### Elements and Controls                                                                                                                                               | #### Implementation
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                     | - [Responsive Table](https://ui5.sap.com/#/entity/sap.m.Table) (SAPUI5 samples)
 - Feed List Item (guidelines)                                                | - [Column](https://ui5.sap.com/#/entity/sap.m.Column) (SAPUI5 samples)
-- [Footer Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) (guidelines)                             | - [Column List Item](https://ui5.sap.com/#/entity/sap.m.ColumnListItem) (SAPUI5 samples)
-- [Grid Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) (guidelines)                                     | - [Responsive Table](https://ui5.sap.com/#/api/sap.m.Table) (SAPUI5 API reference)
+- [Footer Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) (guidelines)                             | - [Column List Item](https://ui5.sap.com/#/entity/sap.m.ColumnListItem) (SAPUI5 samples)
+- [Grid Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) (guidelines)                                     | - [Responsive Table](https://ui5.sap.com/#/api/sap.m.Table) (SAPUI5 API reference)
 - Object Identifier (guidelines)                                      | - [Column](https://ui5.sap.com/#/api/sap.m.Column) (SAPUI5 API reference)
 - Object Number (guidelines)                                                | - [Column List Item](https://ui5.sap.com/#/api/sap.m.ColumnListItem) (SAPUI5 API reference)
-- [Table Personalization Dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines) |
-- [Table Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) (guidelines)                                   |
-- [Tree Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/) (guidelines)                                     |
-- [Variant Management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) (guidelines)                     |
-- [View Settings Dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                 |
+- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines) |
+- [Table Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) (guidelines)                                   |
+- [Tree Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/) (guidelines)                                     |
+- [Variant Management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) (guidelines)                     |
+- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                 |
 **Columns (external_only)**
 
 #### Elements and Controls                                                                                                                                               | #### Implementation
-- [Analytical Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                     | - [Responsive Table](https://ui5.sap.com/#/entity/sap.m.Table) (SAPUI5 samples)
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)                     | - [Responsive Table](https://ui5.sap.com/#/entity/sap.m.Table) (SAPUI5 samples)
 - Feed List Item (guidelines)                                                | - [Column](https://ui5.sap.com/#/entity/sap.m.Column) (SAPUI5 samples)
-- [Footer Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/footer-toolbar/) (guidelines)                             | - [Column List Item](https://ui5.sap.com/#/entity/sap.m.ColumnListItem) (SAPUI5 samples)
-- [Grid Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/grid-table/) (guidelines)                                     | - [Responsive Table](https://ui5.sap.com/#/api/sap.m.Table) (SAPUI5 API reference)
+- [Footer Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/footer-toolbar/) (guidelines)                             | - [Column List Item](https://ui5.sap.com/#/entity/sap.m.ColumnListItem) (SAPUI5 samples)
+- [Grid Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/) (guidelines)                                     | - [Responsive Table](https://ui5.sap.com/#/api/sap.m.Table) (SAPUI5 API reference)
 - Object Identifier (guidelines)                                      | - [Column](https://ui5.sap.com/#/api/sap.m.Column) (SAPUI5 API reference)
 - Object Number (guidelines)                                                | - [Column List Item](https://ui5.sap.com/#/api/sap.m.ColumnListItem) (SAPUI5 API reference)
-- [Table Personalization Dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines) |
-- [Table Toolbar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/table-bar/) (guidelines)                                   |
-- [Tree Table](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/tree-table/) (guidelines)                                     |
-- [Variant Management](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/variant-management/) (guidelines)                     |
-- [View Settings Dialog](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                 |
+- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines) |
+- [Table Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/) (guidelines)                                   |
+- [Tree Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/) (guidelines)                                     |
+- [Variant Management](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/) (guidelines)                     |
+- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                 |
 
 ---
 

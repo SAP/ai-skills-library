@@ -12,8 +12,6 @@ This foundation concept defines the global principles and interaction models for
 
 It defines a consistent, predictable baseline for keyboard behavior across components and layouts, so designs remain accessible, efficient, and scalable.
 
-Detailed keyboard behaviors and interaction patterns are documented in the referenced Figma frames.
-
 ## General Concepts
 
 Certain concepts and shared mechanisms apply across all keyboard interactions and UI components. These include:
@@ -25,8 +23,6 @@ Certain concepts and shared mechanisms apply across all keyboard interactions an
 
 These concepts form the basis for all keyboard interaction patterns in this guideline.
 
-For more information, see [General Concepts](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-100616\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Design Principles
 
 The following core principles guide the design of keyboard interactions across SAP experiences:
@@ -37,9 +33,6 @@ The following core principles guide the design of keyboard interactions across S
 - **Efficiency**, supporting fast and effective interaction for both novice and expert users
 
 These principles underpin all keyboard interaction patterns described in this guideline.
-
-For more information, see [Design Principles](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=861-2659\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Navigation
 
 Keyboard navigation defines how focus moves between components and items, independent of selection or activation behavior. It includes:
@@ -50,9 +43,6 @@ Keyboard navigation defines how focus moves between components and items, indepe
 - **Two-dimensional item navigation**, used for spatial layouts with horizontal and vertical relationships
 
 Navigation behavior is derived from the structural layout of the UI and must remain predictable and consistent across components.
-
-For more information, see [Navigation](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-53820\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Selection
 
 Selection behavior defines how users select one or multiple items using the keyboard. Selection includes:
@@ -63,9 +53,6 @@ Selection behavior defines how users select one or multiple items using the keyb
 - **Selection in drop-down lists and suggestion lists**, where users choose options from a predefined set
 
 Selection behavior depends on the structure and selection capabilities of the UI. It must remain predictable and clearly distinguishable from navigation and activation.
-
-For more information, see [Selection](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-53826\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Action
 
 Action patterns define how users trigger operations with the keyboard. We focus on patterns commonly used across SAP components and contexts:
@@ -75,9 +62,6 @@ Action patterns define how users trigger operations with the keyboard. We focus 
 - **Opening and closing assistance surfaces**, including drop-down lists and value help
 
 These action patterns must remain consistent and clearly distinguishable from navigation and selection behavior.
-
-For more information, see [Action](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-53832\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Drag and Drop
 
 Keyboard drag-and-drop provides an accessible alternative to pointer-based interaction. It covers:
@@ -86,9 +70,6 @@ Keyboard drag-and-drop provides an accessible alternative to pointer-based inter
 - Moving items
 - Dropping items
 - Canceling drag operations
-
-For more information, see [Drag and Drop](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5369-52609\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Text
 
 Text interaction covers keyboard behavior for entering, navigating, and modifying text, depending on the type and structure of the text content. It includes:
@@ -99,9 +80,6 @@ Text interaction covers keyboard behavior for entering, navigating, and modifyin
 - **Auto-complete**, supporting assisted text entry through suggestions
 
 Text interaction behavior is distinct from navigation and selection and applies only within explicit text editing contexts.
-
-For more information, see [Text](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-53838\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ## Shortcuts
 
 Optional keyboard shortcuts give users a faster path for common actions while remaining consistent with global keyboard behavior. The shortcut definition covers:
@@ -112,9 +90,6 @@ Optional keyboard shortcuts give users a faster path for common actions while re
 - **Recommended shortcuts for Fiori**, providing a standardized set of commonly used shortcuts
 
 Shortcuts must be consistent and discoverable, and must never conflict with shortcuts reserved by the platform or browser.
-
-For more information, see [Shortcuts](https://www.figma.com/design/zy0CLKKHfLwjGvldHQwa3q/-Keyboard-Support--Specification--WIP-?node-id=5303-53844\&t=OiyQceFFCqekDYn6-4) in the Keyboard design specification.
-
 ---
 
 ## Overview

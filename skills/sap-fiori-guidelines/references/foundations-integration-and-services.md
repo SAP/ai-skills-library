@@ -7,7 +7,7 @@
 ## Intro
 
 The SAP Fiori launchpad offers an enterprise search function that searches across all apps and business objects, such as materials, customers, and maintenance
-plans. The search icon is displayed in the [shell bar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/shell-bar/) of the launchpad and is always readily available at the top of the screen.
+plans. The search icon is displayed in the [shell bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/shell-bar/) of the launchpad and is always readily available at the top of the screen.
 *Search icon in the shell bar*
 
 Default (col-1)
@@ -76,7 +76,7 @@ specific columns.
 ## Personalized Search
 
 This feature allows the system to track the user’s search behavior in order to personalize and improve future rankings for search results. Algorithms analyze the user’s behaviors and interests, and adapt accordingly to support the user by focusing on context-relevant information.
-Users can switch the personalized search on or off in the [User Menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu) under *Settings* -> *[User Profiling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/services#user-profiling-in-settings-dialog).* They can also delete collected data with the *Clear My History* button.
+Users can switch the personalized search on or off in the [User Menu](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu) under *Settings* -> *[User Profiling](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/services#user-profiling-in-settings-dialog).* They can also delete collected data with the *Clear My History* button.
 "Settings" dialog*
 Some of these features might not be available to the user, depending on the system configuration.
 ## Filters
@@ -87,7 +87,7 @@ Once the results have been limited to a certain object type, thus ensuring a hom
 
 Up to 5 one-click options are available for each filter. You can show the selection options in a list, or visualize them in a bar chart or pie chart. Multiple selection is supported for all visualizations.
 
-Once the filter panel has been closed, the applied filters are visible in an [infobar](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/infobar/) above the result list. On the right of the infobar, all filters can be cleared without reopening the filter panel.
+Once the filter panel has been closed, the applied filters are visible in an [infobar](https://www.sap.com/design-system/fiori-design-web/ui-elements/infobar/) above the result list. On the right of the infobar, all filters can be cleared without reopening the filter panel.
 
 #### Filter Panel
 
@@ -123,7 +123,7 @@ Default (col-1)
 
 Users can switch the personalized search on or off, depending on the configuration.
 
-> **Information, Col-2:** Users can access their individual settings via *[User Menu](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu)* > S *ettings* > *[User Profiling](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/services#user-profiling-in-settings-dialog)* > *Personalized Search*.
+> **Information, Col-2:** Users can access their individual settings via *[User Menu](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/launchpad#user-menu)* > S *ettings* > *[User Profiling](https://www.sap.com/design-system/fiori-design-web/foundations/integration-and-services/sap-fiori-launchpad/services#user-profiling-in-settings-dialog)* > *Personalized Search*.
 System-wide configuration for the personalized search is done in the [Configure Personalized Search](https://fioriappslibrary.hana.ondemand.com/sap/fix/externalViewer/#/detail/Apps\('F2800'\)/S11) app.
 
 Section Metadata
@@ -157,7 +157,7 @@ style
 ## Creation of Search Models
 
 The display and behavior of the enterprise search is based on search models. Apply the following rules when creating search models.
-- Implement the title of a search result as a **link to the [object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/)** or an equivalent full screen representation of that particular business object.
+- Implement the title of a search result as a **link to the [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/)** or an equivalent full screen representation of that particular business object.
 - **Align** the title, subtitle, and object type with the corresponding object page. Displaying objects consistently makes them easier to scan.
 - To help users recognize objects quickly, use **images** whenever they are available. However, don’t display indistinctive images or placeholder images.
 - Include relevant **attributes** in the object preview. They can help users to distinguish between objects and answer common questions up front (such as a contact phone number).

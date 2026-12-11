@@ -12,10 +12,9 @@ related_mds: "none"
 related_pending: "none"
 cross_references: "SAP Note 3690029, SAP Note 3255746, SAP Note 3578329"
 content_owner_name: "CCBO - Integration Principle"
-content_owner_email: "p.saeedfar@sap.com"
 md_version: "2.0"
 md_created: "2026-09-13"
-md_updated: "2026-10-15"
+md_updated: "2026-12-11"
 md_status: "draft"
 md_access: "public"
 images_pending: 10
@@ -67,7 +66,6 @@ Enterprises are entering a new era in which AI can facilitate collaboration amon
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show? What are the key elements of the Autonomous Enterprise and how do they connect?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 For established SAP customers, RISE with SAP provides a guided path toward that future by connecting trusted ERP processes, business data, and industry expertise to modern cloud capabilities and embedded agentic AI. Clean core principles are essential in this context: by reducing unnecessary complexity, standardizing non-differentiating processes, managing extensions in a modern, upgrade-stable manner, and improving data and process quality, customers create a foundation for faster innovation and lower operational risk.
@@ -78,7 +76,6 @@ For established SAP customers, RISE with SAP provides a guided path toward that 
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show? How does clean core enable agent-led transformation in SAP landscapes?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 ---
@@ -235,7 +232,6 @@ Key capabilities:
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show? What are the key statistics about prebuilt content available on SAP Business Accelerator Hub?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 > **Text extracted from Figure 3 — visual layout not reproduced:**
@@ -346,7 +342,6 @@ Traditional interfaces are treated as **transitional solutions, not permanent ar
 
 > 📋 **Content owner: add a 3–5 sentence description of this decision tree.**
 > What are the key decision points? What does the tree guide architects through when choosing between synchronous/async, standard clean core interface, standard BAPI, and custom alternatives?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 #### 3.4.3 SAP API Policy
@@ -405,7 +400,6 @@ Together they form a coordinate system. Clean core level does not determine API 
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show about how integration flows should be designed from the provider side in SAP Integration Suite?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 #### 3.5.2 SAP Cloud ERP Private ABAP Integration Design Guidelines
@@ -427,7 +421,6 @@ Key design requirements:
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show about the provider/consumer model? What are the inbound vs. outbound integration patterns from the SAP S/4HANA perspective?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 ### 3.6 Integration Extensions
@@ -527,7 +520,6 @@ Expert monitoring tools empower business users with self-service capabilities, e
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show about the two-layer monitoring approach? What tools are shown at each layer and how do they connect?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 #### 3.8.3 Common Monitoring Capabilities
@@ -565,7 +557,6 @@ Both processes are typically structured as follows:
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show? How does the journey chart map out the stay-clean and get-clean paths and their milestones?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 ### 4.1 Stay Clean: How to Create and Sustain Clean Integrations
@@ -590,7 +581,6 @@ Both processes are typically structured as follows:
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show about the agent-led toolchain for stay clean? What tools appear at which steps and how do they enable clean integration delivery?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 #### 4.1.2 Integration Assessment
@@ -641,7 +631,6 @@ Based on [SAP Note 3690029](./03-sap-note-3690029-integration-technologies.md) *
 
 > 📋 **Content owner: add a 3–5 sentence description of this diagram.**
 > What does it show about the agent-led toolchain for get clean? What tools are shown and what phases of the modernization journey do they support?
-> Contact: CCBO - Integration Principle (p.saeedfar@sap.com)
 <!-- END IMAGE -->
 
 #### 4.2.1 Discover and Document the Current State

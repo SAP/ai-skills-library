@@ -2,6 +2,10 @@
 
 Versions are synchronized with the Clean Core Assistant plugin and all companion skills.
 
+## [2.4.5] — 2026-12-11
+
+- Remove personal contact details from public integration knowledge files and update their metadata.
+
 ## [2.4.4] — 2026-12-05
 
 - Align with the suite release; no functional changes to this skill.

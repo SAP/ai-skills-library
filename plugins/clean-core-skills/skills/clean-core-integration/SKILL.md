@@ -14,7 +14,7 @@ description: >
   reference, use `clean-core-general`. For broad clean core questions, use
   `clean-core-general` first.
 metadata:
-  version: "2.4.4"
+  version: "2.4.5"
   sap-clean-core-suite: "clean-core-assistant"
   sap-clean-core-role: "principle"
   sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility, clean-core-data, clean-core-processes, clean-core-operations"

@@ -11,6 +11,11 @@ Version numbers follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.
 
 ---
 
+## [2.4.5] — 2026-12-11
+
+- Remove personal and internal-only contact details from public metadata and integration knowledge files.
+- Keep every skill aligned at the shared suite version; no functional skill changes.
+
 ## [2.4.4] — 2026-12-05
 
 - Restore external README screenshots using reviewed, sanitized images while keeping internal originals excluded.

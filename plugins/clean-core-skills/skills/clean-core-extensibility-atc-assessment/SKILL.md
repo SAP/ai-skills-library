@@ -14,7 +14,7 @@ description: >
   not for a customer-facing PowerPoint or get clean plan.
 compatibility: Requires Python 3.10+ and shell execution. Optional XLSX usage input needs xlsx2csv or openpyxl. Report charts and Excel export use CDN libraries unless supplied locally.
 metadata:
-  version: "2.4.4"
+  version: "2.4.5"
   sap-clean-core-suite: "clean-core-assistant"
   sap-clean-core-role: "tool"
   sap-clean-core-optional-skills: "clean-core-extensibility, clean-core-general"

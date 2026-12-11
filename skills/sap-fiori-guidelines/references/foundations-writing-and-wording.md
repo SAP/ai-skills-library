@@ -199,10 +199,10 @@ The source text of SAP software is designed for a variety of target groups – d
 Before writing a notification, familiarize yourself with the SAP product standards that are relevant for the user interface. You don't need to know
 all product standards and all their requirements. Some requirements apply directly; others are just helpful background. Here are the relevant product
 standards:
-- [Product Standard for User Assistance](https://url.sap/uaproductstandard-reqs)
-- [Product Standard for User Experience Consistency](https://url.sap/ps-uxc) including the [SAP Fiori Design Guidelines](https://url.sap/fioridesign)
-- [Product Standard for Accessibility](https://url.sap/ps-acc-reqs) including [Inclusive Design](https://sap.sharepoint.com/sites/127599)
-- [Product Standard for Globalization](https://url.sap/psglob-reqs)
+- Product Standard for User Assistance
+- Product Standard for User Experience Consistency including the SAP Fiori Design Guidelines
+- Product Standard for Accessibility including Inclusive Design
+- Product Standard for Globalization
 
 ### Translation and Translatability
 

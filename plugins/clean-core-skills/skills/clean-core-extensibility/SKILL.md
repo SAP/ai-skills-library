@@ -14,7 +14,7 @@ description: >
   (SAP Note 3758771). For the full dashboard reference or broad overview questions, use
   `clean-core-general`.
 metadata:
-  version: "2.4.4"
+  version: "2.4.5"
   sap-clean-core-suite: "clean-core-assistant"
   sap-clean-core-role: "principle"
   sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility-atc-assessment, clean-core-integration, clean-core-data, clean-core-processes, clean-core-operations"

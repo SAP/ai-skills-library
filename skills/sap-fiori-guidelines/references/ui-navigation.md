@@ -97,7 +97,7 @@ Icon tab bar starting with a filter for all items with a counter followed by ico
 
 You can also use the tab bar to depict a process. In this case, each tab stands for one step.
 
-To connect the process steps, you can use the triple-chevron icon (:process: ) from the \[SAP icon font](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/resources/libraries/downloads#sap-icon-font)\ (technical name: process). Do not use the triple-chevron icon in the anchor bar of an object page.
+To connect the process steps, you can use the triple-chevron icon (:process: ) from the \[SAP icon font](https://www.sap.com/design-system/fiori-design-web/resources/libraries/downloads#sap-icon-font)\ (technical name: process). Do not use the triple-chevron icon in the anchor bar of an object page.
 
 If the process steps have a fixed order, set the property `TabsOverflowMode` to “StartAndEnd” to show an overflow menu on both sides and to keep the order of the tabs intact.
 
@@ -200,7 +200,7 @@ You can also replace the buttons for the overflow menus with custom buttons.
 
 **> **Hint:** **
 
-- For [processes with a fixed order](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/ui-elements/icontabbar/#tabs-as-process-steps) or in [the anchor bar of an object page](https://main--builder-prospect--sapudex.hlx.page/design-system/fiori-design-web/page-types/floorplans/object-page/#anchor-bar-navigation), display an overflow menu on both sides (property: `TabsOverflowMode`, value: `StartAndEnd`).
+- For [processes with a fixed order](https://www.sap.com/design-system/fiori-design-web/ui-elements/icontabbar/#tabs-as-process-steps) or in [the anchor bar of an object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#anchor-bar-navigation), display an overflow menu on both sides (property: `TabsOverflowMode`, value: `StartAndEnd`).
 - For tabs that can be rearranged, display only one overflow menu on the far right (property: `TabsOverflowMode`, value: `End`).
 
 ### Tab Density
@@ -463,7 +463,7 @@ When designing icon-only segmented buttons, always pair them with a tooltip that
 
 Segmented button with tooltip – icon only
 
-For more information, see [Using Tooltips](https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/ui-elements/using-tooltips).
+For more information, see [Using Tooltips](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/using-tooltips).
 
 ## Responsiveness
 
