@@ -13,7 +13,7 @@ description: >
   principles. For deep questions on a single principle, use the principle-specific
   expert skill.
 metadata:
-  version: "2.4.4"
+  version: "2.4.5"
   sap-clean-core-suite: "clean-core-assistant"
   sap-clean-core-role: "central"
   sap-clean-core-optional-skills: "clean-core-extensibility, clean-core-integration, clean-core-data, clean-core-processes, clean-core-operations, clean-core-extensibility-atc-assessment"

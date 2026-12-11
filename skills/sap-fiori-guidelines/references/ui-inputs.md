@@ -1321,7 +1321,7 @@ This component allows users to select an item from a dynamic list of options, si
 **A:** The user activates the input field by clicking into it. The component then displays the caret in front of the placeholder text.
 **B:** As the user begins typing in the input field, the component removes the placeholder text. Once the user enters the minimum number of characters required, the component automatically displays the suggestion list. When the user moves the pointer over a
 suggestion, the component shows its hover state.
-Note: By default, this feature requires the entry of one character to trigger suggestions. For the SAPUI5 Input component, it is possible to define more than one required character to trigger suggestions. For more information, see Defining characters for triggering suggestions.
+Note: By default, this feature requires the entry of one character to trigger suggestions. For the SAPUI5 Input component, it is possible to define more than one required character to trigger suggestions. For more information, see [Defining characters for triggering suggestions](#defining-characters-for-triggering-suggestions--badge-info-large-_-sapui5-only).
 **C:** If the user presses and holds the left mouse button on a suggestion, the component activates the down state and moves focus to the selected item.
 **D:** When the user releases the mouse button, the component sets the clicked item as the input value. The suggestion list closes, and the text becomes regular typed text. The caret moves to the end of the value.
 ### Defining characters for triggering suggestions   :badge, info, large, _, SAPUI5 only:
@@ -1919,7 +1919,7 @@ This page was deprecated with guideline version **1.142**.
 The guidelines for the SAP Web Component and the SAPUI5 component have been merged. [Learn more](https://www.sap.com/design-system/fiori-design-web/discover/get-started/ui-elements-sap-design-system#transition-to-unified-component-guidelines).
 #### Looking for the latest information?
 Visit the page below for the unified guideline with the most recent updates.
-[Range Slider](https://www.sap.com/design-system/fiori-design-web/v1-139/ui-elements/range-slider/)
+[Range Slider](https://www.sap.com/design-system/fiori-design-web/ui-elements/range-slider/)
 
 ---
 
@@ -2224,7 +2224,7 @@ Selection list with simple layout
 
 **> **Guideline:** **
 
-If the texts for the select options are very long and contain more than one piece of information, consider using a [two-column layout](https://www.sap.com/design-system/fiori-design-web/v1-139/ui-elements/select-web-component/#two-column-layout).
+If the texts for the select options are very long and contain more than one piece of information, consider using a [two-column layout](https://www.sap.com/design-system/fiori-design-web/ui-elements/select-web-component/#two-column-layout).
 
 ### Group Header
 

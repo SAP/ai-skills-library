@@ -463,7 +463,7 @@ When designing icon-only segmented buttons, always pair them with a tooltip that
 
 Segmented button with tooltip – icon only
 
-For more information, see [Using Tooltips](https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/ui-elements/using-tooltips).
+For more information, see [Using Tooltips](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/using-tooltips).
 
 ## Responsiveness
 

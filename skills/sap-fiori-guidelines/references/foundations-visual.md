@@ -280,7 +280,7 @@ to use a highlight layer, if needed.
 
 ## Product Icon Creation
 
-To streamline icon creation for new products in SAP Business Suite, refer to the Product Launch Icons Figma file featuring a usage guide and a product launch icon template with the color variables. To request a new product launch icon or to request access to an existing one, there will be a central request process.
+To streamline icon creation for new products in SAP Business Suite, use the applicable usage guide and product launch icon template with the color variables. A central request process will be provided for requesting new product launch icons or access to existing ones.
 
 ---
 

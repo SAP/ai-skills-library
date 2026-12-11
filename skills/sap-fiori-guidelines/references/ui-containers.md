@@ -38,9 +38,9 @@ Offer a card if:
 
 ## Card Anatomy
 
-A card comprises a [header](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#header) and a [content area](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#content-area), which are separated by a divider line. Both components are inside a card container, which includes the background and the border.
+A card comprises a [header](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#header) and a [content area](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#content-area), which are separated by a divider line. Both components are inside a card container, which includes the background and the border.
 ### Header
-The header shows what the card is about. There are two variants: the [default header](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#default-header) and the [numeric header](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#numeric-header).
+The header shows what the card is about. There are two variants: the [default header](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#default-header) and the [numeric header](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#numeric-header).
 #### Default Header
 The default header shows the basic information about the card and has the following components:
 1. The **title** is mandatory and represents the “point of view” of the card. Titles longer than three lines are truncated with an ellipsis (…).
@@ -85,13 +85,13 @@ The card type defines how content is presented (for example, as a list or table)
 
 The following card types are available:
 
-- [List card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#list-card)
-- [Analytical card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#analytical-card)
-- [Table card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#table-card)
-- [Object card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#object-card)
-- [Timeline card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#timeline-card)
-- [Calendar card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#calendar-card)
-- [Component card](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/cards/#component-card)
+- [List card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#list-card)
+- [Analytical card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#analytical-card)
+- [Table card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#table-card)
+- [Object card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#object-card)
+- [Timeline card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#timeline-card)
+- [Calendar card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#calendar-card)
+- [Component card](https://www.sap.com/design-system/fiori-design-web/ui-elements/cards/#component-card)
 
 ### List Card
 The list card can display multiple list items of various
@@ -155,7 +155,7 @@ The responsive behavior for integration cards depends on the container control o
 
 The filter bar lets users set criteria to limit the data loaded and displayed in a table. It is part of the [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/) and the [overview page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/), and is also available as an alternative layout to the visual filter bar in the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#layout-variants).
 
-It is made up of input controls that filter objects according to various criteria, such as status or date. Users can [adapt](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#adapt-filters-dialog) the filter bar, for example, by showing and hiding input controls or changing their order. They can also store the current set of filter criteria in a [view](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/).
+It is made up of input controls that filter objects according to various criteria, such as status or date. Users can [adapt](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#adapt-filters-dialog) the filter bar, for example, by showing and hiding input controls or changing their order. They can also store the current set of filter criteria in a [view](https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management/).
 
 The filter bar is displayed in the header area of a [list report](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/list-report-floorplan-sap-fiori-element/), [overview page,](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/overview-page/) or [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/). Because these floorplans are based on the [dynamic page layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/), the expand and collapse header functions are available.
 
@@ -177,9 +177,9 @@ The expanded filter bar consists of:
 
 1. Views (optional)
 2. Basic [search](https://www.sap.com/design-system/fiori-design-web/ui-elements/search/) field (optional)
-3. [Filter input controls](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#filter-input-controls)
-4. *Go* button (only for [manual update mode](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#behavior-and-interaction))
-5. [*Adapt Filters* button](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#adapt-filters-dialog)
+3. [Filter input controls](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#filter-input-controls)
+4. *Go* button (only for [manual update mode](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#behavior-and-interaction))
+5. [*Adapt Filters* button](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#adapt-filters-dialog)
 
 *Expanded filter bar*
 
@@ -189,13 +189,13 @@ You can also use the filter bar without view management. In this case, display a
 
 If the [basic search field](https://www.sap.com/design-system/fiori-design-web/ui-elements/search/) **(2)** is available, it is displayed first. It allows users to filter the results with a given keyword. Unlike the other input control fields, the basic search field has a placeholder text instead of a label.
 
-The [filter input controls](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#filter-input-controls) **(3)** are arranged in a horizontal, linear layout, with a label above them. An asterisk next to the filter label indicates the filter is mandatory.
+The [filter input controls](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#filter-input-controls) **(3)** are arranged in a horizontal, linear layout, with a label above them. An asterisk next to the filter label indicates the filter is mandatory.
 
 If the browser window size is reduced or filter input controls exceed the available width, they wrap to the next line. The height of the expanded filter bar is not limited and adjusts to accommodate the visible filters. The size of the widest input control is inherited by all other filters to ensure visual cohesion.
 
-The *Go* button **(4)** triggers the search for the manual update mode. Alternatively, you can offer the live update mode where the table results are updated each time the user changes an input control value. For more information, see [Behavior and Interaction](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#behavior-and-interaction).
+The *Go* button **(4)** triggers the search for the manual update mode. Alternatively, you can offer the live update mode where the table results are updated each time the user changes an input control value. For more information, see [Behavior and Interaction](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#behavior-and-interaction).
 
-In most cases, only a subset of all available filters is visible in the filter bar. Users can control the visibility and order of the filters and assign values to them in the [*Adapt Filter* s dialog](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#adapt-filters-dialog) **(5)**.
+In most cases, only a subset of all available filters is visible in the filter bar. Users can control the visibility and order of the filters and assign values to them in the [*Adapt Filter* s dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#adapt-filters-dialog) **(5)**.
 
 Next to *Adapt Filters*, the number of active filters is displayed in parentheses. A filter is active when a value is assigned to it either in the filter bar or the *Adapt Filters* dialog. **Note** that a filter can be active, but not visible in the filter bar.
 
@@ -292,7 +292,7 @@ As the user types in the search field, the search is triggered with the entry of
 
 In the **manual update mode**, the search results are updated only when the users click *Go* or press **Enter** on their keyboard.
 
-For **both update modes**, when selection is enabled for the table, make sure the update resets or “forgets” previously selected table items by asking the application developers to set the table property [rememberSelections](https://www.sap.com/design-system/fiori-design-web/v1-142/ui-elements/responsive-table/#properties) to “false.”
+For **both update modes**, when selection is enabled for the table, make sure the update resets or “forgets” previously selected table items by asking the application developers to set the table property [rememberSelections](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/#properties) to “false.”
 
 ## Responsiveness
 
@@ -312,7 +312,7 @@ Carousel (full-width)
 
 ### Filter Bar
 
-Always provide a set of predefined default filters to deliver with the app (*Basic* group in the *[Apply Filters](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/filter-bar/#adapt-filters-dialog)* dialog). Include filters that are:
+Always provide a set of predefined default filters to deliver with the app (*Basic* group in the *[Apply Filters](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/#adapt-filters-dialog)* dialog). Include filters that are:
 
 - Mandatory / crucial for the use case
 - Frequently used
@@ -476,7 +476,7 @@ Clicking *Delete* :decline1: removes the notification item.
 
 ### More / Less
 
-The title and description for a notification item are each limited to two lines. Longer texts are truncated. To view the full text, the user can click *More*. Clicking *Less* shows the truncated text again. 
+The title and description for a notification item are each limited to two lines. Longer texts are truncated. To view the full text, the user can click *More*. Clicking *Less* shows the truncated text again.
 
 'More’ and ‘Less’ buttons for a notification item
 
@@ -516,10 +516,10 @@ The P13n dialog control tabs allow users to personalize table and smart chart at
 
 **Table Personalization Tabs**
 
-- **[Columns](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/p13n-dialog-popup/#columns)**: Visibility and order of columns
-- **[Sort](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/p13n-dialog-popup/#sort)**: Sort criteria for table items
-- **[Filter](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/p13n-dialog-popup/#filter)**: Filter criteria for table items
-- **[Group](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/p13n-dialog-popup/#group)**: Grouping table items by specific attributes
+- **[Columns](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/#columns)**: Visibility and order of columns
+- **[Sort](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/#sort)**: Sort criteria for table items
+- **[Filter](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/#filter)**: Filter criteria for table items
+- **[Group](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/#group)**: Grouping table items by specific attributes
 
 The tabs can be shown in any combination, as required by the use case.
 
@@ -528,7 +528,7 @@ For simple tables, see the [view settings dialog](https://www.sap.com/design-sys
 
 **[Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) Personalization Tabs**
 
-In addition to the *Sort* and *Filter* tabs, the P13n dialog for smart charts can include the *[Chart](https://www.sap.com/design-system/fiori-design-web/v1-124/ui-elements/p13n-dialog-popup/#chart)* tab to allow users to set the visibility of chart dimensions and measures.
+In addition to the *Sort* and *Filter* tabs, the P13n dialog for smart charts can include the *[Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/p13n-dialog-popup/#chart)* tab to allow users to set the visibility of chart dimensions and measures.
 
 The P13n dialog is opened using the corresponding buttons on the right-hand side of the table or chart toolbar, as shown below.
 
@@ -709,15 +709,15 @@ location.
 
 
 #### Elements and Controls                                                                                                                                                                                    | #### Implementation                                                                                            | #### Visual Design
-- [Table Personalization Overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization) (guidelines) | - [P13n Dialog](https://ui5.sap.com/#/entity/sap.m.p13n.Popup/sample/sap.m.sample.p13n.Popup) (SAPUI5 samples) | - Table Personalization (visual design specification)                             
-- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                                                      | - [P13n Dialog](https://ui5.sap.com/#/api/sap.m.p13n.Popup) (SAPUI5 API reference)                             
-- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines)                                      |                             
+- [Table Personalization Overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization) (guidelines) | - [P13n Dialog](https://ui5.sap.com/#/entity/sap.m.p13n.Popup/sample/sap.m.sample.p13n.Popup) (SAPUI5 samples) | - Table Personalization (visual design specification)
+- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                                                      | - [P13n Dialog](https://ui5.sap.com/#/api/sap.m.p13n.Popup) (SAPUI5 API reference)
+- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines)                                      |
 **Columns (external_only)**
 
 #### Elements and Controls                                                                                                                                                                                    | #### Implementation
-- [Table Personalization Overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization) (guidelines) | - [P13n Dialog](https://ui5.sap.com/#/entity/sap.m.p13n.Popup/sample/sap.m.sample.p13n.Popup) (SAPUI5 samples)                             
-- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                                                      | - [P13n Dialog](https://ui5.sap.com/#/api/sap.m.p13n.Popup) (SAPUI5 API reference)                             
-- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines)                                      |                             
+- [Table Personalization Overview](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/tables/overview-table-personalization) (guidelines) | - [P13n Dialog](https://ui5.sap.com/#/entity/sap.m.p13n.Popup/sample/sap.m.sample.p13n.Popup) (SAPUI5 samples)
+- [View Settings Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/view-settings-dialog/) (guidelines)                                                      | - [P13n Dialog](https://ui5.sap.com/#/api/sap.m.p13n.Popup) (SAPUI5 API reference)
+- [Table Personalization Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-personalization-dialog/) (guidelines)                                      |
 
 ---
 

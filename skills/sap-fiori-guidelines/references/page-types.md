@@ -53,7 +53,7 @@ All elements are described in more detail in the [Components](https://www.sap.co
 
 The layout of the analytical list page is quite flexible. The display is determined by the header and content views chosen by the user.
 
-- In the expanded page header, users can switch between the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) using the [filter type switch](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/floorplans/analytical-list-page/#filter-type-switch).
+- In the expanded page header, users can switch between the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) and the [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) using the [filter type switch](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-type-switch).
 - In the content area, users can switch between a [hybrid view](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#hybrid-view) (chart and table), a [chart-only view](#chart-only-view), or a [table-only view](#table-only-view) using the view switch.
 
 **The analytical list page always offers all of the above layout options.** You cannot restrict the available views at app level. For example, you can’t offer only a visual filter (with no option to show the standard filter bar). Likewise, you can’t show only a table view (with no option to display the hybrid or chart views).
@@ -99,7 +99,7 @@ Initially when the app is launched the header is expanded by default. The expand
 - [Filter dialog](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-dialog) via the *Adapt Filters* *(x)* link (mandatory)
 - [Header toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/) with global actions (optional)
 - [Filter area](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-area-visual-filter-bar-and-filter-bar), including the [visual filter bar](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#visual-filter-bar) and [filter bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/filter-bar/) (mandatory)
-- [Filter type switch](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-type-switch) ( :filter-fields: \| :filter-analytics: ) (mandatory)                             
+- [Filter type switch](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#filter-type-switch) ( :filter-fields: \| :filter-analytics: ) (mandatory)
 ### Analytical List Page Content Area
 
 The [analytical list page content area](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/#analytical-list-page-content-area) contains the following elements:
@@ -217,14 +217,14 @@ Currently, the visual filter bar supports three [interactive chart](https://www.
 These interactive charts are also referred to as *visual filters.*
 
 #### Interactive Donut Chart                                                                                                                        |
-The [interactive donut chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) | *Interactive donut chart*           | *Interactive donut chart with semantic colors*                             
+The [interactive donut chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) | *Interactive donut chart*           | *Interactive donut chart with semantic colors*
 in the visual filter bar is used for non-time-related data (for example, categories) and displays only the top or bottom two values. The rest are   |
 aggregated into the “Other” section.                                                                                                                |
 #### Interactive Line Chart                                                                                                                                                                                                                                                                                                                                                       |
-The [interactive line chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) is used **exclusively** for displaying **time series data**, and can show a maximum of six data points. Always show the first or last six data points (for example, last six days, last six months, first six days, and so on). | *Interactive line chart*           | *Interactive line chart with semantic colors*                             
+The [interactive line chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) is used **exclusively** for displaying **time series data**, and can show a maximum of six data points. Always show the first or last six data points (for example, last six days, last six months, first six days, and so on). | *Interactive line chart*           | *Interactive line chart with semantic colors*
 
 #### Interactive Bar Chart                                                                                                                      |
-The [interactive bar chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) | *Interactive bar chart*           | *Interactive bar chart with semantic colors*                             
+The [interactive bar chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) | *Interactive bar chart*           | *Interactive bar chart with semantic colors*
 can be used for non-time-related data (for example, categories) and has a maximum of three filter values. These filter values show the top      |
 three or bottom three entries.                                                                                                                  |
 #### Using Interactive Charts
@@ -243,7 +243,7 @@ Number of [Dimension]
     *Examples:*
 Number of Products
     Number of Contracts by Month
-  - Note that for some use cases, it might be appropriate to replace “Number” with a different expression. Bear in mind that the space for displaying the filter title is limited. If the measure and/or dimension names are longer than the predefined space, the text will be truncated. 
+  - Note that for some use cases, it might be appropriate to replace “Number” with a different expression. Bear in mind that the space for displaying the filter title is limited. If the measure and/or dimension names are longer than the predefined space, the text will be truncated.
 *Filter title with truncation*
 
 - **Filter-to-filter dependencies:** Ideally, the filters depend on each other. By selecting one or several chart data points, users can perform a quick analysis of the dataset.
@@ -365,7 +365,7 @@ If the use case requires you to show a dimension with different measures, consid
 Do
 *For each dimension display exactly one representation in the visual filter bar.*
 
-### 
+###
 ### Tips for Design Gates
 
 #### Filter Area
@@ -400,31 +400,31 @@ Do
 
 
 #### Elements and Controls                                                                                                                                     | #### Implementation
-- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)                             
-- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)                             
-- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |                             
-- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |                             
-- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |                             
+- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)
+- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)
+- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |
+- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |
+- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |
 - [Interactive Line Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) (guidelines)                                |
 - [Value Help Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) (guidelines)                                          |
-- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |                             
-- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |                             
-- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |                             
-- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |                             
+- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |
+- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |
+- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |
 **Columns (external_only)**
 
 #### Elements and Controls                                                                                                                                     | #### Implementation
-- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)                             
-- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)                             
-- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |                             
-- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |                             
-- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |                             
+- [Visual Filter Bar](https://www.sap.com/design-system/fiori-design-web/ui-elements/visual-filter-bar/) (guidelines)             | - SAP Fiori Elements Feature Map (internal)
+- [Analytical Card](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-card/) (guidelines)                 | - Analytical List Page (developer guide)
+- [Interactive Charts](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-chart/) (guidelines)            |
+- [Interactive Bar Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-bar-chart/) (guidelines)     |
+- [Interactive Donut Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-donut-chart/) (guidelines) |
 - [Interactive Line Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/interactive-line-chart/) (guidelines)                                |
 - [Value Help Dialog](https://www.sap.com/design-system/fiori-design-web/ui-elements/value-help-dialog/) (guidelines)                                          |
-- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |                             
-- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |                             
-- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |                             
-- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |                             
+- [Smart Chart](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-chart/) (guidelines)                         |
+- [Smart Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/smart-table/) (guidelines)                         |
+- [Analytical Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/) (guidelines)           |
+- [Responsive Table](https://www.sap.com/design-system/fiori-design-web/ui-elements/responsive-table/) (guidelines)               |
 
 ---
 
@@ -581,11 +581,11 @@ In rare cases, you can offer an additional layout [variant](https://www.sap.com/
 *Toolbar with a table title and layout variant*
 *Toolbar with additional actions*
 
-In addition, offer any other actions needed. Disable selection-dependent actions (such as *Delete*) if no items are selected, or if the action cannot be applied to the selected items. Always enable selection-independent actions (such as *Add*). To save space on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1). For example: | Do                                                          
+In addition, offer any other actions needed. Disable selection-dependent actions (such as *Delete*) if no items are selected, or if the action cannot be applied to the selected items. Always enable selection-independent actions (such as *Add*). To save space on the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), group similar actions using a [menu button](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/#menu-button1). For example: | Do
 - *Release* and *Release with Conditions*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | ---
 - *Add Contact* and *Replace Contact*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 - *Edit Account* and *Edit Title*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-For more information on table/chart actions, see the guidelines for the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), the [chart toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).                                                       | *Table without the filter icon*                                                                                       
+For more information on table/chart actions, see the guidelines for the [table toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/), the [chart toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/chart-toolbar/), and for [managing objects](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/manage-objects).                                                       | *Table without the filter icon*
 Don't
 *Table with a filter option*
 #### Table
@@ -702,7 +702,7 @@ Note: In some scenarios, you might not be able to identify whether an action can
 
 ##### Sort, Group, Personalization
 
-Decide if you need to provide a sorting, grouping or personalization for your use case. If you offer more than one of these actions, offer them as single actions. We recommend keeping them in the following order: *[Sort](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Group](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Personalization](https://www.sap.com/design-system/fiori-design-web/v1-46/ui-elements/table-bar/#personalization-generic).*
+Decide if you need to provide a sorting, grouping or personalization for your use case. If you offer more than one of these actions, offer them as single actions. We recommend keeping them in the following order: *[Sort](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Group](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#sort-filter-and-group-generic), [Personalization](https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/#personalization-generic).*
 
 ##### Add/Create Items Using a Dialog
 
@@ -1552,8 +1552,8 @@ For all objects, follow the standard conventions for action buttons, the object 
 
 ## Resources
 
-#### Elements and Controls                                                                                                                                                                                        | #### Implementation                                                                                                                                                        | #### Visual Design
-- [Dynamic Page – Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) (guidelines)                                                              | - [Object Page Floorplan](https://ui5.sap.com/#/entity/sap.uxap.HeaderFacetPattern) (SAPUI5 samples)                                                                       |                                                                                                                       
+#### Elements and Controls                                                                                                                                                                                        | #### Implementation
+- [Dynamic Page – Header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) (guidelines)                                                              | - [Object Page Floorplan](https://ui5.sap.com/#/entity/sap.uxap.HeaderFacetPattern) (SAPUI5 samples)
 - [Action Placement](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement) (guidelines)                                                                 | - List Report and Object Page (developer guide)
 - [Form / Simple Form](https://www.sap.com/design-system/fiori-design-web/ui-elements/form/) (guidelines)                                                                                                         | - SAP Fiori Elements Feature Map (internal)
 - [SAP Fiori Elements – Object Page Header](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-header-sap-fiori-elements) (guidelines)             |
@@ -1842,7 +1842,7 @@ The following floorplans use the dynamic page:
 
 - You want to build a freestyle application that uses the foundation layout components for SAP Fiori pages, such as the [dynamic page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#dynamic-page-header) and the [footer toolbar](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#footer-toolbar). Also see the related [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/).
 - You want to build a simple [object page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/object-page/#navigation-bar-optional) with only one section.
-- You want to represent your application in full screen. Also the combination within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#Combining) is possible.
+- You want to represent your application in full screen. Also the combination within the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#Combining) is possible.
 
 ### Do not use the dynamic page if:
 
@@ -1878,7 +1878,7 @@ Carousel (full-width)
 
 ### Dynamic Page Header
 
-The dynamic [page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/page-header/) contains the [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) (mandatory) and the [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) (optional).
+The dynamic [page header](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/page-header/) contains the [header title](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) (mandatory) and the [header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-content) (optional).
 
 #### Header Title
 
@@ -1907,7 +1907,7 @@ The header title bar (`sap.f.DynamicPageTitle`) always contains one of the follo
 - **Global actions** (5)
   Placement: Global actions for the entire floorplan appear on the right-hand side of the header title bar. Always offer the actions as [buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/button/), visualized either as text or icons. For more information, see [Header Toolbar](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/#business-actions). In the collapsed mode, the header title offers the same actions as in the expanded mode and keeps them actionable.
 - **Layout actions** (6)
-  Placement: Typical layout actions are the *Close*, *Full Screen*, or *Exit Full Screen* icons, which are mainly offered by the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Depending on the screen size, the layout actions are placed either on the very right of the global actions toolbar, separated by a divider line, or above the global actions (see more in the [Responsiveness](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#responsiveness) section). Note that the dynamic page only provides the area for the layout actions. The **navigation actions themselves are defined separately** (for example, using the [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/)).
+  Placement: Typical layout actions are the *Close*, *Full Screen*, or *Exit Full Screen* icons, which are mainly offered by the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/). Depending on the screen size, the layout actions are placed either on the very right of the global actions toolbar, separated by a divider line, or above the global actions (see more in the [Responsiveness](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#responsiveness) section). Note that the dynamic page only provides the area for the layout actions. The **navigation actions themselves are defined separately** (for example, using the [semantic page](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/semantic-page/)).
 
 > **Guideline:** - Do not remove or disable the actions within the global action toolbar when the header content is collapsed.
 - In the [flexible column layout](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout/), ensure that the icons for the *Close* or *Full Screen* / *Exit Full Screen* actions always stay on the very right. Their position then remains stable, even if other actions are added (such as the [paging buttons](https://www.sap.com/design-system/fiori-design-web/ui-elements/header-toolbar/#paging-layout) :slim-arrow-up: and :slim-arrow-down: ). The *Close* and *Full Screen* / *Exit Full Screen* actions must never move into the overflow.
@@ -1964,7 +1964,7 @@ Carousel (full-width)
 
 #### Snap on Click
 
-The snap on click pattern is another way of expanding and collapsing the [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content). The user can collapse the header without scrolling, and expand it again even when it has been collapsed by scrolling down. Two interaction variants are offered, which always appear in combination: clicking the header title and clicking the *Expand Header / Collapse Header* icon button in the header features area.
+The snap on click pattern is another way of expanding and collapsing the [header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-content). The user can collapse the header without scrolling, and expand it again even when it has been collapsed by scrolling down. Two interaction variants are offered, which always appear in combination: clicking the header title and clicking the *Expand Header / Collapse Header* icon button in the header features area.
 
 Again, the interaction pattern works only in combination with expandable/collapsible header content. It can be combined with [snap on scroll](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#snap-on-scroll), but does not have to be.
 
@@ -1998,7 +1998,7 @@ The following special case applies for pages containing desktop-centric tables, 
 
 Because these tables use up all of the available screen space, there should not be a vertical scroll function, and hence no [snap on scroll](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#snap-on-scroll). In this special case, an explicit interaction via the expand/collapse header button is required to expand or collapse the content area. The [pin feature](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content) is obsolete and is not provided.
 
-This exceptional case also applies to chart containers that use up all the available screen space in a similar way to desktop-centric tables.
+This exceptional case also applies to [chart containers](https://ui5.sap.com/#/entity/sap.suite.ui.commons.ChartContainer) that use up all the available screen space in a similar way to desktop-centric tables.
 
 #### Keyboard Interaction
 
@@ -2041,7 +2041,7 @@ The **title** (`sap.m.Title`) and **subtitle** (`sap.m.Text`) on the left trunca
 
 **Key information,** such as a **KPI** (middle area, left aligned), stays as long as possible before it moves into the overflow.
 
-**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://www.sap.com/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the overflow menu from right to left.
+**Global actions** stay as long as possible. If there is no key information, the title and the global actions automatically get more space. The toolbar follows the standard [toolbar overflow](https://www.sap.com/design-system/fiori-design-web/ui-elements/toolbar-overview/) guidelines, and adds the available buttons to the [overflow menu](https://ui5.sap.com/#/entity/sap.m.OverflowToolbar) from right to left.
 
 **Layout actions:** The dynamic page offers a specific area for layout actions, which reacts to the predefined breakpoint of 1280 px:
 
@@ -2096,11 +2096,11 @@ Carousel (full-width)
 
 ## Top Tips
 
-- Always use a [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) – either as a text or link, or by including variant management. For the [initial page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), use an input field.
-- Use the [header title](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) and [header content](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-content) to provide the most relevant information and actions for your use case.
+- Always use a [header title](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) – either as a text or link, or by including variant management. For the [initial page floorplan](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/initial-page-floorplan/), use an input field.
+- Use the [header title](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) and [header content](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-content) to provide the most relevant information and actions for your use case.
 - Only use KPI tags within the [analytical list page](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/analytical-list-page/) and [worklist](https://www.sap.com/design-system/fiori-design-web/page-types/floorplans/work-list/) floorplans.
-- Do not remove or disable the [actions](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) within the global action toolbar when the header content is collapsed.
-- Make sure that the [layout actions](https://www.sap.com/design-system/fiori-design-web/v1-124/page-types/page-layouts/dynamic-page-layout/#header-title) in the flexible column layout are displayed correctly and never get hidden in the overflow.
+- Do not remove or disable the [actions](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) within the global action toolbar when the header content is collapsed.
+- Make sure that the [layout actions](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#header-title) in the flexible column layout are displayed correctly and never get hidden in the overflow.
 - Start your application in [expanded mode](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#starting-in-expanded-or-collapsed-mode) if users need further content or adjustment options to get started.
 - Offer the [pin feature](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#pinning-the-header-content) whenever users may need to fix the header content while scrolling through the page content.
 - Activate the [summary line](https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/dynamic-page-layout/#summary-line) on smartphones to help users focus on the page content.

@@ -14,7 +14,7 @@ cross_references: "Clean Core L2 Deck, Clean Core Governance & Maturity Deck, SA
 content_owner_name: "CCBO - Integration Principle"
 md_version: "2.0"
 md_created: "2026-10-15"
-md_updated: "2026-10-15"
+md_updated: "2026-12-11"
 md_status: "draft"
 md_access: "public"
 images_pending: 2
@@ -116,7 +116,6 @@ The RISE with SAP Methodology Dashboard is designed to support customers on thei
 
 > 📋 **Content owner: add a 3–5 sentence description of this dashboard screenshot.**
 > What views or metrics does it show? How does a customer navigate it?
-> Contact: CCBO - Integration Principle
 <!-- END IMAGE -->
 
 <!-- IMAGE: human-authored — do not overwrite on update -->
@@ -125,7 +124,6 @@ The RISE with SAP Methodology Dashboard is designed to support customers on thei
 
 > 📋 **Content owner: add a 3–5 sentence description of this System View dashboard screenshot.**
 > What extensions or integration data does it display? How is it used in practice?
-> Contact: CCBO - Integration Principle
 <!-- END IMAGE -->
 
 ---

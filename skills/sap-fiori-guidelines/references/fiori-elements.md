@@ -576,16 +576,16 @@ Table
 
 #### Content Area
 
-[Draft Object Validation](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#draft-object-validation)
+[Draft Object Validation](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#draft-object-validation)
 Users can trigger the validation by pressing the Enter key while their cursor is in a field on the object or subobject page.
 
-[Navigation Bar: Anchor Bar](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
+[Navigation Bar: Anchor Bar](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
 
-[Navigation Bar: Tab Bar](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
+[Navigation Bar: Tab Bar](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#navigation-bar)
 
-[Sections and Subsections](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-and-subsections)
+[Sections and Subsections](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-and-subsections)
 
-[Reuse Components as Sections](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#reuse-components-as-sections)
+[Reuse Components as Sections](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#reuse-components-as-sections)
 
 #### Subsections
 
@@ -595,13 +595,13 @@ With SAP Fiori elements for OData V2, the default link shows the text and ID. Yo
 
 [Contact Facets](https://sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#contact-facets)
 
-[Tables](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#tables)
+[Tables](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#tables)
 
-[Charts](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#charts)
+[Charts](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#charts)
 
-[Views for Tables and Charts](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#views-for-tables-and-charts)
+[Views for Tables and Charts](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#views-for-tables-and-charts)
 
-[Address](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#address)
+[Address](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#address)
 
 Display of Related Properties Together
 The properties can also display as links.
@@ -609,31 +609,31 @@ The properties can also display as links.
 [Forms](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#forms)
 The number of columns in a form depends on the screen size. With SAP Fiori elements for OData V2 you can change the number of columns for an extra large screen size.
 
-[Text Control](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#text-control)
+[Text Control](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#text-control)
 You can:
 - Change the maximum
 - Enable growing mode
 - Show users the number of characters allowed in the text area
 
-[File Upload](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#file-upload)
+[File Upload](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#file-upload)
 
-[Dynamic Side Content](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#dynamic-side-content)
+[Dynamic Side Content](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#dynamic-side-content)
 
 #### Subsection Behavior
 
-[Subsection Starts Loading After the Object Page Elements Are Loaded](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#subsection-loading-behavior)
+[Subsection Starts Loading After the Object Page Elements Are Loaded](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#subsection-loading-behavior)
 
-[Adjustment of the Width for Content Display in a Subsection](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#width-for-content-display-in-a-subsection)
+[Adjustment of the Width for Content Display in a Subsection](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#width-for-content-display-in-a-subsection)
 
 #### Content Visibility
 
-[Visible Sections, Subsections, Quickviews, and Tables](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
+[Visible Sections, Subsections, Quickviews, and Tables](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
 
-[Hiding Section, Subsection, Quickview and Table Content](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
+[Hiding Section, Subsection, Quickview and Table Content](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#sections-subsections-quickviews-and-tables)
 
-[User-Controlled Visibility with *Show More/Show Less*](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#usercontrolled-visibility)
+[User-Controlled Visibility with *Show More/Show Less*](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#usercontrolled-visibility)
 
-[Visible Smart Form Fields](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#visibility-of-smart-form-fields)
+[Visible Smart Form Fields](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-content-area-sap-fiori-elements#visibility-of-smart-form-fields)
 
 \
 ## Content Area
@@ -951,32 +951,32 @@ Table
 
 #### Footer Bar Actions
 
-[Finalizing Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#finalizing-actions)
+[Finalizing Actions](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#finalizing-actions)
 
 Create
 
-[Save](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
+[Save](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
 
-[Close on Save](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
+[Close on Save](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save)
 
-[Save and Edit](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-edit)
+[Save and Edit](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-edit)
 elements for OData V2 only
 
-[Save and Next](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-next)
+[Save and Next](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#save-and-next)
 
-[Apply](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#apply)
+[Apply](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#apply)
 applications only
 
-[Message Popover Button](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button)
+[Message Popover Button](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button)
 
-[Discard Draft](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#discard-draft)
+[Discard Draft](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#discard-draft)
 
-[Cancel](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#cancel)
+[Cancel](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#cancel)
 handling
 
-[Enabling / Disabling of Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#enabling-disabling-of-actions)
+[Enabling / Disabling of Actions](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#enabling-disabling-of-actions)
 
-[Keyboard Shortcuts for Actions](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#keyboard-shortcuts-for-actions)
+[Keyboard Shortcuts for Actions](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#keyboard-shortcuts-for-actions)
 
 ## Footer Bar Actions
 
@@ -1057,7 +1057,7 @@ Displayed by default in edit mode for applications **without** draft-handling th
 
 You can enable or disable footer bar actions according to certain conditions. For example, to prevent users from archiving a sales order that is still being processed, you can enable the *Archive* action only for sales orders with the status Delivered or Cancelled.
 
-Note that even if you disable all footer bar actions, the footer bar still appears onscreen for the display of the [message popover](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button), described above.
+Note that even if you disable all footer bar actions, the footer bar still appears onscreen for the display of the [message popover](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-footer-bar-sap-fiori-elements#message-popover-button), described above.
 
 ### Keyboard Shortcuts for Actions
 
@@ -1630,11 +1630,11 @@ Table (col-width-30-70)
 Illustrated Message for Unfound Page
 See [Illustrated Message](https://www.sap.com/design-system/fiori-design-web/ui-elements/illustrated-message/).
 
-[Unsaved Changes Warning](https://www.sap.com/design-system/fiori-design-web/v1-124/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#unsaved-changes-warning)
+[Unsaved Changes Warning](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#unsaved-changes-warning)
 - Another application without saving changes. You can turn it off.
 - The previous page without saving changes.
 
-[Message Toast on Discard](https://www.sap.com/design-system/fiori-design-web/v1-139/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#message-toast-on-discard)
+[Message Toast on Discard](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/object-page/object-page-overview-sap-fiori-elements#message-toast-on-discard)
 
 ## Feature Details
 
@@ -2426,7 +2426,7 @@ This feature is available for responsive and grid tables. When it’s enabled, t
 For more information, see:
 
 - [Action Placement](https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/action-placement)
-- [UI Text Guidelines for SAP Fiori](https://www.sap.com/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/ui-text-guidelines-for-sap-fiori#word-choice) 
+- [UI Text Guidelines for SAP Fiori](https://www.sap.com/design-system/fiori-design-web/foundations/writing-and-wording/ux-writing/ui-text-guidelines-for-sap-fiori#word-choice)
 ### Conditional Enablement of Navigation Buttons
 
 In list reports and object pages:
@@ -2685,8 +2685,8 @@ Phone                                                                           
 
 **Responsive**\                                                                                                                         | **:accept:**                   | **:decline:**                                                                                                                                                                                                                                      | **:decline:**                                                                                                                                                                                                                                      | **:decline:**
 (hide column, popin support)                                                                                                            |                                |                                                                                                                                                                                                                                                    |
-**Density Mode**                                                                                                                        |                                | See [Analytical Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/#compact-cozy-and-condensed).                                                    | See [Grid Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/#compact-cozy-and-condensed).                                                                    | See [Tree Table: Types.](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/#types)                                                                                       
-See [Content Density](https://www.sap.com/design-system/fiori-design-web/foundations/visual/cozy-compact). |                                |                                                                                                                                                                                                                                                    |                             
+**Density Mode**                                                                                                                        |                                | See [Analytical Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/analytical-table-alv/#compact-cozy-and-condensed).                                                    | See [Grid Table: Compact, Cozy, Condensed](https://www.sap.com/design-system/fiori-design-web/ui-elements/grid-table/#compact-cozy-and-condensed).                                                                    | See [Tree Table: Types.](https://www.sap.com/design-system/fiori-design-web/ui-elements/tree-table/#types)
+See [Content Density](https://www.sap.com/design-system/fiori-design-web/foundations/visual/cozy-compact). |                                |                                                                                                                                                                                                                                                    |
 Compact density                                                                                                                         | **:accept:**                   | **:accept:**                                                                                                                                                                                                                                       | **:accept:**                                                                                                                                                                                                                                       | **:accept:**
 
 Condensed density                                                                                                                       | **:decline:**                  | **:accept:**                                                                                                                                                                                                                                       | **:accept:**                                                                                                                                                                                                                                       | **:accept:**
@@ -2708,7 +2708,7 @@ Horizontal scrolling                                                            
 Merge duplicates                                                                                                                        | **:accept:**                   | **:decline:**                                                                                                                                                                                                                                      | **:decline:**                                                                                                                                                                                                                                      | **:decline:**
 
 Supported Inline Controls                                                                                                               | **All**                        | **Limited**\                                                                                                                                                                                                                                       | **Limited**\                                                                                                                                                                                                                                       | **Limited**
-| See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/v1-130/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below. | See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/v1-130/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below. | See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/v1-130/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below.
+| See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below. | See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below. | See [Inline Controls for Non-Responsive Tables](https://www.sap.com/design-system/fiori-design-web/discover/frameworks/sap-fiori-elements/tables-and-lists/table-types-sap-fiori-elements#inline-controls-for-non-responsive-tables) below.
 
 Row-based                                                                                                                               | **:accept:**                   | **:decline:**                                                                                                                                                                                                                                      | **:decline:**                                                                                                                                                                                                                                      | **:decline:**
 

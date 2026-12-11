@@ -14,7 +14,7 @@ description: >
   broad clean core overview questions, use `clean-core-general` first. For the RISE
   Dashboard reference, use `clean-core-general`.
 metadata:
-  version: "2.4.4"
+  version: "2.4.5"
   sap-clean-core-suite: "clean-core-assistant"
   sap-clean-core-role: "principle"
   sap-clean-core-optional-skills: "clean-core-general, clean-core-extensibility, clean-core-integration, clean-core-data, clean-core-operations"

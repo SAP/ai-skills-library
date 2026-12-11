@@ -190,7 +190,7 @@ accessible explanation indicators.
 
 To help you understand XAI concepts in practice, this section shows illustrative scenarios and example explanation indicators. These are conceptual examples, not technical specifications. They show how explanations can be represented in a design.
 
-For visual design specifications – colors, spacing, typography, or component usage – see the official Visual Core guidelines. This ensures consistency with the SAP Design System and avoids duplicating technical guidance.
+For visual design specifications – colors, spacing, typography, or component usage – follow the SAP Design System to ensure consistency and avoid duplicating technical guidance.
 
 *Note: This version of the guidelines does not include equivalent design patterns for global explanations. Future iterations will add them.*
 
@@ -620,8 +620,6 @@ Protect privacy and security
 
 Be transparent about gaps or uncertainty
 
-For more guidance on using “how might we” statements, see Innovation for Scalable Impact.
-
 ## Risk Level Framework
 
 The scope and content of the explanations you need to provide depend on the inherent risk level of the use case. Use the AI Use Case Impact Assessment to determine the risk level for each use case.
@@ -634,7 +632,7 @@ Redline/prohibited | Use of AI for this purpose  | AI Ethics Policy, p. 11: “A
 is highly unethical. If     |
 your use case is built for  | AI Ethics Policy, p. 13: “Negative social, economic, and environmental impacts must be avoided.”                                                                                                                                                                         | Social scoring
 a redline purpose, you must |
-**immediately** stop        | For full details, see the SAP AI Ethics Policy.                                                                               | Deliberate discrimination                                                                                                                                           
+**immediately** stop        | For full details, see the SAP AI Ethics Policy.                                                                               | Deliberate discrimination
 developing, deploying, or   |
 selling it.\                |                                                                                                                                                                                                                                                                          | De-anonymizing data that
 \                           |                                                                                                                                                                                                                                                                          | was previously anonymized
@@ -669,9 +667,9 @@ positive.                   |
 
 Standard/Low       | Use cases that involve      | Consider the user roles and scenarios present in the use case and the types of local explanations users will expect.                                                                                                                                                     | Chatbots answering
 minimal potential for harm  |                                                                                                                                                                                                                                                                          | frequently asked questions
-or adverse consequences.    | Set up a feedback system to identify which types of explanations are most useful, based on SAP multi-agent system research findings in the user research library.                                                                                               
+or adverse consequences.    | Set up a feedback system to identify which types of explanations are most useful, based on SAP multi-agent system research findings in the user research library.
 |                                                                                                                                                                                                                                                                          | Automatic content
-| Use *Principle 6: Human oversight and determination* from the SAP Global AI Ethics Policy as the guiding principle for global explanations. | summarization                                                                                                                             
+| Use *Principle 6: Human oversight and determination* from the SAP Global AI Ethics Policy as the guiding principle for global explanations. | summarization
 |                                                                                                                                                                                                                                                                          | Internal knowledge base
 |                                                                                                                                                                                                                                                                          | assistants
 |                                                                                                                                                                                                                                                                          | Personalized learning
@@ -919,7 +917,7 @@ Follow five guiding principles whenever you design generative AI features.
 [Building Trust with Generative AI](https://www.sap.com/design-system/fiori-design-web/foundations/ai-and-joule-design/guidelines/building-trust-with-generative-ai)
 Build trust in generative AI by being transparent, giving users control, and preventing bias.
 +----------------------------------------------------------------------------------------------------x----------------------------------------------------------------------------------------------------+
-[Designing Agentic AI Ecosystems and Experiences](https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/ai-and-joule-design/guidelines/designing-agentic-ai-ecosystems-and-experiences)
+[Designing Agentic AI Ecosystems and Experiences](https://www.sap.com/design-system/fiori-design-web/foundations/ai-and-joule-design/guidelines/designing-agentic-ai-ecosystems-and-experiences)
 Design agentic systems with humans and ethics at the center.
 
 ## Crafting AI Experiences
@@ -944,7 +942,7 @@ Tiles (plain)
 [Explainable AI – Overview](https://www.sap.com/design-system/fiori-design-web/foundations/ai-and-joule-design/guidelines/explainable-ai-overview)
 Understand why explainable AI matters, its main goals, and the terminology we use.
 +-----------------------------------------------------------------------------------x-----------------------------------------------------------------------------------+
-[Explainable AI – Guiding Principles](https://www.sap.com/design-system/fiori-design-web/v1-142/foundations/ai-and-joule-design/guidelines/explainable-ai-principles)
+[Explainable AI – Guiding Principles](https://www.sap.com/design-system/fiori-design-web/foundations/ai-and-joule-design/guidelines/explainable-ai-principles)
 Learn the fundamentals for designing explanations and explore key resources.
 +-----------------------------------------------------------------------------------x-----------------------------------------------------------------------------------+
 [Building Explanations](https://www.sap.com/design-system/fiori-design-web/foundations/ai-and-joule-design/guidelines/explainable-ai-building-explanations)
