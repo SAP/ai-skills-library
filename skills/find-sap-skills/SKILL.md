@@ -39,29 +39,28 @@ Identify the SAP **domain** (e.g. ABAP, CAP, Fiori) and the specific **task** (e
 
 ### Step 2: Fetch the registry and search
 
-Fetch the live JSON and filter it. Match the query, case-insensitively, against the `name`, `description`, and `tags` fields. A one-liner you can run:
+Download the live JSON to a local file, then filter it with `jq`. Match the query, case-insensitively, against the `name`, `description`, and `tags` fields:
 
 ```bash
-curl -s "https://skills.cloud.sap/registry/skills.json" \
-  | node -e '
-    const q = (process.argv[1] || "").toLowerCase();
-    const skills = JSON.parse(require("fs").readFileSync(0, "utf8"));
-    const hit = s => [s.name, s.description, (s.tags || []).join(" ")]
-      .join(" ").toLowerCase().includes(q);
-    for (const s of skills.filter(hit)) {
-      const v = s.checks?.skillspector?.verdict ?? "UNSCANNED";
-      const party = s.party ?? "unknown";
-      console.log(`${v.padEnd(14)} ${party.padEnd(12)} ${s.name ?? s.id}`);
-      console.log(`   ${s.npxInstallSnippet ?? "(no CLI install snippet)"}`);
-    }
-  ' "SEARCH_TERM"
+curl -fsS -o /tmp/sap-skills.json "https://skills.cloud.sap/registry/skills.json"
+
+jq -r --arg q "SEARCH_TERM" '
+  .[]
+  | select(
+      [.name, .description, ((.tags // []) | join(" "))]
+      | join(" ") | ascii_downcase | contains($q | ascii_downcase)
+    )
+  | "\(.checks.skillspector.verdict // "UNSCANNED")\t\(.party // "unknown")\t\(.name // .id)\n   \(.npxInstallSnippet // "(no CLI install snippet)")"
+' /tmp/sap-skills.json
 ```
+
+The download is only read as data by `jq`; nothing from the registry is executed.
 
 Replace `SEARCH_TERM` with the keyword. If nothing matches, broaden it (try a synonym or the bare domain, e.g. `abap` instead of `abap unit testing`).
 
 ### Step 3: Read the security verdict (mandatory)
 
-Every skill carries a security scan under `checks.skillspector.verdict`. **Never recommend a skill without reporting its verdict**, and lead with it:
+Every skill carries a security scan in its `verdict` field (inside `checks`, provider `skillspector`). **Never recommend a skill without reporting its verdict**, and lead with it:
 
 | Verdict          | Meaning                                          | How to present it                                              |
 | ---------------- | ------------------------------------------------ | -------------------------------------------------------------- |
@@ -101,7 +100,7 @@ Found a good match:
 Guidance and patterns for writing ABAP Unit tests.
 
 Install for Claude Code:
-  npx skills add <owner>/<repo> --skill abap-unit-testing
+  npx skills@1.11.0 add <owner>/<repo> --skill abap-unit-testing
 
 Or install from Joule (Desktop or Web): see skills.cloud.sap.
 ```
@@ -112,7 +111,7 @@ Each skill lists its supported install methods in `installationCommands` and a r
 
 - **Claude Code / CLI:** run the `npxInstallSnippet`, e.g.
   ```bash
-  npx skills add <owner/repo> --skill <skillName>
+  npx skills@1.11.0 add <owner/repo> --skill <skillName>
   ```
 - **Joule Desktop / Joule Web:** when `installationCommands` includes a `joule-desktop` or `joule-web` type, direct the user to install it from the skill's page on **skills.cloud.sap** (these are one-click in Joule, not a shell command).
 
