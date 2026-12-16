@@ -42,21 +42,23 @@ Identify the SAP **domain** (e.g. ABAP, CAP, Fiori) and the specific **task** (e
 Download the live JSON to a local file, then filter it with `jq`. Match the query, case-insensitively, against the `name`, `description`, and `tags` fields:
 
 ```bash
-curl -fsS -o /tmp/sap-skills.json "https://skills.cloud.sap/registry/skills.json"
+tmp="$(mktemp)"
+curl -fsSL --proto '=https' -o "$tmp" "https://skills.cloud.sap/registry/skills.json"
 
-jq -r --arg q "SEARCH_TERM" '
+jq -r --arg q 'SEARCH_TERM' '
   .[]
   | select(
       [.name, .description, ((.tags // []) | join(" "))]
       | join(" ") | ascii_downcase | contains($q | ascii_downcase)
     )
   | "\(.checks.skillspector.verdict // "UNSCANNED")\t\(.party // "unknown")\t\(.name // .id)\n   \(.npxInstallSnippet // "(no CLI install snippet)")"
-' /tmp/sap-skills.json
+' "$tmp"
+rm -f "$tmp"
 ```
 
 The download is only read as data by `jq`; nothing from the registry is executed.
 
-Replace `SEARCH_TERM` with the keyword. If nothing matches, broaden it (try a synonym or the bare domain, e.g. `abap` instead of `abap unit testing`).
+Replace `SEARCH_TERM` with the keyword, keeping the single quotes around it. Use plain keywords only (letters, digits, spaces, hyphens). If nothing matches, broaden it (try a synonym or the bare domain, e.g. `abap` instead of `abap unit testing`).
 
 ### Step 3: Read the security verdict (mandatory)
 
@@ -109,7 +111,7 @@ Or install from Joule (Desktop or Web): see skills.cloud.sap.
 
 Each skill lists its supported install methods in `installationCommands` and a ready CLI string in `npxInstallSnippet`.
 
-- **Claude Code / CLI:** run the `npxInstallSnippet`, e.g.
+- **Claude Code / CLI:** run the `npxInstallSnippet` with the `skills` CLI pinned by adding `@1.11.0` to the package name, e.g.
   ```bash
   npx skills@1.11.0 add <owner/repo> --skill <skillName>
   ```
