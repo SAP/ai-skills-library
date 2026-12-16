@@ -39,25 +39,25 @@ Identify the SAP **domain** (e.g. ABAP, CAP, Fiori) and the specific **task** (e
 
 ### Step 2: Fetch the registry and search
 
-Fetch the live JSON and filter it. Match the query, case-insensitively, against the `name`, `description`, and `tags` fields. A one-liner you can run:
+Fetch the live JSON and filter it. Match the query, case-insensitively, against the `name`, `description`, and `tags` fields. Save the JSON to a temporary file first and filter it locally with `jq`; never pipe downloaded content into an interpreter. The search term is passed to `jq` as data (`--arg`), so it is never part of the filter program:
 
 ```bash
-curl -s "https://skills.cloud.sap/registry/skills.json" \
-  | node -e '
-    const q = (process.argv[1] || "").toLowerCase();
-    const skills = JSON.parse(require("fs").readFileSync(0, "utf8"));
-    const hit = s => [s.name, s.description, (s.tags || []).join(" ")]
-      .join(" ").toLowerCase().includes(q);
-    for (const s of skills.filter(hit)) {
-      const v = s.checks?.skillspector?.verdict ?? "UNSCANNED";
-      const party = s.party ?? "unknown";
-      console.log(`${v.padEnd(14)} ${party.padEnd(12)} ${s.name ?? s.id}`);
-      console.log(`   ${s.npxInstallSnippet ?? "(no CLI install snippet)"}`);
-    }
-  ' "SEARCH_TERM"
+tmp="$(mktemp)"
+curl -fsSL --proto '=https' -o "$tmp" "https://skills.cloud.sap/registry/skills.json"
+jq -r --arg q 'SEARCH_TERM' '
+  ($q | ascii_downcase) as $needle
+  | .[]
+  | select(
+      [(.name // ""), (.description // ""), ((.tags // []) | join(" "))]
+      | join(" ") | ascii_downcase | contains($needle)
+    )
+  | "\(.checks.skillspector.verdict // "UNSCANNED")  \(.party // "unknown")  \(.name // .id)",
+    "   \(.npxInstallSnippet // "(no CLI install snippet)")"
+' "$tmp"
+rm -f "$tmp"
 ```
 
-Replace `SEARCH_TERM` with the keyword. If nothing matches, broaden it (try a synonym or the bare domain, e.g. `abap` instead of `abap unit testing`).
+Replace `SEARCH_TERM` with the keyword, keeping the single quotes around it. Use plain keywords only (letters, digits, spaces, hyphens); never put quotes, `$`, backticks or other shell characters into it. If nothing matches, broaden it (try a synonym or the bare domain, e.g. `abap` instead of `abap unit testing`). If `jq` isn't available, fetch the URL with your web-fetch tool and filter the entries yourself the same way.
 
 ### Step 3: Read the security verdict (mandatory)
 
@@ -101,7 +101,7 @@ Found a good match:
 Guidance and patterns for writing ABAP Unit tests.
 
 Install for Claude Code:
-  npx skills add <owner>/<repo> --skill abap-unit-testing
+  npx skills@1.11.0 add <owner>/<repo> --skill abap-unit-testing
 
 Or install from Joule (Desktop or Web): see skills.cloud.sap.
 ```
@@ -110,10 +110,11 @@ Or install from Joule (Desktop or Web): see skills.cloud.sap.
 
 Each skill lists its supported install methods in `installationCommands` and a ready CLI string in `npxInstallSnippet`.
 
-- **Claude Code / CLI:** run the `npxInstallSnippet`, e.g.
+- **Claude Code / CLI:** run the `npxInstallSnippet` with the `skills` CLI pinned to a known version by adding `@1.11.0` to the package name, e.g.
   ```bash
-  npx skills add <owner/repo> --skill <skillName>
+  npx skills@1.11.0 add <owner/repo> --skill <skillName>
   ```
+  Pinning keeps a compromised or unexpected new release of the CLI from running on the user's machine. If the user wants a newer CLI, confirm the version with them first.
 - **Joule Desktop / Joule Web:** when `installationCommands` includes a `joule-desktop` or `joule-web` type, direct the user to install it from the skill's page on **skills.cloud.sap** (these are one-click in Joule, not a shell command).
 
 Only run an install after the user confirms, and only for a skill whose verdict is `SAFE` (or `CAUTION` with an explicit go-ahead). Never auto-install a `DO_NOT_INSTALL` skill.
