@@ -8,7 +8,7 @@
  *   <dependency>
  *     <groupId>com.sap.ai.sdk</groupId>
  *     <artifactId>sap-rpt</artifactId>
- *     <version>1.22.0</version>
+ *     <version>2.0.0</version>
  *   </dependency>
  *
  * Credentials: set AICORE_SERVICE_KEY env var to your AI Core service key JSON.
