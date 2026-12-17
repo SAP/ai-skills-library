@@ -52,6 +52,13 @@ To avoid duplicate efforts and make sure your contribution is a good fit, please
 
 Found a typo or want to improve documentation? Fork the repository and open a PR directly — no prior issue needed.
 
+### Pull Request Skill Scans
+
+Pull requests to `main` modifying `skills/` or `plugins/*/skills/` are scanned by
+[SkillSpector](https://github.com/NVIDIA/skillspector) without LLM calls. Findings
+are advisory. Open the **Scan modified skills** check for the summary and
+downloadable reports and logs.
+
 ## Governing Rules
 
 The following rules apply to all contributions:
